@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "CELL-RESET v8.0: Computational Framework for Identifying Core Regulatory Programs in Small-Cell Lung Cancer State Transitions"
+
+message: >
+  If you use CELL-RESET in your research, please cite it using the information below.
+
+type: software
+
+authors:
+  - family-names: Mustaneer
+    given-names: Taheem
+    affiliation: Westwood High School, Austin, Texas, USA
+
+version: 8.0
+date-released: 2026-06-28
+
+url: "https://github.com/your-username/CELL-RESET"
+
+keywords:
+  - single-cell RNA sequencing
+  - small-cell lung cancer
+  - gene regulatory networks
+  - cell-state transitions
+  - computational biology
+  - master regulators
+  - trajectory inference
+
+preferred-citation:
+  type: article
+  title: "CELL-RESET: Discovering Core Regulatory Programs Governing Neuroendocrine-to-Resistant State Transitions in Small-Cell Lung Cancer"
+  authors:
+    - family-names: Mustaneer
+      given-names: Taheem
+  year: 2026
+  journal: "Science Fair Computational Biology Project"
+  notes: >
+    Pre-publication computational framework for regulatory inference in SCLC.

@@ -1,0 +1,91 @@
+# =========================
+# PYTHON CACHE
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# =========================
+# VIRTUAL ENVIRONMENTS
+# =========================
+venv/
+.venv/
+.env/
+.envrc/
+conda-meta/
+
+# =========================
+# JUPYTER
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# LARGE DATASETS
+# =========================
+data/raw/
+data/external/
+data/interim/
+
+# Large bioinformatics files
+*.h5ad
+*.h5
+*.loom
+*.parquet
+*.tsv
+
+# =========================
+# RESULTS
+# =========================
+results/
+figures/
+
+# =========================
+# LOGS
+# =========================
+*.log
+logs/
+
+# =========================
+# PYTHON TEST / BUILD
+# =========================
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# =========================
+# SYSTEM FILES
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# VS CODE
+# =========================
+.vscode/
+*.code-workspace
+
+# =========================
+# MACHINE LEARNING
+# =========================
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.model
+
+# =========================
+# TEMP FILES
+# =========================
+*.tmp
+*.temp
+*.bak
+
+# =========================
+# SCIENCE FAIR
+# =========================
+poster/build/
+docs/_build/

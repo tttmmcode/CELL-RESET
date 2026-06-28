@@ -1,0 +1,87 @@
+# =========================
+# CORE SCIENTIFIC STACK
+# =========================
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+statsmodels>=0.14
+
+# =========================
+# SINGLE-CELL ANALYSIS
+# =========================
+scanpy>=1.9.5
+anndata>=0.9
+loompy>=3.0.7
+
+# optional but commonly used in scRNA-seq pipelines
+scvi-tools>=1.0.0
+
+# =========================
+# DIMENSIONALITY REDUCTION / ML
+# =========================
+scikit-learn>=1.3
+umap-learn>=0.5.3
+
+# =========================
+# NETWORK / GRN ANALYSIS
+# =========================
+networkx>=3.0
+python-louvain>=0.16
+igraph>=0.10
+
+# =========================
+# VISUALIZATION
+# =========================
+matplotlib>=3.7
+seaborn>=0.12
+plotly>=5.15
+
+# =========================
+# GENE REGULATORY NETWORK INFERENCE
+# =========================
+arboreto>=0.1.6
+pyscenic>=0.12.1
+
+# =========================
+# TRAJECTORY / DYNAMICS
+# =========================
+cellrank>=1.5
+scvelo>=0.2.5
+
+# =========================
+# DATA ACCESS / BIOINFORMATICS
+# =========================
+requests>=2.31
+biopython>=1.81
+gseapy>=1.1.3
+
+# =========================
+# DEPENDENCY / FUNCTIONAL GENOMICS
+# =========================
+depmap>=1.0.0
+
+# =========================
+# MACHINE LEARNING / MODELING
+# =========================
+torch>=2.0
+torchvision>=0.15
+
+# =========================
+# UTILITIES
+# =========================
+tqdm>=4.65
+pyyaml>=6.0
+joblib>=1.3
+
+# =========================
+# NOTEBOOK ENVIRONMENT
+# =========================
+jupyterlab>=4.0
+ipykernel>=6.25
+
+# =========================
+# OPTIONAL (USE IF NEEDED)
+# =========================
+# harmony-pytorch   # batch correction alternative
+# scanorama         # integration alternative
+# harmonypy         # lightweight batch correction
