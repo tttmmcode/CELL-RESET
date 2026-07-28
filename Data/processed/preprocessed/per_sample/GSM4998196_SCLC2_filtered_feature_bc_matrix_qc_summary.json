@@ -1,0 +1,35 @@
+{
+    "dataset_name": "GSM4998196_SCLC2_filtered_feature_bc_matrix",
+    "errors": [],
+    "filter_stats": {
+        "cells_after": 5332,
+        "cells_before": 6031,
+        "cells_removed": 699,
+        "dataset_name": "GSM4998196_SCLC2_filtered_feature_bc_matrix",
+        "genes_after": 21329,
+        "genes_before": 33538,
+        "genes_removed": 12209,
+        "removal_reasons": {
+            "constant_gene": 0,
+            "max_pct_mito": 400,
+            "max_pct_ribo": 0,
+            "min_cells_per_gene": 12209,
+            "min_genes_per_cell": 299
+        }
+    },
+    "median_complexity": 0.8693288978179873,
+    "median_counts_per_cell": 13877.0,
+    "median_genes_per_cell": 4181.0,
+    "median_pct_mito": 8.396838188171387,
+    "median_pct_ribo": 11.075593948364258,
+    "missing_values_pct": 0.0,
+    "n_cells": 6031,
+    "n_constant_genes": 9383,
+    "n_duplicate_cells": 0,
+    "n_duplicate_genes": 0,
+    "n_genes": 33538,
+    "n_invalid_genes": 0,
+    "n_low_abundance_genes": 12168,
+    "n_mad_outlier_cells": 564,
+    "warnings": []
+}

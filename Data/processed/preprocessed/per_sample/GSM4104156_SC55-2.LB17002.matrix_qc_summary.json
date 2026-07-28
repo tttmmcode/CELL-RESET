@@ -1,0 +1,35 @@
+{
+    "dataset_name": "GSM4104156_SC55-2.LB17002.matrix",
+    "errors": [],
+    "filter_stats": {
+        "cells_after": 133,
+        "cells_before": 1050,
+        "cells_removed": 917,
+        "dataset_name": "GSM4104156_SC55-2.LB17002.matrix",
+        "genes_after": 4742,
+        "genes_before": 32738,
+        "genes_removed": 27996,
+        "removal_reasons": {
+            "constant_gene": 0,
+            "max_pct_mito": 0,
+            "max_pct_ribo": 0,
+            "min_cells_per_gene": 27996,
+            "min_genes_per_cell": 917
+        }
+    },
+    "median_complexity": 0.5119134615872079,
+    "median_counts_per_cell": 697.5,
+    "median_genes_per_cell": 29.0,
+    "median_pct_mito": 0.0,
+    "median_pct_ribo": 1.0666742324829102,
+    "missing_values_pct": 0.0,
+    "n_cells": 1050,
+    "n_constant_genes": 22283,
+    "n_duplicate_cells": 0,
+    "n_duplicate_genes": 0,
+    "n_genes": 32738,
+    "n_invalid_genes": 0,
+    "n_low_abundance_genes": 27291,
+    "n_mad_outlier_cells": 0,
+    "warnings": []
+}

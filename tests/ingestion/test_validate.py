@@ -119,6 +119,21 @@ def test_validate_constant_features_detects_constant_gene():
     assert const_genes == 1
 
 
+def test_validate_constant_features_handles_empty_matrix():
+    # Regression test: an empty (0-cell) matrix used to crash with
+    # IndexError (matrix[[0], :] indexes into a nonexistent row), exposed
+    # by Phase 2 calling validate_anndata() on a zero-cell edge case.
+    matrix = np.zeros((0, 5))
+
+    assert validate_constant_features(matrix, axis=0) == 0
+    assert validate_constant_features(matrix, axis=1) == 0
+
+    matrix_no_genes = np.zeros((5, 0))
+
+    assert validate_constant_features(matrix_no_genes, axis=0) == 0
+    assert validate_constant_features(matrix_no_genes, axis=1) == 0
+
+
 def test_validate_shape():
     matrix = np.zeros((5, 7))
     assert validate_shape(matrix) == (5, 7)

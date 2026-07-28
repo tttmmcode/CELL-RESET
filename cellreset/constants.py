@@ -53,6 +53,13 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 SINGLE_CELL_SUBDIR = "single_cell"
 REFERENCE_TABLE_SUBDIR = "reference"
 
+# Phase 2 (preprocessing) output tree, nested under PROCESSED_DIR alongside
+# the Phase 1 single_cell/reference outputs it reads from (never writes
+# into those directories -- see cellreset/preprocessing).
+PREPROCESSED_DIR = PROCESSED_DIR / "preprocessed"
+PREPROCESSED_PER_SAMPLE_SUBDIR = "per_sample"
+PREPROCESSED_INTEGRATED_SUBDIR = "integrated"
+
 
 # ============================================================================
 # SUPPORTED FILE TYPES
@@ -178,6 +185,9 @@ __all__ = [
     "CACHE_DIR",
     "SINGLE_CELL_SUBDIR",
     "REFERENCE_TABLE_SUBDIR",
+    "PREPROCESSED_DIR",
+    "PREPROCESSED_PER_SAMPLE_SUBDIR",
+    "PREPROCESSED_INTEGRATED_SUBDIR",
     "SUPPORTED_EXTENSIONS",
     "TEMP_EXTENSIONS",
     "IGNORE_EXTENSIONS",

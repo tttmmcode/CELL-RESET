@@ -45,6 +45,7 @@ logger = logging.getLogger(__name__)
 CONFIG_DIR = PROJECT_ROOT / "config"
 CONFIG_PATH = CONFIG_DIR / "config.yaml"
 DATASETS_PATH = CONFIG_DIR / "datasets.yaml"
+PREPROCESSING_CONFIG_PATH = CONFIG_DIR / "preprocessing.yaml"
 
 
 # ============================================================================
@@ -72,6 +73,49 @@ DEFAULT_CONFIG: Dict[str, Any] = {
 # Filename substrings that identify a bulk reference table when a dataset
 # isn't found in the config registry.
 REFERENCE_TABLE_NAME_HINTS = ("ccle", "crispr", "sample_info", "depmap")
+
+# Default Phase 2 preprocessing parameters -- kept here (rather than only
+# in cellreset.preprocessing.types) so a missing/partial
+# config/preprocessing.yaml degrades the same defensive way as
+# config/config.yaml does for ingestion.
+DEFAULT_PREPROCESSING_CONFIG: Dict[str, Any] = {
+    "qc": {
+        "mito_prefixes": ["MT-"],
+        "ribo_prefixes": ["RPS", "RPL"],
+        "n_mads": 5.0,
+    },
+    "filtering": {
+        "min_genes_per_cell": 200,
+        "min_counts_per_cell": None,
+        "max_counts_per_cell": None,
+        "max_pct_mito": 20.0,
+        "max_pct_ribo": 100.0,
+        "min_complexity": None,
+        "drop_mad_outliers": False,
+        "min_cells_per_gene": 3,
+        "min_counts_per_gene": None,
+        "drop_constant_genes": True,
+    },
+    "normalization": {
+        "target_sum": None,
+        "log_transform": True,
+        "scale": True,
+        "max_value": 10.0,
+    },
+    "hvg": {
+        "n_top_genes": 2000,
+        "flavor": "seurat",
+        "batch_key": "dataset_name",
+    },
+    "batch_correction": {
+        "method": "harmony",
+        "batch_key": "dataset_name",
+        "n_pcs": 50,
+    },
+    "integration": {
+        "exclude_datasets": [],
+    },
+}
 
 
 # ============================================================================
@@ -115,6 +159,28 @@ def load_config(path: Optional[Path] = None) -> Dict[str, Any]:
     merged: Dict[str, Any] = {}
 
     for section, defaults in DEFAULT_CONFIG.items():
+        section_override = overrides.get(section) if isinstance(overrides, dict) else None
+        section_override = section_override if isinstance(section_override, dict) else {}
+        merged[section] = {**defaults, **section_override}
+
+    return merged
+
+
+def load_preprocessing_config(path: Optional[Path] = None) -> Dict[str, Any]:
+    """
+    Load config/preprocessing.yaml, merged over DEFAULT_PREPROCESSING_CONFIG.
+
+    Same degrade-to-defaults contract as load_config(): a missing file,
+    an empty file, or a file with only some sections filled in are all
+    handled gracefully -- preprocessing must never fail to run merely
+    because this YAML is absent or partial.
+    """
+
+    overrides = _read_yaml(path or PREPROCESSING_CONFIG_PATH)
+
+    merged: Dict[str, Any] = {}
+
+    for section, defaults in DEFAULT_PREPROCESSING_CONFIG.items():
         section_override = overrides.get(section) if isinstance(overrides, dict) else None
         section_override = section_override if isinstance(section_override, dict) else {}
         merged[section] = {**defaults, **section_override}
@@ -185,8 +251,11 @@ __all__ = [
     "CONFIG_DIR",
     "CONFIG_PATH",
     "DATASETS_PATH",
+    "PREPROCESSING_CONFIG_PATH",
     "DEFAULT_CONFIG",
+    "DEFAULT_PREPROCESSING_CONFIG",
     "load_config",
+    "load_preprocessing_config",
     "load_dataset_registry",
     "infer_dataset_category",
 ]

@@ -1,0 +1,64 @@
+# =============================================================================
+# CELL-RESET v8.0 - Phase 2 Preprocessing Configuration
+# =============================================================================
+#
+# All values here have hard-coded fallbacks in
+# cellreset/preprocessing/types.py (see PreprocessingConfig and friends).
+# This file is optional -- the preprocessing pipeline runs fine without it.
+# Edit values here to override defaults without touching code.
+
+qc:
+  mito_prefixes: ["MT-"]
+  ribo_prefixes: ["RPS", "RPL"]
+  n_mads: 5.0
+
+filtering:
+  min_genes_per_cell: 200
+  min_counts_per_cell: null
+  max_counts_per_cell: null
+  max_pct_mito: 20.0
+  max_pct_ribo: 100.0
+  min_complexity: null
+  drop_mad_outliers: false
+  min_cells_per_gene: 3
+  min_counts_per_gene: null
+  drop_constant_genes: true
+
+normalization:
+  target_sum: null
+  log_transform: true
+  scale: true
+  max_value: 10.0
+
+hvg:
+  n_top_genes: 2000
+  flavor: seurat
+  batch_key: dataset_name
+
+batch_correction:
+  method: harmony
+  batch_key: dataset_name
+  n_pcs: 50
+
+integration:
+  # Datasets excluded from the cross-dataset common-gene-space +
+  # Harmony integration step. Their per-sample QC/filter outputs are
+  # still written normally under data/processed/preprocessed/per_sample/
+  # -- they just never enter harmonize_gene_space()/integrate_datasets().
+  #
+  # Found during the real-data TEST 3+4 correctness pass: the strict
+  # gene-set intersection across all 27 datasets collapsed to 825 common
+  # genes. Tracing it back, 3 datasets were responsible; excluding them
+  # recovers 9,306 common genes (11x) for the other 24:
+  #   - GSM4104155_SC55-1.LB17001.matrix / GSM4104156_SC55-2.LB17002.matrix:
+  #     degraded libraries -- median ~30 genes/cell and ~700 counts/cell
+  #     after per-sample QC, ~87% of cells fail QC, so the tiny surviving
+  #     cell pool only supports ~4,800 genes past the min_cells_per_gene
+  #     filter.
+  #   - GSE281740_sclc_cellranger: reduced/targeted gene panel at the
+  #     source (6,907 genes total vs ~32-33k for the other 26 datasets),
+  #     not a whole-transcriptome assay.
+  exclude_datasets:
+    - GSM4104155_SC55-1.LB17001.matrix
+    - GSM4104156_SC55-2.LB17002.matrix
+    - GSE281740_sclc_cellranger

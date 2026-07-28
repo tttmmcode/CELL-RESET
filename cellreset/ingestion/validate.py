@@ -158,6 +158,12 @@ def validate_constant_features(matrix, axis: int = 0) -> int:
     Detect constant rows/columns.
     """
 
+    if matrix.shape[0] == 0 or matrix.shape[1] == 0:
+        # An empty matrix has no rows/columns to index into (matrix[[0], :]
+        # below would raise IndexError) and trivially has no constant
+        # features either way.
+        return 0
+
     if matrix.shape[0] * matrix.shape[1] > MAX_DENSE_VALIDATION_ELEMENTS:
         logger.info(
             "Skipping exact constant-feature check on a %sx%s matrix (too large)",

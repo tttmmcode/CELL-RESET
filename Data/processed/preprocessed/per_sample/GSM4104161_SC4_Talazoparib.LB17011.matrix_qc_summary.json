@@ -1,0 +1,35 @@
+{
+    "dataset_name": "GSM4104161_SC4_Talazoparib.LB17011.matrix",
+    "errors": [],
+    "filter_stats": {
+        "cells_after": 5851,
+        "cells_before": 5851,
+        "cells_removed": 0,
+        "dataset_name": "GSM4104161_SC4_Talazoparib.LB17011.matrix",
+        "genes_after": 19887,
+        "genes_before": 32738,
+        "genes_removed": 12851,
+        "removal_reasons": {
+            "constant_gene": 0,
+            "max_pct_mito": 0,
+            "max_pct_ribo": 0,
+            "min_cells_per_gene": 12851,
+            "min_genes_per_cell": 0
+        }
+    },
+    "median_complexity": 0.878227624519114,
+    "median_counts_per_cell": 9840.0,
+    "median_genes_per_cell": 3241.0,
+    "median_pct_mito": 4.606365203857422,
+    "median_pct_ribo": 25.283018112182617,
+    "missing_values_pct": 0.0,
+    "n_cells": 5851,
+    "n_constant_genes": 10139,
+    "n_duplicate_cells": 0,
+    "n_duplicate_genes": 0,
+    "n_genes": 32738,
+    "n_invalid_genes": 0,
+    "n_low_abundance_genes": 12851,
+    "n_mad_outlier_cells": 73,
+    "warnings": []
+}
