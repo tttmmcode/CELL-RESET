@@ -1,0 +1,16 @@
+{
+    "additional": {
+        "category": "single_cell",
+        "is_reference_table": false,
+        "source_hint": "GSE138267"
+    },
+    "cells": 40166,
+    "dataset_name": "GSM4104147_SC39.LB17019.matrix",
+    "file_size": 64107090,
+    "file_type": "10x_archive",
+    "genes": 32738,
+    "load_time_seconds": 10.331094,
+    "processing_time_seconds": 0.0,
+    "source_path": "C:\\CELLRESET\\CELL-RESET\\data\\raw\\GSE138267_RAW\\GSM4104147_SC39.LB17019.matrix.tar.gz",
+    "timestamp": "2026-07-28T13:07:47"
+}

@@ -1,0 +1,138 @@
+import numpy as np
+import pytest
+from scipy import sparse
+
+from cellreset.ingestion.validate import (
+    validate_dataset,
+    validate_matrix_basic,
+    validate_duplicates,
+    validate_constant_features,
+    validate_shape,
+    validate_anndata,
+)
+
+
+def test_validate_dataset_clean_matrix():
+    matrix = np.array([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])
+
+    report = validate_dataset("test", matrix)
+
+    assert report.is_valid is True
+    assert report.n_cells == 3
+    assert report.n_genes == 2
+    assert report.errors == []
+
+
+def test_validate_dataset_flags_infinite_values():
+    matrix = np.array([[1.0, np.inf], [3.0, 4.0]])
+
+    report = validate_dataset("test", matrix)
+
+    assert report.is_valid is False
+    assert any("Infinite" in e for e in report.errors)
+
+
+def test_validate_dataset_flags_nan_values():
+    # Regression test: validate_matrix_basic() computed nan_values but
+    # validate_dataset() never checked it, unlike negative_values/inf_values
+    # -- a matrix with explicit NaNs silently passed validation.
+    matrix = np.array([[1.0, np.nan], [3.0, 4.0]])
+
+    report = validate_dataset("test", matrix)
+
+    assert report.is_valid is False
+    assert any("NaN" in e for e in report.errors)
+
+
+def test_validate_dataset_flags_nan_in_sparse_matrix():
+    matrix = sparse.csr_matrix(np.array([[1.0, 0.0], [0.0, 4.0]]))
+    matrix.data[0] = np.nan  # inject an explicit NaN into stored values
+
+    report = validate_dataset("test", matrix)
+
+    assert report.is_valid is False
+    assert any("NaN" in e for e in report.errors)
+
+
+def test_validate_dataset_strict_raises_on_error():
+    matrix = np.array([[1.0, np.inf]])
+
+    with pytest.raises(ValueError):
+        validate_dataset("test", matrix, strict=True)
+
+
+def test_validate_matrix_basic_sparse_checks_only_stored_values():
+    matrix = sparse.csr_matrix(np.array([[0.0, -1.0], [0.0, 0.0]]))
+
+    issues = validate_matrix_basic(matrix)
+
+    assert issues["negative_values"] == 1.0
+    assert issues["inf_values"] == 0.0
+    assert issues["nan_values"] == 0.0
+
+
+def test_validate_duplicates_detects_duplicate_cells():
+    # Rows 0 and 2 are identical duplicate cell profiles. validate_duplicates
+    # counts distinct value-groups that recur (1 group here), not total
+    # excess row instances.
+    matrix = np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [1.0, 2.0, 3.0]])
+
+    dup_cells = validate_duplicates(matrix, axis=0)
+
+    assert dup_cells == 1
+
+
+def test_validate_duplicates_no_false_positives_on_unique_rows():
+    matrix = np.array([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])
+
+    assert validate_duplicates(matrix, axis=0) == 0
+
+
+def test_validate_duplicates_detects_duplicate_genes():
+    # Columns 0 and 2 are identical duplicate gene profiles.
+    matrix = np.array([[1.0, 2.0, 1.0], [3.0, 4.0, 3.0]])
+
+    dup_genes = validate_duplicates(matrix, axis=1)
+
+    assert dup_genes == 1
+
+
+def test_validate_dataset_reports_duplicate_names():
+    matrix = np.array([[1.0, 2.0], [3.0, 4.0]])
+
+    report = validate_dataset(
+        "test",
+        matrix,
+        gene_names=["GENE1", "GENE1"],
+        cell_names=["cellA", "cellB"],
+    )
+
+    assert any("Duplicate gene names" in w for w in report.warnings)
+
+
+def test_validate_constant_features_detects_constant_gene():
+    # Gene column 0 is constant (all cells report 5.0).
+    matrix = np.array([[5.0, 1.0], [5.0, 2.0], [5.0, 3.0]])
+
+    const_genes = validate_constant_features(matrix, axis=1)
+
+    assert const_genes == 1
+
+
+def test_validate_shape():
+    matrix = np.zeros((5, 7))
+    assert validate_shape(matrix) == (5, 7)
+
+
+def test_validate_anndata_wrapper():
+    import anndata
+
+    adata = anndata.AnnData(X=np.array([[1.0, 2.0], [3.0, 4.0]]))
+    adata.var_names = ["g1", "g2"]
+    adata.obs_names = ["c1", "c2"]
+
+    report = validate_anndata(adata, dataset_name="test")
+
+    assert report.n_cells == 2
+    assert report.n_genes == 2
+    assert report.is_valid is True

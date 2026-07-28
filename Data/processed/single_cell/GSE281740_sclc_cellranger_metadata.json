@@ -1,0 +1,16 @@
+{
+    "additional": {
+        "category": "single_cell",
+        "is_reference_table": false,
+        "source_hint": "GSE281740"
+    },
+    "cells": 58069,
+    "dataset_name": "GSE281740_sclc_cellranger",
+    "file_size": 1607514055,
+    "file_type": "csv",
+    "genes": 6907,
+    "load_time_seconds": 200.944282,
+    "processing_time_seconds": 0.0,
+    "source_path": "C:\\CELLRESET\\CELL-RESET\\data\\raw\\GSE281740_sclc_cellranger.csv\\GSE281740_sclc_cellranger.csv",
+    "timestamp": "2026-07-28T13:23:09"
+}

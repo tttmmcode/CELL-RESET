@@ -1,0 +1,13 @@
+{
+    "constant_cells": 0,
+    "constant_genes": 0,
+    "dataset_name": "GSE281740_sclc_cellranger",
+    "duplicate_cells": 0,
+    "duplicate_genes": 0,
+    "errors": [],
+    "is_valid": true,
+    "missing_values_pct": 0.0,
+    "n_cells": 58069,
+    "n_genes": 6907,
+    "warnings": []
+}

@@ -1,0 +1,16 @@
+{
+    "additional": {
+        "category": "single_cell",
+        "is_reference_table": false,
+        "source_hint": "GSE138267"
+    },
+    "cells": 5851,
+    "dataset_name": "GSM4104161_SC4_Talazoparib.LB17011.matrix",
+    "file_size": 61473758,
+    "file_type": "10x_archive",
+    "genes": 32738,
+    "load_time_seconds": 8.820047,
+    "processing_time_seconds": 0.0,
+    "source_path": "C:\\CELLRESET\\CELL-RESET\\data\\raw\\GSE138267_RAW\\GSM4104161_SC4_Talazoparib.LB17011.matrix.tar.gz",
+    "timestamp": "2026-07-28T13:08:54"
+}

@@ -1,0 +1,16 @@
+{
+    "additional": {
+        "category": "single_cell",
+        "is_reference_table": false,
+        "source_hint": "GSE164404"
+    },
+    "cells": 6031,
+    "dataset_name": "GSM4998196_SCLC2_filtered_feature_bc_matrix",
+    "file_size": 34957901,
+    "file_type": "h5",
+    "genes": 33538,
+    "load_time_seconds": 3.327166,
+    "processing_time_seconds": 0.0,
+    "source_path": "C:\\CELLRESET\\CELL-RESET\\data\\raw\\GSE164404_RAW\\GSM4998196_SCLC2_filtered_feature_bc_matrix.h5",
+    "timestamp": "2026-07-28T13:23:14"
+}

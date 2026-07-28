@@ -1,0 +1,13 @@
+{
+    "constant_cells": 0,
+    "constant_genes": 0,
+    "dataset_name": "GSM4104154_SC4.LB17014.matrix",
+    "duplicate_cells": 0,
+    "duplicate_genes": 0,
+    "errors": [],
+    "is_valid": true,
+    "missing_values_pct": 0.0,
+    "n_cells": 3605,
+    "n_genes": 32738,
+    "warnings": []
+}

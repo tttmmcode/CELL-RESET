@@ -1,0 +1,16 @@
+{
+    "additional": {
+        "category": "single_cell",
+        "is_reference_table": false,
+        "source_hint": "GSE138267"
+    },
+    "cells": 4102,
+    "dataset_name": "GSM4104158_SC4_LY2606368.LB17003.matrix",
+    "file_size": 47713013,
+    "file_type": "10x_archive",
+    "genes": 32738,
+    "load_time_seconds": 5.991229,
+    "processing_time_seconds": 0.0,
+    "source_path": "C:\\CELLRESET\\CELL-RESET\\data\\raw\\GSE138267_RAW\\GSM4104158_SC4_LY2606368.LB17003.matrix.tar.gz",
+    "timestamp": "2026-07-28T13:08:34"
+}

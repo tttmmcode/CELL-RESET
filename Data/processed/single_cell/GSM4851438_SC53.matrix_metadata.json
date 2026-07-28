@@ -1,0 +1,16 @@
+{
+    "additional": {
+        "category": "single_cell",
+        "is_reference_table": false,
+        "source_hint": "GSE138267"
+    },
+    "cells": 6493,
+    "dataset_name": "GSM4851438_SC53.matrix",
+    "file_size": 56253819,
+    "file_type": "10x_archive",
+    "genes": 33538,
+    "load_time_seconds": 7.221185,
+    "processing_time_seconds": 0.0,
+    "source_path": "C:\\CELLRESET\\CELL-RESET\\data\\raw\\GSE138267_RAW\\GSM4851438_SC53.matrix.tar.gz",
+    "timestamp": "2026-07-28T13:11:54"
+}

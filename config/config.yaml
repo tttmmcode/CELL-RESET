@@ -1,0 +1,29 @@
+# =============================================================================
+# CELL-RESET v8.0 - Pipeline Configuration
+# =============================================================================
+#
+# All values here have hard-coded fallbacks in cellreset/config.py and
+# cellreset/constants.py. This file is optional -- the pipeline runs fine
+# without it. Edit values here to override defaults without touching code.
+
+project:
+  name: CELL-RESET
+  version: v8.0
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  external_dir: data/external
+  single_cell_subdir: single_cell
+  reference_subdir: reference
+
+logging:
+  level: INFO
+  log_dir: results/logs
+
+ingestion:
+  # If true, a single dataset failure aborts the whole pipeline run.
+  # If false (default), failures are logged and collected in the summary
+  # report while the rest of the datasets continue processing.
+  fail_fast: false

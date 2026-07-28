@@ -1,0 +1,62 @@
+# =============================================================================
+# CELL-RESET v8.0 - Dataset Registry
+# =============================================================================
+#
+# Describes the datasets expected under data/raw/. Used by
+# cellreset.config.infer_dataset_category() to route each discovered
+# dataset to the right ingestion path:
+#
+#   single_cell      -> load -> validate -> AnnData -> data/processed/single_cell/
+#   reference_table  -> load -> schema check -> data/processed/reference/
+#
+# This registry is optional: a dataset not listed here still gets
+# ingested, using filename heuristics to guess its category.
+
+datasets:
+
+  - name: GSE281740
+    accession: GSE281740
+    category: single_cell
+    source: GEO
+    format: cellranger_csv
+    description: >
+      SCLC single-cell RNA-seq, CellRanger-processed expression matrix (CSV).
+
+  - name: GSE138267
+    accession: GSE138267
+    category: single_cell
+    source: GEO
+    format: 10x_archive
+    description: >
+      SCLC single-cell RNA-seq, raw 10x Genomics matrices shipped as
+      per-sample .tar.gz archives (matrix.mtx / barcodes.tsv / genes.tsv).
+
+  - name: GSE164404
+    accession: GSE164404
+    category: single_cell
+    source: GEO
+    format: 10x_h5
+    description: >
+      SCLC single-cell RNA-seq, 10x Genomics filtered_feature_bc_matrix.h5.
+
+  - name: CCLE_expression
+    category: reference_table
+    source: DepMap
+    format: csv
+    description: >
+      CCLE bulk RNA-seq expression, cell line x gene (log2 TPM+1).
+
+  - name: CRISPRGeneEffect
+    category: reference_table
+    source: DepMap
+    format: csv
+    description: >
+      DepMap genome-wide CRISPR knockout gene-effect (Chronos) scores,
+      cell line x gene.
+
+  - name: sample_info
+    category: reference_table
+    source: DepMap
+    format: csv
+    description: >
+      DepMap cell line metadata / sample annotations, keyed by DepMap_ID.

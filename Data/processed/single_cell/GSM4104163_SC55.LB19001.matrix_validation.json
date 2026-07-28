@@ -1,0 +1,13 @@
+{
+    "constant_cells": 0,
+    "constant_genes": 0,
+    "dataset_name": "GSM4104163_SC55.LB19001.matrix",
+    "duplicate_cells": 0,
+    "duplicate_genes": 0,
+    "errors": [],
+    "is_valid": true,
+    "missing_values_pct": 0.0,
+    "n_cells": 4684,
+    "n_genes": 32738,
+    "warnings": []
+}

@@ -1,0 +1,16 @@
+{
+    "additional": {
+        "category": "reference_table",
+        "is_reference_table": true,
+        "source_hint": null
+    },
+    "cells": 1840,
+    "dataset_name": "sample_info",
+    "file_size": 461812,
+    "file_type": "csv",
+    "genes": 28,
+    "load_time_seconds": 0.221032,
+    "processing_time_seconds": 0.0,
+    "source_path": "C:\\CELLRESET\\CELL-RESET\\data\\raw\\sample_info.csv",
+    "timestamp": "2026-07-28T13:23:11"
+}

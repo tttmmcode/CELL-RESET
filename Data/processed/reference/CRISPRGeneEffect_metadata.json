@@ -1,0 +1,16 @@
+{
+    "additional": {
+        "category": "reference_table",
+        "is_reference_table": true,
+        "source_hint": null
+    },
+    "cells": 1208,
+    "dataset_name": "CRISPRGeneEffect",
+    "file_size": 440646050,
+    "file_type": "csv",
+    "genes": 18531,
+    "load_time_seconds": 12.47981,
+    "processing_time_seconds": 0.0,
+    "source_path": "C:\\CELLRESET\\CELL-RESET\\data\\raw\\CRISPRGeneEffect.csv",
+    "timestamp": "2026-07-28T13:16:26"
+}

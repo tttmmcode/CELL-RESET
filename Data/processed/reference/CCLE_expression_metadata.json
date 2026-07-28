@@ -1,0 +1,16 @@
+{
+    "additional": {
+        "category": "reference_table",
+        "is_reference_table": true,
+        "source_hint": null
+    },
+    "cells": 1406,
+    "dataset_name": "CCLE_expression",
+    "file_size": 428612351,
+    "file_type": "csv",
+    "genes": 19221,
+    "load_time_seconds": 11.800098,
+    "processing_time_seconds": 0.0,
+    "source_path": "C:\\CELLRESET\\CELL-RESET\\data\\raw\\CCLE_expression.csv",
+    "timestamp": "2026-07-28T13:12:06"
+}

@@ -1,0 +1,16 @@
+{
+    "additional": {
+        "category": "single_cell",
+        "is_reference_table": false,
+        "source_hint": "GSE138267"
+    },
+    "cells": 2176,
+    "dataset_name": "GSM4104164_SC68_cr.LB19003.matrix",
+    "file_size": 8054048,
+    "file_type": "10x_archive",
+    "genes": 33694,
+    "load_time_seconds": 21.165927,
+    "processing_time_seconds": 0.0,
+    "source_path": "C:\\CELLRESET\\CELL-RESET\\data\\raw\\GSE138267_RAW\\GSM4104164_SC68_cr.LB19003.matrix.tar.gz",
+    "timestamp": "2026-07-28T13:10:14"
+}
