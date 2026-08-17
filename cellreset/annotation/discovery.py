@@ -92,6 +92,26 @@ def synthesize_biological_findings(adata: "AnnData") -> dict[str, Any]:
         dataset_composition = sub["dataset_name"].value_counts(normalize=True)
         cell_line_composition = sub["cell_line"].value_counts(normalize=True)
 
+        # "Resistance" is a tumor-cell concept (resistance.py itself only
+        # computes its resistant_like/sensitive_like percentile cutoffs
+        # from malignant cells, and labels every non-malignant cell's
+        # resistance_class "non_malignant"). A cluster's headline
+        # resistance statistics must therefore be computed over the same
+        # `malignant` subset subtype_composition already uses above --
+        # NOT over `sub` (all cells in the cluster, including any
+        # myeloid/T-cell/fibroblast/unclassified cells the cluster
+        # happens to contain). Averaging over `sub` was a real bug: on
+        # real data, cluster 7 is only 34% malignant, and its all-cells
+        # mean_resistance_score (0.79 SD) was materially inflated
+        # relative to its malignant-only mean (0.31 SD) by non-tumor
+        # cells' scores on the same marker panels (e.g. fibroblasts
+        # genuinely express VIM/ZEB1 highly -- that's normal mesenchymal
+        # biology, not tumor EMT/plasticity). The *_all_cells fields
+        # below are kept for transparency, not deleted.
+        malignant_resistance = malignant["resistance_score"] if len(malignant) else pd.Series(dtype=float)
+        malignant_resistant_like = malignant["resistance_class"] if len(malignant) else pd.Series(dtype=object)
+        malignant_slfn11 = malignant["slfn11_expression"] if "slfn11_expression" in malignant.columns and len(malignant) else pd.Series(dtype=float)
+
         rows[cl] = {
             "n_cells": n,
             "malignant_fraction": float(sub["is_malignant"].mean()),
@@ -102,9 +122,10 @@ def synthesize_biological_findings(adata: "AnnData") -> dict[str, Any]:
             "NE_indeterminate_fraction": ne_indeterminate_fraction,
             "ambiguous_non_NE_fraction": ambiguous_fraction,
             "subtype_entropy": subtype_entropy,
-            "mean_resistance_score": float(sub["resistance_score"].mean()),
-            "resistant_like_fraction": float((sub["resistance_class"] == "resistant_like").mean()),
-            "mean_slfn11_expression": float(sub["slfn11_expression"].mean()) if "slfn11_expression" in sub else float("nan"),
+            "mean_resistance_score": float(malignant_resistance.mean()) if len(malignant_resistance) else float("nan"),
+            "mean_resistance_score_all_cells": float(sub["resistance_score"].mean()),
+            "resistant_like_fraction": float((malignant_resistant_like == "resistant_like").mean()) if len(malignant_resistant_like) else 0.0,
+            "mean_slfn11_expression": float(malignant_slfn11.mean()) if len(malignant_slfn11) else float("nan"),
             "drug_exposed_fraction": float(sub["treatment_class"].isin(["drug_exposed", "resistant_derivative"]).mean()),
             "top_dataset": str(dataset_composition.idxmax()) if len(dataset_composition) else "n/a",
             "top_dataset_fraction": float(dataset_composition.max()) if len(dataset_composition) else 0.0,
@@ -115,20 +136,23 @@ def synthesize_biological_findings(adata: "AnnData") -> dict[str, Any]:
     table = pd.DataFrame(rows).T
     for col in ("n_cells", "malignant_fraction", "hybrid_fraction", "NE_indeterminate_fraction",
                 "ambiguous_non_NE_fraction", "subtype_entropy", "mean_resistance_score",
-                "resistant_like_fraction", "mean_slfn11_expression", "drug_exposed_fraction",
-                "top_dataset_fraction", "n_distinct_source_datasets"):
+                "mean_resistance_score_all_cells", "resistant_like_fraction", "mean_slfn11_expression",
+                "drug_exposed_fraction", "top_dataset_fraction", "n_distinct_source_datasets"):
         table[col] = pd.to_numeric(table[col])
 
     priority_score = (
         _zscore(table["hybrid_fraction"])
         + _zscore(table["NE_indeterminate_fraction"])
-        + _zscore(table["mean_resistance_score"])
+        + _zscore(table["mean_resistance_score"].fillna(table["mean_resistance_score"].mean()))
         + 0.5 * _zscore(table["drug_exposed_fraction"])
     )
     table["priority_score"] = priority_score
     table = table.sort_values("priority_score", ascending=False)
 
-    global_mean_resistance = float(obs["resistance_score"].mean())
+    # Malignant-only baseline, consistent with mean_resistance_score now
+    # being malignant-only above -- comparing a malignant-only cluster
+    # mean against an all-cells cohort mean would be apples-to-oranges.
+    global_mean_resistance = float(obs.loc[obs["is_malignant"], "resistance_score"].mean())
     global_hybrid_fraction = float(
         obs.loc[obs["is_malignant"], "sclc_subtype"].astype(str).str.startswith("hybrid_").mean()
     )
@@ -159,8 +183,11 @@ def synthesize_biological_findings(adata: "AnnData") -> dict[str, Any]:
         f"ranks highest for downstream prioritization: dominant SCLC subtype call is '{top['dominant_subtype']}' "
         f"with {top['hybrid_fraction']*100:.1f}% hybrid-subtype and {top['NE_indeterminate_fraction']*100:.1f}% "
         f"NE-indeterminate cells (cohort baseline: {global_hybrid_fraction*100:.1f}% hybrid, "
-        f"{global_ne_indeterminate_fraction*100:.1f}% NE-indeterminate), a mean resistance score of "
-        f"{top['mean_resistance_score']:.2f} SD (cohort mean {global_mean_resistance:.2f}), and "
+        f"{global_ne_indeterminate_fraction*100:.1f}% NE-indeterminate), a mean resistance score (malignant "
+        f"cells only) of {top['mean_resistance_score']:.2f} SD (malignant-cell cohort mean {global_mean_resistance:.2f}; "
+        f"all-cells-in-cluster mean {top['mean_resistance_score_all_cells']:.2f} SD -- reported separately because "
+        f"only {top['malignant_fraction']*100:.0f}% of this cluster's cells are malignant, and resistance scoring "
+        f"is only biologically meaningful for tumor cells), and "
         f"{top['drug_exposed_fraction']*100:.0f}% of its cells sourced from drug-exposed/resistant-derivative "
         f"samples (predominantly {top['top_cell_line']}). This combination -- subtype ambiguity/hybridity plus an "
         f"elevated, experimentally-grounded resistance signature -- is the phenotype expected of a lineage-plastic, "

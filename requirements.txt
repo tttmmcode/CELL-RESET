@@ -35,6 +35,12 @@ igraph>=0.10
 leidenalg>=0.10   # Phase 3 clustering; sc.tl.leiden(flavor="igraph") backend
 
 # =========================
+# STATISTICAL VALIDATION
+# =========================
+pydeseq2>=0.4   # Phase 3 rigor layer (cellreset.validation): sample-level pseudobulk
+                # DE, fixes cell-level pseudoreplication in the original marker DE.
+
+# =========================
 # VISUALIZATION
 # =========================
 matplotlib>=3.7

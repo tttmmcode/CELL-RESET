@@ -13,10 +13,11 @@ authors = [
 ]
 
 # Core dependencies: only what the ingestion (Phase 1), preprocessing
-# (Phase 2), and cell-state annotation (Phase 3) pipelines actually
-# import. Later pipeline stages (trajectory, GRN, CTP, perturbation,
-# publication-quality visualization) pull in the optional groups below
-# as they're built out -- keeps `pip install -e .` fast and reliable.
+# (Phase 2), cell-state annotation (Phase 3), Phase 3 rigor/validation
+# layer, and Phase 4 trajectory pipelines actually import. Later
+# pipeline stages (GRN, CTP, perturbation, publication-quality
+# visualization) pull in the optional groups below as they're built
+# out -- keeps `pip install -e .` fast and reliable.
 dependencies = [
     "numpy>=1.24",
     "pandas>=2.0",
@@ -36,6 +37,12 @@ dependencies = [
     "umap-learn>=0.5.3",
     "igraph>=0.10",
     "leidenalg>=0.10",
+    # Phase 3 rigor layer (cellreset.validation): sample-level pseudobulk
+    # DE (DESeq2-equivalent), fixing cell-level pseudoreplication.
+    "pydeseq2>=0.4",
+    # Phase 4 trajectory (cellreset.trajectory): BH-FDR correction for
+    # pseudobulk trajectory-gene correlation.
+    "statsmodels>=0.14",
 ]
 
 [project.optional-dependencies]
@@ -87,6 +94,11 @@ all = [
 
 [tool.setuptools.packages.find]
 include = ["cellreset*"]
+
+[tool.setuptools.package-data]
+# TF panel resource (cellreset/resources/tf_panels/) -- see PROVENANCE.md
+# there. Ensures it's included in non-editable installs/wheels too.
+cellreset = ["resources/tf_panels/*.txt", "resources/tf_panels/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
