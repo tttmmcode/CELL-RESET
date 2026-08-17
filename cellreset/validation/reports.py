@@ -29,8 +29,14 @@ def build_validation_report(
     return {
         "summary": {
             "focal_cluster_survives_circularity_check": circularity.get("focal_cluster_survives_all_variants"),
-            "n_pseudobulk_comparisons_run": sum(1 for c in pseudobulk.get("comparisons", {}).values() if not c.get("skipped", True)),
-            "n_pseudobulk_comparisons_skipped": sum(1 for c in pseudobulk.get("comparisons", {}).values() if c.get("skipped", True)),
+            # NOTE: each comparison value is {"stats": {...}, "top_up_in_*": [...], ...}
+            # -- "skipped" lives inside ["stats"], not at the top level.
+            "n_pseudobulk_comparisons_run": sum(
+                1 for c in pseudobulk.get("comparisons", {}).values() if not c.get("stats", {}).get("skipped", True)
+            ),
+            "n_pseudobulk_comparisons_skipped": sum(
+                1 for c in pseudobulk.get("comparisons", {}).values() if c.get("stats", {}).get("skipped", True)
+            ),
             "n_tf_panel_total": tf_coverage.get("n_tfs_total"),
             "n_sclc_priority_tfs_missing_from_integrated": len(tf_coverage.get("sclc_priority_tfs_missing_from_integrated", [])),
             "n_depmap_sclc_lines_with_crispr": depmap.get("n_sclc_lines_with_crispr_data"),
