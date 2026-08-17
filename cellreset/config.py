@@ -46,6 +46,7 @@ CONFIG_DIR = PROJECT_ROOT / "config"
 CONFIG_PATH = CONFIG_DIR / "config.yaml"
 DATASETS_PATH = CONFIG_DIR / "datasets.yaml"
 PREPROCESSING_CONFIG_PATH = CONFIG_DIR / "preprocessing.yaml"
+ANNOTATION_CONFIG_PATH = CONFIG_DIR / "annotation.yaml"
 
 
 # ============================================================================
@@ -114,6 +115,61 @@ DEFAULT_PREPROCESSING_CONFIG: Dict[str, Any] = {
     },
     "integration": {
         "exclude_datasets": [],
+    },
+}
+
+# Default Phase 3 (cell-state annotation) parameters -- kept here for the
+# same reason DEFAULT_PREPROCESSING_CONFIG is: config/annotation.yaml
+# must degrade gracefully if missing/partial. Marker gene panels
+# themselves live in cellreset.annotation.types (domain-knowledge
+# constants, not typically user-tuned), not here.
+DEFAULT_ANNOTATION_CONFIG: Dict[str, Any] = {
+    "pca": {
+        "max_pcs": 50,
+        "random_state": 0,
+        "elbow_relative_threshold": 0.10,
+    },
+    "neighbors": {
+        "use_rep": "X_pca_harmony",
+        "n_neighbors": 15,
+        "metric": "euclidean",
+        "random_state": 0,
+        "candidate_n_neighbors": [10, 15, 30],
+    },
+    "umap": {
+        "min_dist": 0.5,
+        "spread": 1.0,
+        "random_state": 0,
+    },
+    "clustering": {
+        "resolutions": [0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.5],
+        "default_resolution": 0.8,
+        "flavor": "igraph",
+        "n_iterations": 2,
+        "random_state": 0,
+        "silhouette_max_cells": 5000,
+        "silhouette_tolerance": 0.25,
+        "small_cluster_cell_threshold": 50,
+    },
+    "markers": {
+        "method": "wilcoxon",
+        "n_genes": 50,
+        "min_log2fc": 1.0,
+        "max_pval_adj": 0.05,
+    },
+    "celltype": {
+        "malignant_score_threshold": 0.1,
+        "immune_ptprc_expressed_threshold": 0.5,
+        "lineage_score_threshold": 0.1,
+    },
+    "subtype": {
+        "subtype_score_threshold": 0.1,
+        "neuroendocrine_score_threshold": 0.1,
+        "hybrid_margin": 0.05,
+    },
+    "resistance": {
+        "resistant_percentile": 0.75,
+        "sensitive_percentile": 0.25,
     },
 }
 
@@ -188,6 +244,27 @@ def load_preprocessing_config(path: Optional[Path] = None) -> Dict[str, Any]:
     return merged
 
 
+def load_annotation_config(path: Optional[Path] = None) -> Dict[str, Any]:
+    """
+    Load config/annotation.yaml, merged over DEFAULT_ANNOTATION_CONFIG.
+
+    Same degrade-to-defaults contract as load_preprocessing_config():
+    a missing file, an empty file, or a file with only some sections
+    filled in are all handled gracefully.
+    """
+
+    overrides = _read_yaml(path or ANNOTATION_CONFIG_PATH)
+
+    merged: Dict[str, Any] = {}
+
+    for section, defaults in DEFAULT_ANNOTATION_CONFIG.items():
+        section_override = overrides.get(section) if isinstance(overrides, dict) else None
+        section_override = section_override if isinstance(section_override, dict) else {}
+        merged[section] = {**defaults, **section_override}
+
+    return merged
+
+
 def load_dataset_registry(path: Optional[Path] = None) -> List[Dict[str, Any]]:
     """
     Load config/datasets.yaml's `datasets:` list.
@@ -252,10 +329,13 @@ __all__ = [
     "CONFIG_PATH",
     "DATASETS_PATH",
     "PREPROCESSING_CONFIG_PATH",
+    "ANNOTATION_CONFIG_PATH",
     "DEFAULT_CONFIG",
     "DEFAULT_PREPROCESSING_CONFIG",
+    "DEFAULT_ANNOTATION_CONFIG",
     "load_config",
     "load_preprocessing_config",
+    "load_annotation_config",
     "load_dataset_registry",
     "infer_dataset_category",
 ]

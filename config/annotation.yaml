@@ -1,0 +1,60 @@
+# =============================================================================
+# CELL-RESET v8.0 - Phase 3 Cell-State Annotation Configuration
+# =============================================================================
+#
+# All values here have hard-coded fallbacks in
+# cellreset/annotation/types.py (see AnnotationConfig and friends) and
+# cellreset/config.py's DEFAULT_ANNOTATION_CONFIG. This file is optional
+# -- the annotation pipeline runs fine without it. Edit values here to
+# override defaults without touching code.
+#
+# Marker gene panels (cell type / SCLC subtype / resistance) are domain
+# -knowledge constants, not config -- see cellreset/annotation/types.py
+# for the literature citations behind each panel.
+
+pca:
+  max_pcs: 50
+  random_state: 0
+  elbow_relative_threshold: 0.10
+
+neighbors:
+  use_rep: X_pca_harmony
+  n_neighbors: 15
+  metric: euclidean
+  random_state: 0
+  candidate_n_neighbors: [10, 15, 30]
+
+umap:
+  min_dist: 0.5
+  spread: 1.0
+  random_state: 0
+
+clustering:
+  resolutions: [0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.5]
+  default_resolution: 0.8
+  flavor: igraph
+  n_iterations: 2
+  random_state: 0
+  silhouette_max_cells: 5000
+  silhouette_tolerance: 0.25
+  small_cluster_cell_threshold: 50
+
+markers:
+  method: wilcoxon
+  n_genes: 50
+  min_log2fc: 1.0
+  max_pval_adj: 0.05
+
+celltype:
+  malignant_score_threshold: 0.1
+  immune_ptprc_expressed_threshold: 0.5
+  lineage_score_threshold: 0.1
+
+subtype:
+  subtype_score_threshold: 0.1
+  neuroendocrine_score_threshold: 0.1
+  hybrid_margin: 0.05
+
+resistance:
+  resistant_percentile: 0.75
+  sensitive_percentile: 0.25

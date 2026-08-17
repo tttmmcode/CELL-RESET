@@ -60,6 +60,11 @@ PREPROCESSED_DIR = PROCESSED_DIR / "preprocessed"
 PREPROCESSED_PER_SAMPLE_SUBDIR = "per_sample"
 PREPROCESSED_INTEGRATED_SUBDIR = "integrated"
 
+# Phase 3 (cell-state annotation) output tree, nested under PROCESSED_DIR
+# alongside Phase 2's output it reads from (never writes into that
+# directory -- see cellreset/annotation).
+ANNOTATED_DIR = PROCESSED_DIR / "annotated"
+
 
 # ============================================================================
 # SUPPORTED FILE TYPES
@@ -188,6 +193,7 @@ __all__ = [
     "PREPROCESSED_DIR",
     "PREPROCESSED_PER_SAMPLE_SUBDIR",
     "PREPROCESSED_INTEGRATED_SUBDIR",
+    "ANNOTATED_DIR",
     "SUPPORTED_EXTENSIONS",
     "TEMP_EXTENSIONS",
     "IGNORE_EXTENSIONS",

@@ -32,6 +32,7 @@ umap-learn>=0.5.3
 networkx>=3.0
 python-louvain>=0.16
 igraph>=0.10
+leidenalg>=0.10   # Phase 3 clustering; sc.tl.leiden(flavor="igraph") backend
 
 # =========================
 # VISUALIZATION

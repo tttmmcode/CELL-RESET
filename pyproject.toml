@@ -12,11 +12,11 @@ authors = [
     { name = "Taheem Mustaneer" },
 ]
 
-# Core dependencies: only what the ingestion (Phase 1) and preprocessing
-# (Phase 2) pipelines actually import. Later pipeline stages (trajectory,
-# GRN, CTP, perturbation, publication-quality visualization) pull in the
-# optional groups below as they're built out -- keeps `pip install -e .`
-# fast and reliable.
+# Core dependencies: only what the ingestion (Phase 1), preprocessing
+# (Phase 2), and cell-state annotation (Phase 3) pipelines actually
+# import. Later pipeline stages (trajectory, GRN, CTP, perturbation,
+# publication-quality visualization) pull in the optional groups below
+# as they're built out -- keeps `pip install -e .` fast and reliable.
 dependencies = [
     "numpy>=1.24",
     "pandas>=2.0",
@@ -32,6 +32,10 @@ dependencies = [
     # incompatibly-shaped embedding from scanpy's harmony_integrate() as
     # currently written -- see cellreset/preprocessing/batch_correction.py.
     "harmonypy>=0.0.9,<0.1.0",
+    # Phase 3: UMAP embedding + Leiden clustering (sc.tl.umap / sc.tl.leiden).
+    "umap-learn>=0.5.3",
+    "igraph>=0.10",
+    "leidenalg>=0.10",
 ]
 
 [project.optional-dependencies]
