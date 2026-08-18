@@ -50,6 +50,15 @@ plotly>=5.15
 # =========================
 # GENE REGULATORY NETWORK INFERENCE
 # =========================
+# arboreto is installed but NOT used by cellreset.grn -- investigated
+# for Phase 5 and found genuinely incompatible with this project's
+# Python 3.14.5 / dask-distributed 2026.7.1 environment (two real,
+# diagnosed bugs; see cellreset/grn/network.py's module docstring and
+# results/reports/grn/final_phase5_report.md Section 9). Phase 5's
+# actual GRN inference is a native scikit-learn GENIE3-equivalent
+# (ExtraTreesRegressor + joblib, both already listed above/below) --
+# left installed rather than uninstalled in case arboreto is revisited
+# after an environment/version change; safe to remove otherwise.
 arboreto>=0.1.6
 pyscenic>=0.12.1
 

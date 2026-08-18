@@ -1,0 +1,38 @@
+"""
+CELL-RESET v8.0
+================
+
+Exceptions for the Phase 5 GRN / master-regulator-discovery layer.
+"""
+
+from __future__ import annotations
+
+from cellreset.ingestion.exceptions import CellResetError
+
+
+class GRNError(CellResetError):
+    """Base exception for all Phase 5 GRN errors."""
+    pass
+
+
+class GenePanelError(GRNError):
+    """Raised when building the GRN input gene panel (TF + target recovery) fails."""
+    pass
+
+
+class CellScopeError(GRNError):
+    """Raised when the stratified GRN cell-scope subsample cannot be built."""
+    pass
+
+
+class NetworkInferenceError(GRNError):
+    """Raised when GRNBoost2/arboreto network inference fails."""
+    pass
+
+
+class CandidateScoringError(GRNError):
+    """Raised when candidate-regulator multi-evidence scoring fails."""
+    pass
+
+
+__all__ = ["CellResetError", "GRNError", "GenePanelError", "CellScopeError", "NetworkInferenceError", "CandidateScoringError"]

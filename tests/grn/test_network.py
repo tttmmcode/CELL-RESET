@@ -1,0 +1,30 @@
+import pandas as pd
+import pytest
+
+from cellreset.grn.network import run_smoke_test
+from cellreset.grn.types import NetworkConfig
+
+from .conftest import make_grn_adata
+
+
+def test_run_smoke_test_produces_valid_network_structure():
+    adata = make_grn_adata(n_cells=150, n_genes=30, n_tfs=8, seed=3)
+
+    stats = run_smoke_test(adata, n_cells=100, n_tfs=8, n_targets=20, config=NetworkConfig(random_state=0))
+
+    assert stats["success"] is True
+    assert stats["n_edges_run1"] > 0
+    assert set(stats["output_columns"]) >= {"TF", "target", "importance"}
+    assert stats["n_cells"] == 100
+    assert stats["n_tfs"] == 8
+
+
+def test_run_smoke_test_is_deterministic_with_fixed_seed():
+    adata = make_grn_adata(n_cells=150, n_genes=30, n_tfs=8, seed=3)
+
+    stats = run_smoke_test(adata, n_cells=100, n_tfs=8, n_targets=20, config=NetworkConfig(random_state=0))
+
+    # Same input, same seed, run twice inside run_smoke_test itself.
+    assert stats["edge_set_identical_across_runs"] is True
+    assert stats["importance_correlation_across_runs"] is not None
+    assert stats["importance_correlation_across_runs"] > 0.9
