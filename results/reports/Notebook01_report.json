@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-06-25T22:40:41.216525",
+    "n_datasets": 1,
+    "datasets": {
+        "Raw": {
+            "cells": 1406,
+            "genes": 19221,
+            "sparsity": 0.1697
+        }
+    },
+    "global_summary": {
+        "total_cells": 1406,
+        "total_genes": 19221,
+        "avg_cells_per_dataset": 1406.0
+    }
+}

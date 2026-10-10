@@ -1,0 +1,675 @@
+{
+    "caveat": "Pseudotime is a computational ordering, not biological time. PAGA connectivity is undirected. Neither proves causality or the real chronological order of events in this cross-sectional cohort -- see pseudotime.py's module docstring.",
+    "part_malignant_subset": {
+        "largest_component_fraction": 1.0,
+        "n_connected_components": 1,
+        "n_malignant_cells": 113382,
+        "n_malignant_fraction_of_cohort": 0.9352866935583657,
+        "n_neighbors": 15
+    },
+    "part_paga": {
+        "cluster_ids": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+        ],
+        "connectivity_threshold_p75": 0.26244438534540926,
+        "edges_by_connectivity_desc": [
+            {
+                "cluster_a": "3",
+                "cluster_b": "4",
+                "connectivity": 0.5401646480580783
+            },
+            {
+                "cluster_a": "6",
+                "cluster_b": "8",
+                "connectivity": 0.47577796346711837
+            },
+            {
+                "cluster_a": "2",
+                "cluster_b": "4",
+                "connectivity": 0.4181281463613948
+            },
+            {
+                "cluster_a": "2",
+                "cluster_b": "3",
+                "connectivity": 0.3821256125482231
+            },
+            {
+                "cluster_a": "4",
+                "cluster_b": "5",
+                "connectivity": 0.3644733429905125
+            },
+            {
+                "cluster_a": "1",
+                "cluster_b": "9",
+                "connectivity": 0.3639112501371788
+            },
+            {
+                "cluster_a": "0",
+                "cluster_b": "3",
+                "connectivity": 0.32056690411117666
+            },
+            {
+                "cluster_a": "1",
+                "cluster_b": "6",
+                "connectivity": 0.29249987204210887
+            },
+            {
+                "cluster_a": "2",
+                "cluster_b": "5",
+                "connectivity": 0.28671325511864776
+            },
+            {
+                "cluster_a": "0",
+                "cluster_b": "4",
+                "connectivity": 0.2701978647189798
+            },
+            {
+                "cluster_a": "3",
+                "cluster_b": "5",
+                "connectivity": 0.2674378134105934
+            },
+            {
+                "cluster_a": "0",
+                "cluster_b": "2",
+                "connectivity": 0.26244438534540926
+            },
+            {
+                "cluster_a": "0",
+                "cluster_b": "5",
+                "connectivity": 0.1943172821760283
+            },
+            {
+                "cluster_a": "5",
+                "cluster_b": "6",
+                "connectivity": 0.1605123253972155
+            },
+            {
+                "cluster_a": "1",
+                "cluster_b": "8",
+                "connectivity": 0.14840458158358374
+            },
+            {
+                "cluster_a": "2",
+                "cluster_b": "6",
+                "connectivity": 0.14216340981318637
+            },
+            {
+                "cluster_a": "5",
+                "cluster_b": "9",
+                "connectivity": 0.14021437881267398
+            },
+            {
+                "cluster_a": "0",
+                "cluster_b": "8",
+                "connectivity": 0.14006128402996518
+            },
+            {
+                "cluster_a": "7",
+                "cluster_b": "9",
+                "connectivity": 0.13591099836518952
+            },
+            {
+                "cluster_a": "5",
+                "cluster_b": "7",
+                "connectivity": 0.10283928744195046
+            },
+            {
+                "cluster_a": "3",
+                "cluster_b": "7",
+                "connectivity": 0.09974756429524272
+            },
+            {
+                "cluster_a": "0",
+                "cluster_b": "1",
+                "connectivity": 0.09126198605027766
+            },
+            {
+                "cluster_a": "4",
+                "cluster_b": "7",
+                "connectivity": 0.07077356427139474
+            },
+            {
+                "cluster_a": "5",
+                "cluster_b": "8",
+                "connectivity": 0.06850917748986869
+            },
+            {
+                "cluster_a": "2",
+                "cluster_b": "7",
+                "connectivity": 0.0652704605998439
+            },
+            {
+                "cluster_a": "4",
+                "cluster_b": "6",
+                "connectivity": 0.05199361549687507
+            },
+            {
+                "cluster_a": "2",
+                "cluster_b": "9",
+                "connectivity": 0.04712931740195929
+            },
+            {
+                "cluster_a": "0",
+                "cluster_b": "7",
+                "connectivity": 0.04473682133838384
+            },
+            {
+                "cluster_a": "6",
+                "cluster_b": "7",
+                "connectivity": 0.042377115174237256
+            },
+            {
+                "cluster_a": "1",
+                "cluster_b": "2",
+                "connectivity": 0.03072774216991899
+            },
+            {
+                "cluster_a": "0",
+                "cluster_b": "6",
+                "connectivity": 0.0282563021352259
+            },
+            {
+                "cluster_a": "4",
+                "cluster_b": "8",
+                "connectivity": 0.026148192309144478
+            },
+            {
+                "cluster_a": "1",
+                "cluster_b": "4",
+                "connectivity": 0.025685304800061683
+            },
+            {
+                "cluster_a": "3",
+                "cluster_b": "8",
+                "connectivity": 0.02546053159413304
+            },
+            {
+                "cluster_a": "3",
+                "cluster_b": "6",
+                "connectivity": 0.024312207573299514
+            },
+            {
+                "cluster_a": "1",
+                "cluster_b": "3",
+                "connectivity": 0.024046994088623146
+            },
+            {
+                "cluster_a": "1",
+                "cluster_b": "5",
+                "connectivity": 0.016693924585569443
+            },
+            {
+                "cluster_a": "4",
+                "cluster_b": "9",
+                "connectivity": 0.015551453138457084
+            },
+            {
+                "cluster_a": "7",
+                "cluster_b": "8",
+                "connectivity": 0.009337167429137636
+            },
+            {
+                "cluster_a": "6",
+                "cluster_b": "9",
+                "connectivity": 0.0052614642052983985
+            },
+            {
+                "cluster_a": "1",
+                "cluster_b": "7",
+                "connectivity": 0.004291281017459887
+            },
+            {
+                "cluster_a": "2",
+                "cluster_b": "8",
+                "connectivity": 0.0031894395881099857
+            },
+            {
+                "cluster_a": "0",
+                "cluster_b": "9",
+                "connectivity": 0.0030019534982686654
+            },
+            {
+                "cluster_a": "3",
+                "cluster_b": "9",
+                "connectivity": 0.0024759513823696833
+            },
+            {
+                "cluster_a": "8",
+                "cluster_b": "9",
+                "connectivity": 0.0014849757680040565
+            }
+        ],
+        "groups": "leiden",
+        "n_edges_total": 45,
+        "strong_edges_top_quartile": [
+            {
+                "cluster_a": "3",
+                "cluster_b": "4",
+                "connectivity": 0.5401646480580783
+            },
+            {
+                "cluster_a": "6",
+                "cluster_b": "8",
+                "connectivity": 0.47577796346711837
+            },
+            {
+                "cluster_a": "2",
+                "cluster_b": "4",
+                "connectivity": 0.4181281463613948
+            },
+            {
+                "cluster_a": "2",
+                "cluster_b": "3",
+                "connectivity": 0.3821256125482231
+            },
+            {
+                "cluster_a": "4",
+                "cluster_b": "5",
+                "connectivity": 0.3644733429905125
+            },
+            {
+                "cluster_a": "1",
+                "cluster_b": "9",
+                "connectivity": 0.3639112501371788
+            },
+            {
+                "cluster_a": "0",
+                "cluster_b": "3",
+                "connectivity": 0.32056690411117666
+            },
+            {
+                "cluster_a": "1",
+                "cluster_b": "6",
+                "connectivity": 0.29249987204210887
+            },
+            {
+                "cluster_a": "2",
+                "cluster_b": "5",
+                "connectivity": 0.28671325511864776
+            },
+            {
+                "cluster_a": "0",
+                "cluster_b": "4",
+                "connectivity": 0.2701978647189798
+            },
+            {
+                "cluster_a": "3",
+                "cluster_b": "5",
+                "connectivity": 0.2674378134105934
+            },
+            {
+                "cluster_a": "0",
+                "cluster_b": "2",
+                "connectivity": 0.26244438534540926
+            }
+        ]
+    },
+    "part_proposed_transition_checks": {
+        "0_vs_discovery_priority_cluster_5": {
+            "cluster_a": "0",
+            "cluster_b": "5",
+            "connectivity": 0.1943172821760283,
+            "is_strong_edge": false,
+            "n_edges_total": 45,
+            "rank": 13
+        },
+        "0_vs_resistance_focal_cluster_7": {
+            "cluster_a": "0",
+            "cluster_b": "7",
+            "connectivity": 0.04473682133838384,
+            "is_strong_edge": false,
+            "n_edges_total": 45,
+            "rank": 28
+        },
+        "9_vs_discovery_priority_cluster_5": {
+            "cluster_a": "9",
+            "cluster_b": "5",
+            "connectivity": 0.14021437881267398,
+            "is_strong_edge": false,
+            "n_edges_total": 45,
+            "rank": 17
+        },
+        "9_vs_resistance_focal_cluster_7": {
+            "cluster_a": "9",
+            "cluster_b": "7",
+            "connectivity": 0.13591099836518952,
+            "is_strong_edge": false,
+            "n_edges_total": 45,
+            "rank": 19
+        },
+        "resistance_focal_7_vs_discovery_priority_5": {
+            "cluster_a": "7",
+            "cluster_b": "5",
+            "connectivity": 0.10283928744195046,
+            "is_strong_edge": false,
+            "n_edges_total": 45,
+            "rank": 20
+        }
+    },
+    "part_pseudotime": {
+        "candidate_root_clusters": [
+            "9",
+            "0"
+        ],
+        "caveat": "Pseudotime is a computational ordering along diffusion geometry, anchored at a chosen root cell -- it is NOT biological/chronological time, and does not by itself establish which direction along the trajectory is temporally earlier. See this module's docstring.",
+        "per_root": {
+            "0": {
+                "mean_pseudotime_by_cluster": {
+                    "0": 0.020609859377145767,
+                    "1": 0.10793490707874298,
+                    "2": 0.04518714174628258,
+                    "3": 0.05269888415932655,
+                    "4": 0.04228556901216507,
+                    "5": 0.04972238466143608,
+                    "6": 0.1293494999408722,
+                    "7": 0.464512437582016,
+                    "8": 0.11905916035175323,
+                    "9": 0.10431914031505585
+                },
+                "n_unreachable_cells": 0,
+                "root_cell_index": 12234,
+                "unreachable_fraction": 0.0
+            },
+            "9": {
+                "mean_pseudotime_by_cluster": {
+                    "0": 0.11521437764167786,
+                    "1": 0.09425174444913864,
+                    "2": 0.09154798835515976,
+                    "3": 0.11853047460317612,
+                    "4": 0.10171006619930267,
+                    "5": 0.07955013960599899,
+                    "6": 0.1733672171831131,
+                    "7": 0.46087148785591125,
+                    "8": 0.17716862261295319,
+                    "9": 0.012005082331597805
+                },
+                "n_unreachable_cells": 0,
+                "root_cell_index": 45905,
+                "unreachable_fraction": 0.0
+            }
+        },
+        "primary_root_cluster": "9",
+        "root_sensitivity_pairwise_spearman": [
+            {
+                "n_cells_compared": 113382,
+                "root_a": "9",
+                "root_b": "0",
+                "spearman_rho": -0.25911695230698095
+            }
+        ]
+    },
+    "part_trajectory_associated_genes": {
+        "early_pseudotime_genes": [
+            {
+                "gene": "PFDN5",
+                "padj": 2.500890353005902e-12,
+                "pvalue": 3.842975719749022e-14,
+                "spearman_rho": -0.6314763670796182
+            },
+            {
+                "gene": "SNRPD2",
+                "padj": 1.439007110651286e-11,
+                "pvalue": 2.7988425427453553e-13,
+                "spearman_rho": -0.6144480391383257
+            },
+            {
+                "gene": "RPS25",
+                "padj": 1.5724806025133987e-11,
+                "pvalue": 3.1091385220552906e-13,
+                "spearman_rho": -0.6135169257476525
+            },
+            {
+                "gene": "WDR83OS",
+                "padj": 4.873717533668094e-11,
+                "pvalue": 1.162653441300577e-12,
+                "spearman_rho": -0.60157026749783
+            },
+            {
+                "gene": "UQCRB",
+                "padj": 5.110819831516346e-11,
+                "pvalue": 1.224707524638024e-12,
+                "spearman_rho": -0.6010889292196008
+            },
+            {
+                "gene": "RPL30",
+                "padj": 6.991304526909934e-11,
+                "pvalue": 1.7955316805625128e-12,
+                "spearman_rho": -0.597522291485836
+            },
+            {
+                "gene": "COX6B1",
+                "padj": 2.565328190082435e-10,
+                "pvalue": 8.049385681324641e-12,
+                "spearman_rho": -0.5830979247218496
+            },
+            {
+                "gene": "RPS27A",
+                "padj": 4.75265675818483e-10,
+                "pvalue": 1.6087329452269736e-11,
+                "spearman_rho": -0.5761934822062653
+            },
+            {
+                "gene": "RPS15",
+                "padj": 9.998528597915806e-10,
+                "pvalue": 3.8571585715149086e-11,
+                "spearman_rho": -0.5672374339146218
+            },
+            {
+                "gene": "RPL6",
+                "padj": 1.3408249488495279e-09,
+                "pvalue": 5.3598418329252566e-11,
+                "spearman_rho": -0.5637970488439991
+            },
+            {
+                "gene": "RPL38",
+                "padj": 2.8097986782475962e-09,
+                "pvalue": 1.2862392402036062e-10,
+                "spearman_rho": -0.5544464609800364
+            },
+            {
+                "gene": "RPL12",
+                "padj": 9.518580626088419e-09,
+                "pvalue": 5.152180431118753e-10,
+                "spearman_rho": -0.5390041821194665
+            },
+            {
+                "gene": "RPS3A",
+                "padj": 9.59323312245788e-09,
+                "pvalue": 5.20587011265982e-10,
+                "spearman_rho": -0.538885820247771
+            },
+            {
+                "gene": "RPL39",
+                "padj": 1.0214105618132016e-08,
+                "pvalue": 5.608648152660069e-10,
+                "spearman_rho": -0.5380336147715616
+            },
+            {
+                "gene": "RPS19",
+                "padj": 1.390997951332553e-08,
+                "pvalue": 8.011765548186637e-10,
+                "spearman_rho": -0.5339225124279965
+            },
+            {
+                "gene": "RPS27",
+                "padj": 2.3214855853845104e-08,
+                "pvalue": 1.4294124655333382e-09,
+                "spearman_rho": -0.5271285409926617
+            },
+            {
+                "gene": "RPL8",
+                "padj": 2.959824989203344e-08,
+                "pvalue": 1.879708326476656e-09,
+                "spearman_rho": -0.5238617533338594
+            },
+            {
+                "gene": "RPS28",
+                "padj": 4.9204088138170274e-08,
+                "pvalue": 3.3950731536330568e-09,
+                "spearman_rho": -0.5166890239090982
+            },
+            {
+                "gene": "RPS24",
+                "padj": 4.953515003361759e-08,
+                "pvalue": 3.427964390892943e-09,
+                "spearman_rho": -0.5165706620374023
+            },
+            {
+                "gene": "RPS11",
+                "padj": 1.0855116901945462e-07,
+                "pvalue": 8.410207700733589e-09,
+                "spearman_rho": -0.5053499566006471
+            }
+        ],
+        "fdr_alpha": 0.05,
+        "late_pseudotime_genes": [
+            {
+                "gene": "BRIP1",
+                "padj": 5.660410978517649e-25,
+                "pvalue": 6.082539198922898e-29,
+                "spearman_rho": 0.8183020871923548
+            },
+            {
+                "gene": "CHEK1",
+                "padj": 6.365153432254899e-22,
+                "pvalue": 1.3679676407167202e-25,
+                "spearman_rho": 0.7883536400089908
+            },
+            {
+                "gene": "NFATC2IP",
+                "padj": 1.773911840890109e-21,
+                "pvalue": 5.718606837169919e-25,
+                "spearman_rho": 0.7822078083496012
+            },
+            {
+                "gene": "SAV1",
+                "padj": 7.745205704321691e-20,
+                "pvalue": 3.329123449095934e-23,
+                "spearman_rho": 0.7635919409298695
+            },
+            {
+                "gene": "USP1",
+                "padj": 1.0619597093649437e-19,
+                "pvalue": 5.705779654872897e-23,
+                "spearman_rho": 0.760987927089087
+            },
+            {
+                "gene": "BRCA1",
+                "padj": 1.2199919842057542e-19,
+                "pvalue": 7.865841290817243e-23,
+                "spearman_rho": 0.7594202729121936
+            },
+            {
+                "gene": "BRCA2",
+                "padj": 2.284421408126985e-19,
+                "pvalue": 1.9554895333819455e-22,
+                "spearman_rho": 0.7549074446244307
+            },
+            {
+                "gene": "DTL",
+                "padj": 2.284421408126985e-19,
+                "pvalue": 1.9638266994429272e-22,
+                "spearman_rho": 0.7548861305066457
+            },
+            {
+                "gene": "EZH2",
+                "padj": 3.0234701932863316e-19,
+                "pvalue": 2.9240524113020617e-22,
+                "spearman_rho": 0.7528821343415513
+            },
+            {
+                "gene": "BTG3",
+                "padj": 9.986867155130793e-19,
+                "pvalue": 1.0731643192704484e-21,
+                "spearman_rho": 0.7462005839185671
+            },
+            {
+                "gene": "CHAF1A",
+                "padj": 1.7257343294146195e-18,
+                "pvalue": 2.0398750938707085e-21,
+                "spearman_rho": 0.7428212958591227
+            },
+            {
+                "gene": "STIL",
+                "padj": 4.255999968263441e-18,
+                "pvalue": 5.6596482592255276e-21,
+                "spearman_rho": 0.7373414731140874
+            },
+            {
+                "gene": "ATAD5",
+                "padj": 4.255999968263441e-18,
+                "pvalue": 5.94541151809851e-21,
+                "spearman_rho": 0.7370734601000669
+            },
+            {
+                "gene": "TCF19",
+                "padj": 7.728889076761233e-18,
+                "pvalue": 1.1627385243354531e-20,
+                "spearman_rho": 0.7333912019912472
+            },
+            {
+                "gene": "RCCD1",
+                "padj": 1.1193752368478793e-17,
+                "pvalue": 1.8042798788650536e-20,
+                "spearman_rho": 0.730945561023001
+            },
+            {
+                "gene": "DARS2",
+                "padj": 1.3152535560368432e-17,
+                "pvalue": 2.2613428859434226e-20,
+                "spearman_rho": 0.7296782815354343
+            },
+            {
+                "gene": "CCDC150",
+                "padj": 1.3756956658987241e-17,
+                "pvalue": 2.5130911584223416e-20,
+                "spearman_rho": 0.7290833984427577
+            },
+            {
+                "gene": "POLD3",
+                "padj": 1.3892255835306934e-17,
+                "pvalue": 2.687090103540993e-20,
+                "spearman_rho": 0.7287052929945693
+            },
+            {
+                "gene": "CCHCR1",
+                "padj": 4.4608453608428465e-17,
+                "pvalue": 9.107679116270586e-20,
+                "spearman_rho": 0.7216981319587027
+            },
+            {
+                "gene": "FEN1",
+                "padj": 5.272244610705958e-17,
+                "pvalue": 1.1330850227178074e-19,
+                "spearman_rho": 0.7204213682632369
+            }
+        ],
+        "min_abs_spearman_rho": 0.4,
+        "n_genes_tested": 9306,
+        "n_pseudo_samples": 115,
+        "n_significant": 1872,
+        "unit_of_replication": "pseudo-sample (dataset_name x pseudotime_bin), NOT individual cell"
+    },
+    "root_selection_criteria": {
+        "discovery_priority_cluster": "5",
+        "resistance_focal_cluster": "7",
+        "root_a_largest_low_drug_exposure_cluster": "9",
+        "root_b_lowest_malignant_resistance_cluster": "0"
+    },
+    "summary": {
+        "n_connected_components": 1,
+        "n_malignant_cells": 113382,
+        "n_pseudotime_significant_genes": 1872,
+        "primary_root_cluster": "9",
+        "runtime_seconds": 246.7086386680603
+    }
+}

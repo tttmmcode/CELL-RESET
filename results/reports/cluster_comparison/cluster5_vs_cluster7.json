@@ -1,0 +1,965 @@
+{
+    "comparison": {
+        "cluster_a": "5",
+        "cluster_b": "7",
+        "extra_panels_used": {
+            "cell_cycle_markers": [
+                "MKI67",
+                "PCNA",
+                "TOP2A",
+                "CCNB1",
+                "MCM2"
+            ],
+            "dissociation_stress_markers": [
+                "FOS",
+                "JUN",
+                "JUNB",
+                "FOSB",
+                "EGR1",
+                "ATF3",
+                "HSPA1A",
+                "HSPA1B",
+                "DNAJB1",
+                "DUSP1",
+                "NFKBIA",
+                "KLF4",
+                "KLF6",
+                "GADD45B",
+                "BTG2",
+                "IER2",
+                "RHOB",
+                "PPP1R15A",
+                "ARC"
+            ],
+            "hr_repair_markers": [
+                "BRCA1",
+                "BRCA2",
+                "BRIP1",
+                "RAD51",
+                "PALB2",
+                "FANCD2"
+            ]
+        },
+        "marker_gene_comparison": {
+            "cluster_a_dissociation_artifact_flag": {
+                "evidence": "INFERRED (>=8/20 top markers are canonical dissociation-stress genes -- van den Brink et al. 2017)",
+                "value": true
+            },
+            "cluster_b_dissociation_artifact_flag": {
+                "evidence": "INFERRED (>=8/20 top markers are canonical dissociation-stress genes -- van den Brink et al. 2017)",
+                "value": false
+            },
+            "jaccard_top30": {
+                "evidence": "COMPUTED",
+                "value": 0.0
+            },
+            "shared_top30_markers": {
+                "evidence": "COMPUTED",
+                "value": []
+            },
+            "top30_markers_a": {
+                "evidence": "COMPUTED",
+                "value": [
+                    "JUN",
+                    "RHOB",
+                    "IER2",
+                    "HSPA1A",
+                    "FOS",
+                    "PPP1R15A",
+                    "HSPA1B",
+                    "ARC",
+                    "ATF3",
+                    "FOSB",
+                    "DUSP1",
+                    "JUNB",
+                    "KLF4",
+                    "DNAJB1",
+                    "EGR1",
+                    "KLF6",
+                    "GADD45B",
+                    "BTG2",
+                    "RGS16",
+                    "NFKBIA",
+                    "ID1",
+                    "TRA2B",
+                    "ZFP36",
+                    "DUSP10",
+                    "BTG1",
+                    "SOX4",
+                    "GADD45G",
+                    "DNAJA1",
+                    "MCL1",
+                    "TSC22D1"
+                ]
+            },
+            "top30_markers_b": {
+                "evidence": "COMPUTED",
+                "value": [
+                    "UBB",
+                    "ZNF90",
+                    "UBA52",
+                    "FAU",
+                    "PFN1",
+                    "RPL23",
+                    "SERF2",
+                    "LGALS1",
+                    "RPL35",
+                    "RPS11",
+                    "UBC",
+                    "HIST3H2A",
+                    "RPS9",
+                    "ARPC2",
+                    "RPS23",
+                    "LGALS3",
+                    "RPL13",
+                    "RPL32",
+                    "ITM2B",
+                    "RPL18A",
+                    "TPT1",
+                    "FTH1",
+                    "RPL22L1",
+                    "RPS5",
+                    "TUBA4A",
+                    "RPLP0",
+                    "ARPC1B",
+                    "EMP3",
+                    "RPL11",
+                    "RPL37A"
+                ]
+            }
+        },
+        "per_cluster": {
+            "5": {
+                "cell_cycle_score_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": -0.23462946685703107
+                },
+                "cells_per_dataset": {
+                    "evidence": "OBSERVED",
+                    "value": {
+                        "GSM4104144_SC16.LB17028.matrix": 269,
+                        "GSM4104145_SC16.LB17029.matrix": 139,
+                        "GSM4104146_SC39.LB17018.matrix": 1003,
+                        "GSM4104147_SC39.LB17019.matrix": 2903,
+                        "GSM4104148_SC39.LB17020.matrix": 287,
+                        "GSM4104149_SC49.LB17023.matrix": 910,
+                        "GSM4104150_SC49.LB17024.matrix": 138,
+                        "GSM4104151_SC49.LB17025.matrix": 671,
+                        "GSM4104152_SC4.LB17009.matrix": 376,
+                        "GSM4104153_SC4.LB17013.matrix": 275,
+                        "GSM4104154_SC4.LB17014.matrix": 268,
+                        "GSM4104157_SC55-3.LB17026.matrix": 28,
+                        "GSM4104158_SC4_LY2606368.LB17003.matrix": 190,
+                        "GSM4104159_SC4_LY2606368.LB17016.matrix": 146,
+                        "GSM4104160_SC4_Talazoparib.LB17004.matrix": 94,
+                        "GSM4104161_SC4_Talazoparib.LB17011.matrix": 180,
+                        "GSM4104162_SC4_Talazoparib.LB17015.matrix": 75,
+                        "GSM4104163_SC55.LB19001.matrix": 315,
+                        "GSM4104164_SC68_cr.LB19003.matrix": 127,
+                        "GSM4104165_SC68_veh.LB19002.matrix": 197,
+                        "GSM4104166_SC75.LB19004.matrix": 100,
+                        "GSM4851437_SC53cis.matrix": 48,
+                        "GSM4851438_SC53.matrix": 256,
+                        "GSM4998196_SCLC2_filtered_feature_bc_matrix": 1327
+                    }
+                },
+                "dissociation_stress_score_all_cells": {
+                    "evidence": "COMPUTED",
+                    "value": 0.7085512529135759
+                },
+                "dissociation_stress_score_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": 0.7015126944293009
+                },
+                "dominant_subtype_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": "ambiguous_non_NE"
+                },
+                "drug_exposed_fraction_malignant": {
+                    "evidence": "OBSERVED (parsed from real GEO sample names)",
+                    "value": 0.08854489164086687
+                },
+                "drug_exposed_fraction_per_dataset": {
+                    "evidence": "OBSERVED",
+                    "value": {
+                        "GSM4104144_SC16.LB17028.matrix": 0.0,
+                        "GSM4104145_SC16.LB17029.matrix": 0.0,
+                        "GSM4104146_SC39.LB17018.matrix": 0.0,
+                        "GSM4104147_SC39.LB17019.matrix": 0.0,
+                        "GSM4104148_SC39.LB17020.matrix": 0.0,
+                        "GSM4104149_SC49.LB17023.matrix": 0.0,
+                        "GSM4104150_SC49.LB17024.matrix": 0.0,
+                        "GSM4104151_SC49.LB17025.matrix": 0.0,
+                        "GSM4104152_SC4.LB17009.matrix": 0.0,
+                        "GSM4104153_SC4.LB17013.matrix": 0.0,
+                        "GSM4104154_SC4.LB17014.matrix": 0.0,
+                        "GSM4104157_SC55-3.LB17026.matrix": 0.0,
+                        "GSM4104158_SC4_LY2606368.LB17003.matrix": 1.0,
+                        "GSM4104159_SC4_LY2606368.LB17016.matrix": 1.0,
+                        "GSM4104160_SC4_Talazoparib.LB17004.matrix": 1.0,
+                        "GSM4104161_SC4_Talazoparib.LB17011.matrix": 1.0,
+                        "GSM4104162_SC4_Talazoparib.LB17015.matrix": 1.0,
+                        "GSM4104163_SC55.LB19001.matrix": 0.0,
+                        "GSM4104164_SC68_cr.LB19003.matrix": 1.0,
+                        "GSM4104165_SC68_veh.LB19002.matrix": 0.0,
+                        "GSM4104166_SC75.LB19004.matrix": 0.0,
+                        "GSM4851437_SC53cis.matrix": 1.0,
+                        "GSM4851438_SC53.matrix": 0.0,
+                        "GSM4998196_SCLC2_filtered_feature_bc_matrix": 0.0
+                    }
+                },
+                "hr_repair_score_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": -0.01908739789417766
+                },
+                "malignant_cells_per_dataset": {
+                    "evidence": "COMPUTED",
+                    "value": {
+                        "GSM4104144_SC16.LB17028.matrix": 268,
+                        "GSM4104145_SC16.LB17029.matrix": 138,
+                        "GSM4104146_SC39.LB17018.matrix": 1003,
+                        "GSM4104147_SC39.LB17019.matrix": 2799,
+                        "GSM4104148_SC39.LB17020.matrix": 284,
+                        "GSM4104149_SC49.LB17023.matrix": 528,
+                        "GSM4104150_SC49.LB17024.matrix": 127,
+                        "GSM4104151_SC49.LB17025.matrix": 576,
+                        "GSM4104152_SC4.LB17009.matrix": 376,
+                        "GSM4104153_SC4.LB17013.matrix": 275,
+                        "GSM4104154_SC4.LB17014.matrix": 268,
+                        "GSM4104157_SC55-3.LB17026.matrix": 21,
+                        "GSM4104158_SC4_LY2606368.LB17003.matrix": 190,
+                        "GSM4104159_SC4_LY2606368.LB17016.matrix": 146,
+                        "GSM4104160_SC4_Talazoparib.LB17004.matrix": 94,
+                        "GSM4104161_SC4_Talazoparib.LB17011.matrix": 180,
+                        "GSM4104162_SC4_Talazoparib.LB17015.matrix": 75,
+                        "GSM4104163_SC55.LB19001.matrix": 312,
+                        "GSM4104164_SC68_cr.LB19003.matrix": 126,
+                        "GSM4104165_SC68_veh.LB19002.matrix": 196,
+                        "GSM4104166_SC75.LB19004.matrix": 100,
+                        "GSM4851437_SC53cis.matrix": 47,
+                        "GSM4851438_SC53.matrix": 239,
+                        "GSM4998196_SCLC2_filtered_feature_bc_matrix": 1322
+                    }
+                },
+                "malignant_fraction": {
+                    "evidence": "COMPUTED",
+                    "value": 0.9387715559000194
+                },
+                "n_cells": {
+                    "evidence": "OBSERVED",
+                    "value": 10322
+                },
+                "n_distinct_datasets": {
+                    "evidence": "OBSERVED",
+                    "value": 24
+                },
+                "n_distinct_datasets_malignant": {
+                    "evidence": "OBSERVED",
+                    "value": 24
+                },
+                "n_malignant_cells": {
+                    "evidence": "COMPUTED",
+                    "value": 9690
+                },
+                "resistance_components_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": {
+                        "score_apoptosis_evasion": -0.20244449404983594,
+                        "score_dna_damage_response": 0.062027230097965694,
+                        "score_emt_plasticity": 0.04193416548155525,
+                        "score_mdr_efflux": -0.006210912500100204,
+                        "score_myc_activity": -0.39127619950510917,
+                        "slfn11_expression": 0.03558801859617233
+                    }
+                },
+                "resistance_score_all_cells": {
+                    "evidence": "COMPUTED",
+                    "value": 0.09455702285840878
+                },
+                "resistance_score_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": 0.055946633400709905
+                },
+                "resistance_score_per_dataset": {
+                    "evidence": "COMPUTED",
+                    "value": {
+                        "GSM4104144_SC16.LB17028.matrix": 0.16026117006801685,
+                        "GSM4104145_SC16.LB17029.matrix": 0.17334444401030383,
+                        "GSM4104146_SC39.LB17018.matrix": -0.17563116827978187,
+                        "GSM4104147_SC39.LB17019.matrix": 0.04481641131011815,
+                        "GSM4104148_SC39.LB17020.matrix": -0.13096960375282848,
+                        "GSM4104149_SC49.LB17023.matrix": 0.4452543615005833,
+                        "GSM4104150_SC49.LB17024.matrix": 0.025724020720043865,
+                        "GSM4104151_SC49.LB17025.matrix": 0.3912089225998517,
+                        "GSM4104152_SC4.LB17009.matrix": -0.00705291610709403,
+                        "GSM4104153_SC4.LB17013.matrix": -0.1240238719875708,
+                        "GSM4104154_SC4.LB17014.matrix": 0.08489728475990642,
+                        "GSM4104157_SC55-3.LB17026.matrix": 0.45521780500114317,
+                        "GSM4104158_SC4_LY2606368.LB17003.matrix": -0.3365663166770485,
+                        "GSM4104159_SC4_LY2606368.LB17016.matrix": -0.001705716602605344,
+                        "GSM4104160_SC4_Talazoparib.LB17004.matrix": 0.04765029644794454,
+                        "GSM4104161_SC4_Talazoparib.LB17011.matrix": 0.09773378489078548,
+                        "GSM4104162_SC4_Talazoparib.LB17015.matrix": -0.13704999912162733,
+                        "GSM4104163_SC55.LB19001.matrix": 0.07775795643607832,
+                        "GSM4104164_SC68_cr.LB19003.matrix": -0.14632809089773213,
+                        "GSM4104165_SC68_veh.LB19002.matrix": 0.0772417580447538,
+                        "GSM4104166_SC75.LB19004.matrix": -0.4993234933216554,
+                        "GSM4851437_SC53cis.matrix": 0.25601902608416366,
+                        "GSM4851438_SC53.matrix": 0.28522599202072463,
+                        "GSM4998196_SCLC2_filtered_feature_bc_matrix": 0.07948907561828356
+                    }
+                },
+                "subtype_scores_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": {
+                        "score_NE": 0.02944141717145164,
+                        "score_SCLC-A": -0.19430941968059312,
+                        "score_SCLC-N": 0.08846754782964832,
+                        "score_SCLC-P": -0.03968764630348887,
+                        "score_SCLC-Y": 0.03749303995750067
+                    }
+                },
+                "top_dataset_fraction": {
+                    "evidence": "OBSERVED",
+                    "value": 0.2812439449719047
+                }
+            },
+            "7": {
+                "cell_cycle_score_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": -0.22576612174610985
+                },
+                "cells_per_dataset": {
+                    "evidence": "OBSERVED",
+                    "value": {
+                        "GSM4104144_SC16.LB17028.matrix": 12,
+                        "GSM4104145_SC16.LB17029.matrix": 27,
+                        "GSM4104146_SC39.LB17018.matrix": 5,
+                        "GSM4104147_SC39.LB17019.matrix": 278,
+                        "GSM4104148_SC39.LB17020.matrix": 251,
+                        "GSM4104149_SC49.LB17023.matrix": 59,
+                        "GSM4104150_SC49.LB17024.matrix": 187,
+                        "GSM4104151_SC49.LB17025.matrix": 24,
+                        "GSM4104152_SC4.LB17009.matrix": 14,
+                        "GSM4104153_SC4.LB17013.matrix": 14,
+                        "GSM4104154_SC4.LB17014.matrix": 5,
+                        "GSM4104157_SC55-3.LB17026.matrix": 0,
+                        "GSM4104158_SC4_LY2606368.LB17003.matrix": 2,
+                        "GSM4104159_SC4_LY2606368.LB17016.matrix": 72,
+                        "GSM4104160_SC4_Talazoparib.LB17004.matrix": 7,
+                        "GSM4104161_SC4_Talazoparib.LB17011.matrix": 7,
+                        "GSM4104162_SC4_Talazoparib.LB17015.matrix": 12,
+                        "GSM4104163_SC55.LB19001.matrix": 18,
+                        "GSM4104164_SC68_cr.LB19003.matrix": 65,
+                        "GSM4104165_SC68_veh.LB19002.matrix": 126,
+                        "GSM4104166_SC75.LB19004.matrix": 21,
+                        "GSM4851437_SC53cis.matrix": 466,
+                        "GSM4851438_SC53.matrix": 127,
+                        "GSM4998196_SCLC2_filtered_feature_bc_matrix": 2
+                    }
+                },
+                "dissociation_stress_score_all_cells": {
+                    "evidence": "COMPUTED",
+                    "value": 0.293158377223464
+                },
+                "dissociation_stress_score_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": 0.2973513762808314
+                },
+                "dominant_subtype_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": "SCLC-Y"
+                },
+                "drug_exposed_fraction_malignant": {
+                    "evidence": "OBSERVED (parsed from real GEO sample names)",
+                    "value": 0.2730263157894737
+                },
+                "drug_exposed_fraction_per_dataset": {
+                    "evidence": "OBSERVED",
+                    "value": {
+                        "GSM4104144_SC16.LB17028.matrix": 0.0,
+                        "GSM4104145_SC16.LB17029.matrix": 0.0,
+                        "GSM4104146_SC39.LB17018.matrix": 0.0,
+                        "GSM4104147_SC39.LB17019.matrix": 0.0,
+                        "GSM4104148_SC39.LB17020.matrix": 0.0,
+                        "GSM4104149_SC49.LB17023.matrix": 0.0,
+                        "GSM4104150_SC49.LB17024.matrix": 0.0,
+                        "GSM4104151_SC49.LB17025.matrix": 0.0,
+                        "GSM4104152_SC4.LB17009.matrix": 0.0,
+                        "GSM4104153_SC4.LB17013.matrix": 0.0,
+                        "GSM4104154_SC4.LB17014.matrix": 0.0,
+                        "GSM4104158_SC4_LY2606368.LB17003.matrix": 1.0,
+                        "GSM4104159_SC4_LY2606368.LB17016.matrix": 1.0,
+                        "GSM4104160_SC4_Talazoparib.LB17004.matrix": 1.0,
+                        "GSM4104161_SC4_Talazoparib.LB17011.matrix": 1.0,
+                        "GSM4104162_SC4_Talazoparib.LB17015.matrix": 1.0,
+                        "GSM4104163_SC55.LB19001.matrix": 0.0,
+                        "GSM4104164_SC68_cr.LB19003.matrix": 1.0,
+                        "GSM4104165_SC68_veh.LB19002.matrix": 0.0,
+                        "GSM4104166_SC75.LB19004.matrix": 0.0,
+                        "GSM4851437_SC53cis.matrix": 1.0,
+                        "GSM4851438_SC53.matrix": 0.0,
+                        "GSM4998196_SCLC2_filtered_feature_bc_matrix": 0.0
+                    }
+                },
+                "hr_repair_score_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": -0.01378250593031969
+                },
+                "malignant_cells_per_dataset": {
+                    "evidence": "COMPUTED",
+                    "value": {
+                        "GSM4104144_SC16.LB17028.matrix": 2,
+                        "GSM4104145_SC16.LB17029.matrix": 11,
+                        "GSM4104146_SC39.LB17018.matrix": 5,
+                        "GSM4104147_SC39.LB17019.matrix": 243,
+                        "GSM4104148_SC39.LB17020.matrix": 18,
+                        "GSM4104149_SC49.LB17023.matrix": 12,
+                        "GSM4104150_SC49.LB17024.matrix": 8,
+                        "GSM4104151_SC49.LB17025.matrix": 3,
+                        "GSM4104152_SC4.LB17009.matrix": 11,
+                        "GSM4104153_SC4.LB17013.matrix": 9,
+                        "GSM4104154_SC4.LB17014.matrix": 2,
+                        "GSM4104157_SC55-3.LB17026.matrix": 0,
+                        "GSM4104158_SC4_LY2606368.LB17003.matrix": 2,
+                        "GSM4104159_SC4_LY2606368.LB17016.matrix": 10,
+                        "GSM4104160_SC4_Talazoparib.LB17004.matrix": 6,
+                        "GSM4104161_SC4_Talazoparib.LB17011.matrix": 5,
+                        "GSM4104162_SC4_Talazoparib.LB17015.matrix": 3,
+                        "GSM4104163_SC55.LB19001.matrix": 13,
+                        "GSM4104164_SC68_cr.LB19003.matrix": 22,
+                        "GSM4104165_SC68_veh.LB19002.matrix": 48,
+                        "GSM4104166_SC75.LB19004.matrix": 8,
+                        "GSM4851437_SC53cis.matrix": 118,
+                        "GSM4851438_SC53.matrix": 48,
+                        "GSM4998196_SCLC2_filtered_feature_bc_matrix": 1
+                    }
+                },
+                "malignant_fraction": {
+                    "evidence": "COMPUTED",
+                    "value": 0.3375902276513048
+                },
+                "n_cells": {
+                    "evidence": "OBSERVED",
+                    "value": 1801
+                },
+                "n_distinct_datasets": {
+                    "evidence": "OBSERVED",
+                    "value": 23
+                },
+                "n_distinct_datasets_malignant": {
+                    "evidence": "OBSERVED",
+                    "value": 23
+                },
+                "n_malignant_cells": {
+                    "evidence": "COMPUTED",
+                    "value": 608
+                },
+                "resistance_components_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": {
+                        "score_apoptosis_evasion": -0.19368714543595686,
+                        "score_dna_damage_response": -0.027398222651045624,
+                        "score_emt_plasticity": 0.23207914140672178,
+                        "score_mdr_efflux": -0.009922528734902167,
+                        "score_myc_activity": -0.26889441355036503,
+                        "slfn11_expression": 0.0220965389162302
+                    }
+                },
+                "resistance_score_all_cells": {
+                    "evidence": "COMPUTED",
+                    "value": 0.7856156060790227
+                },
+                "resistance_score_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": 0.3146651134698278
+                },
+                "resistance_score_per_dataset": {
+                    "evidence": "COMPUTED",
+                    "value": {
+                        "GSM4104144_SC16.LB17028.matrix": 0.9518857954925393,
+                        "GSM4104145_SC16.LB17029.matrix": 0.8480885209153662,
+                        "GSM4104146_SC39.LB17018.matrix": 0.31854389615347267,
+                        "GSM4104147_SC39.LB17019.matrix": 0.1328147779780152,
+                        "GSM4104148_SC39.LB17020.matrix": 0.2808944289280641,
+                        "GSM4104149_SC49.LB17023.matrix": 0.6090368099031075,
+                        "GSM4104150_SC49.LB17024.matrix": 0.49237645705033345,
+                        "GSM4104151_SC49.LB17025.matrix": 0.9633675370008689,
+                        "GSM4104152_SC4.LB17009.matrix": 0.4229406177417555,
+                        "GSM4104153_SC4.LB17013.matrix": -0.08321500818598104,
+                        "GSM4104154_SC4.LB17014.matrix": 0.5763348892227346,
+                        "GSM4104158_SC4_LY2606368.LB17003.matrix": -0.5625616111821272,
+                        "GSM4104159_SC4_LY2606368.LB17016.matrix": 0.3644415594158842,
+                        "GSM4104160_SC4_Talazoparib.LB17004.matrix": 0.5184260156103865,
+                        "GSM4104161_SC4_Talazoparib.LB17011.matrix": 0.3383102717861679,
+                        "GSM4104162_SC4_Talazoparib.LB17015.matrix": 0.5721772962739661,
+                        "GSM4104163_SC55.LB19001.matrix": 0.7386676349736303,
+                        "GSM4104164_SC68_cr.LB19003.matrix": 0.2941461221088393,
+                        "GSM4104165_SC68_veh.LB19002.matrix": 0.3498291823346456,
+                        "GSM4104166_SC75.LB19004.matrix": -0.3073414468215144,
+                        "GSM4851437_SC53cis.matrix": 0.5563529960136679,
+                        "GSM4851438_SC53.matrix": 0.3451639068735563,
+                        "GSM4998196_SCLC2_filtered_feature_bc_matrix": 0.30478004100176875
+                    }
+                },
+                "subtype_scores_malignant_only": {
+                    "evidence": "COMPUTED",
+                    "value": {
+                        "score_NE": -0.04639380243414298,
+                        "score_SCLC-A": -0.09888844738839661,
+                        "score_SCLC-N": -0.032533830274795096,
+                        "score_SCLC-P": -0.033425767682463026,
+                        "score_SCLC-Y": 0.23177381442881556
+                    }
+                },
+                "top_dataset_fraction": {
+                    "evidence": "OBSERVED",
+                    "value": 0.25874514158800666
+                }
+            }
+        },
+        "pseudobulk_comparison": {
+            "de_stats": {
+                "evidence": "COMPUTED (pydeseq2, sample-level replication)",
+                "value": {
+                    "alpha": 0.05,
+                    "condition_col": "leiden",
+                    "group_a": "5",
+                    "group_b": "7",
+                    "min_abs_log2fc": 1.0,
+                    "min_replicates_per_group": 3,
+                    "n_genes_tested": 9306,
+                    "n_replicates_a": 24,
+                    "n_replicates_b": 11,
+                    "n_significant": 786,
+                    "n_significant_down": 435,
+                    "n_significant_up": 351,
+                    "skipped": false,
+                    "top_down_genes": [
+                        "LGALS3",
+                        "CCL5",
+                        "EMP1",
+                        "HLA-DMA",
+                        "H3F3C",
+                        "MEF2C",
+                        "TIMP2",
+                        "ZNF90",
+                        "BLVRB",
+                        "HIST3H2A",
+                        "S100A4",
+                        "HIST1H2AL",
+                        "ZEB2",
+                        "EMP3",
+                        "TRPS1"
+                    ],
+                    "top_up_genes": [
+                        "LDLR",
+                        "IFI27",
+                        "PLIN5",
+                        "WHAMM",
+                        "SNAI1",
+                        "SRRM4",
+                        "SOCS3",
+                        "ZNF675",
+                        "HIST1H4E",
+                        "MAFF",
+                        "NEK11",
+                        "DHX57",
+                        "FASTKD2",
+                        "B4GALNT4",
+                        "SYDE2"
+                    ]
+                }
+            },
+            "pseudobulk_profile_spearman_correlation": {
+                "evidence": "COMPUTED (whole-transcriptome pseudobulk profile similarity, malignant cells only)",
+                "value": 0.901574274617178
+            },
+            "top_up_in_a": {
+                "evidence": "COMPUTED",
+                "value": [
+                    "LDLR",
+                    "IFI27",
+                    "PLIN5",
+                    "WHAMM",
+                    "SNAI1",
+                    "SRRM4",
+                    "SOCS3",
+                    "ZNF675",
+                    "HIST1H4E",
+                    "MAFF",
+                    "NEK11",
+                    "DHX57",
+                    "FASTKD2",
+                    "B4GALNT4",
+                    "SYDE2"
+                ]
+            },
+            "top_up_in_b": {
+                "evidence": "COMPUTED",
+                "value": [
+                    "LGALS3",
+                    "CCL5",
+                    "EMP1",
+                    "HLA-DMA",
+                    "H3F3C",
+                    "MEF2C",
+                    "TIMP2",
+                    "ZNF90",
+                    "BLVRB",
+                    "HIST3H2A",
+                    "S100A4",
+                    "HIST1H2AL",
+                    "ZEB2",
+                    "EMP3",
+                    "TRPS1"
+                ]
+            }
+        }
+    },
+    "leave_one_sample_out": {
+        "cluster_5": {
+            "cluster": "5",
+            "full_malignant_mean_resistance_score": 0.055946633400709905,
+            "leave_one_out": [
+                {
+                    "delta_from_full": -0.0029671296780766493,
+                    "excluded_dataset": "GSM4104144_SC16.LB17028.matrix",
+                    "mean_resistance_score_without": 0.052979503722633256,
+                    "n_cells_excluded": 268
+                },
+                {
+                    "delta_from_full": -0.001696073896997899,
+                    "excluded_dataset": "GSM4104145_SC16.LB17029.matrix",
+                    "mean_resistance_score_without": 0.054250559503712006,
+                    "n_cells_excluded": 138
+                },
+                {
+                    "delta_from_full": 0.026737945790898263,
+                    "excluded_dataset": "GSM4104146_SC39.LB17018.matrix",
+                    "mean_resistance_score_without": 0.08268457919160817,
+                    "n_cells_excluded": 1003
+                },
+                {
+                    "delta_from_full": 0.004520895607541188,
+                    "excluded_dataset": "GSM4104147_SC39.LB17019.matrix",
+                    "mean_resistance_score_without": 0.06046752900825109,
+                    "n_cells_excluded": 2799
+                },
+                {
+                    "delta_from_full": 0.005643654194302031,
+                    "excluded_dataset": "GSM4104148_SC39.LB17020.matrix",
+                    "mean_resistance_score_without": 0.061590287595011936,
+                    "n_cells_excluded": 284
+                },
+                {
+                    "delta_from_full": -0.022435546871505473,
+                    "excluded_dataset": "GSM4104149_SC49.LB17023.matrix",
+                    "mean_resistance_score_without": 0.03351108652920443,
+                    "n_cells_excluded": 528
+                },
+                {
+                    "delta_from_full": 0.0004013669152404739,
+                    "excluded_dataset": "GSM4104150_SC49.LB17024.matrix",
+                    "mean_resistance_score_without": 0.05634800031595038,
+                    "n_cells_excluded": 127
+                },
+                {
+                    "delta_from_full": -0.02118840010738486,
+                    "excluded_dataset": "GSM4104151_SC49.LB17025.matrix",
+                    "mean_resistance_score_without": 0.034758233293325044,
+                    "n_cells_excluded": 576
+                },
+                {
+                    "delta_from_full": 0.0025432500123399454,
+                    "excluded_dataset": "GSM4104152_SC4.LB17009.matrix",
+                    "mean_resistance_score_without": 0.05848988341304985,
+                    "n_cells_excluded": 376
+                },
+                {
+                    "delta_from_full": 0.005256706211553608,
+                    "excluded_dataset": "GSM4104153_SC4.LB17013.matrix",
+                    "mean_resistance_score_without": 0.06120333961226351,
+                    "n_cells_excluded": 275
+                },
+                {
+                    "delta_from_full": -0.000823474269185373,
+                    "excluded_dataset": "GSM4104154_SC4.LB17014.matrix",
+                    "mean_resistance_score_without": 0.05512315913152453,
+                    "n_cells_excluded": 268
+                },
+                {
+                    "delta_from_full": -0.0008671728827809588,
+                    "excluded_dataset": "GSM4104157_SC55-3.LB17026.matrix",
+                    "mean_resistance_score_without": 0.055079460517928946,
+                    "n_cells_excluded": 21
+                },
+                {
+                    "delta_from_full": 0.007850259001555171,
+                    "excluded_dataset": "GSM4104158_SC4_LY2606368.LB17003.matrix",
+                    "mean_resistance_score_without": 0.06379689240226508,
+                    "n_cells_excluded": 190
+                },
+                {
+                    "delta_from_full": 0.0008819408110314342,
+                    "excluded_dataset": "GSM4104159_SC4_LY2606368.LB17016.matrix",
+                    "mean_resistance_score_without": 0.05682857421174134,
+                    "n_cells_excluded": 146
+                },
+                {
+                    "delta_from_full": 8.126882800751217e-05,
+                    "excluded_dataset": "GSM4104160_SC4_Talazoparib.LB17004.matrix",
+                    "mean_resistance_score_without": 0.05602790222871742,
+                    "n_cells_excluded": 94
+                },
+                {
+                    "delta_from_full": -0.0007909240029667225,
+                    "excluded_dataset": "GSM4104161_SC4_Talazoparib.LB17011.matrix",
+                    "mean_resistance_score_without": 0.05515570939774318,
+                    "n_cells_excluded": 180
+                },
+                {
+                    "delta_from_full": 0.0015054339510322742,
+                    "excluded_dataset": "GSM4104162_SC4_Talazoparib.LB17015.matrix",
+                    "mean_resistance_score_without": 0.05745206735174218,
+                    "n_cells_excluded": 75
+                },
+                {
+                    "delta_from_full": -0.0007256486230576842,
+                    "excluded_dataset": "GSM4104163_SC55.LB19001.matrix",
+                    "mean_resistance_score_without": 0.05522098477765222,
+                    "n_cells_excluded": 312
+                },
+                {
+                    "delta_from_full": 0.002664848939941837,
+                    "excluded_dataset": "GSM4104164_SC68_cr.LB19003.matrix",
+                    "mean_resistance_score_without": 0.05861148234065174,
+                    "n_cells_excluded": 126
+                },
+                {
+                    "delta_from_full": -0.00043962970615467334,
+                    "excluded_dataset": "GSM4104165_SC68_veh.LB19002.matrix",
+                    "mean_resistance_score_without": 0.05550700369455523,
+                    "n_cells_excluded": 196
+                },
+                {
+                    "delta_from_full": 0.005790095169159182,
+                    "excluded_dataset": "GSM4104166_SC75.LB19004.matrix",
+                    "mean_resistance_score_without": 0.06173672856986909,
+                    "n_cells_excluded": 100
+                },
+                {
+                    "delta_from_full": -0.0009751532154020706,
+                    "excluded_dataset": "GSM4851437_SC53cis.matrix",
+                    "mean_resistance_score_without": 0.054971480185307835,
+                    "n_cells_excluded": 47
+                },
+                {
+                    "delta_from_full": -0.005798091917276843,
+                    "excluded_dataset": "GSM4851438_SC53.matrix",
+                    "mean_resistance_score_without": 0.05014854148343306,
+                    "n_cells_excluded": 239
+                },
+                {
+                    "delta_from_full": -0.0037193007423078767,
+                    "excluded_dataset": "GSM4998196_SCLC2_filtered_feature_bc_matrix",
+                    "mean_resistance_score_without": 0.05222733265840203,
+                    "n_cells_excluded": 1322
+                }
+            ],
+            "max_abs_delta": 0.026737945790898263,
+            "n_contributing_datasets": 24,
+            "single_sample_driven": false
+        },
+        "cluster_7": {
+            "cluster": "7",
+            "full_malignant_mean_resistance_score": 0.3146651134698278,
+            "leave_one_out": [
+                {
+                    "delta_from_full": -0.0021030385545303676,
+                    "excluded_dataset": "GSM4104144_SC16.LB17028.matrix",
+                    "mean_resistance_score_without": 0.3125620749152974,
+                    "n_cells_excluded": 2
+                },
+                {
+                    "delta_from_full": -0.009828571996483959,
+                    "excluded_dataset": "GSM4104145_SC16.LB17029.matrix",
+                    "mean_resistance_score_without": 0.3048365414733438,
+                    "n_cells_excluded": 11
+                },
+                {
+                    "delta_from_full": -3.21623771447066e-05,
+                    "excluded_dataset": "GSM4104146_SC39.LB17018.matrix",
+                    "mean_resistance_score_without": 0.3146329510926831,
+                    "n_cells_excluded": 5
+                },
+                {
+                    "delta_from_full": 0.12106748362879577,
+                    "excluded_dataset": "GSM4104147_SC39.LB17019.matrix",
+                    "mean_resistance_score_without": 0.43573259709862355,
+                    "n_cells_excluded": 243
+                },
+                {
+                    "delta_from_full": 0.0010302920707656593,
+                    "excluded_dataset": "GSM4104148_SC39.LB17020.matrix",
+                    "mean_resistance_score_without": 0.31569540554059344,
+                    "n_cells_excluded": 18
+                },
+                {
+                    "delta_from_full": -0.005926946908052566,
+                    "excluded_dataset": "GSM4104149_SC49.LB17023.matrix",
+                    "mean_resistance_score_without": 0.3087381665617752,
+                    "n_cells_excluded": 12
+                },
+                {
+                    "delta_from_full": -0.0023694845810734444,
+                    "excluded_dataset": "GSM4104150_SC49.LB17024.matrix",
+                    "mean_resistance_score_without": 0.31229562888875434,
+                    "n_cells_excluded": 8
+                },
+                {
+                    "delta_from_full": -0.003216706232385347,
+                    "excluded_dataset": "GSM4104151_SC49.LB17025.matrix",
+                    "mean_resistance_score_without": 0.31144840723744244,
+                    "n_cells_excluded": 3
+                },
+                {
+                    "delta_from_full": -0.001995026041861303,
+                    "excluded_dataset": "GSM4104152_SC4.LB17009.matrix",
+                    "mean_resistance_score_without": 0.3126700874279665,
+                    "n_cells_excluded": 11
+                },
+                {
+                    "delta_from_full": 0.005978165433893623,
+                    "excluded_dataset": "GSM4104153_SC4.LB17013.matrix",
+                    "mean_resistance_score_without": 0.3206432789037214,
+                    "n_cells_excluded": 9
+                },
+                {
+                    "delta_from_full": -0.0008635966196465228,
+                    "excluded_dataset": "GSM4104154_SC4.LB17014.matrix",
+                    "mean_resistance_score_without": 0.31380151685018126,
+                    "n_cells_excluded": 2
+                },
+                {
+                    "delta_from_full": 0.002895137705121953,
+                    "excluded_dataset": "GSM4104158_SC4_LY2606368.LB17003.matrix",
+                    "mean_resistance_score_without": 0.31756025117494974,
+                    "n_cells_excluded": 2
+                },
+                {
+                    "delta_from_full": -0.0008323820392316938,
+                    "excluded_dataset": "GSM4104159_SC4_LY2606368.LB17016.matrix",
+                    "mean_resistance_score_without": 0.3138327314305961,
+                    "n_cells_excluded": 10
+                },
+                {
+                    "delta_from_full": -0.002030839556218189,
+                    "excluded_dataset": "GSM4104160_SC4_Talazoparib.LB17004.matrix",
+                    "mean_resistance_score_without": 0.3126342739136096,
+                    "n_cells_excluded": 6
+                },
+                {
+                    "delta_from_full": -0.00019606267260646737,
+                    "excluded_dataset": "GSM4104161_SC4_Talazoparib.LB17011.matrix",
+                    "mean_resistance_score_without": 0.3144690507972213,
+                    "n_cells_excluded": 5
+                },
+                {
+                    "delta_from_full": -0.0012769199147312782,
+                    "excluded_dataset": "GSM4104162_SC4_Talazoparib.LB17015.matrix",
+                    "mean_resistance_score_without": 0.3133881935550965,
+                    "n_cells_excluded": 3
+                },
+                {
+                    "delta_from_full": -0.009263920637898215,
+                    "excluded_dataset": "GSM4104163_SC55.LB19001.matrix",
+                    "mean_resistance_score_without": 0.30540119283192957,
+                    "n_cells_excluded": 13
+                },
+                {
+                    "delta_from_full": 0.0007703375596275763,
+                    "excluded_dataset": "GSM4104164_SC68_cr.LB19003.matrix",
+                    "mean_resistance_score_without": 0.31543545102945536,
+                    "n_cells_excluded": 22
+                },
+                {
+                    "delta_from_full": -0.003014063045555848,
+                    "excluded_dataset": "GSM4104165_SC68_veh.LB19002.matrix",
+                    "mean_resistance_score_without": 0.31165105042427194,
+                    "n_cells_excluded": 48
+                },
+                {
+                    "delta_from_full": 0.00829342080388451,
+                    "excluded_dataset": "GSM4104166_SC75.LB19004.matrix",
+                    "mean_resistance_score_without": 0.3229585342737123,
+                    "n_cells_excluded": 8
+                },
+                {
+                    "delta_from_full": -0.05820238804116967,
+                    "excluded_dataset": "GSM4851437_SC53cis.matrix",
+                    "mean_resistance_score_without": 0.2564627254286581,
+                    "n_cells_excluded": 118
+                },
+                {
+                    "delta_from_full": -0.002614182291748146,
+                    "excluded_dataset": "GSM4851438_SC53.matrix",
+                    "mean_resistance_score_without": 0.31205093117807964,
+                    "n_cells_excluded": 48
+                },
+                {
+                    "delta_from_full": 1.628512762447132e-05,
+                    "excluded_dataset": "GSM4998196_SCLC2_filtered_feature_bc_matrix",
+                    "mean_resistance_score_without": 0.31468139859745226,
+                    "n_cells_excluded": 1
+                }
+            ],
+            "max_abs_delta": 0.12106748362879577,
+            "n_contributing_datasets": 23,
+            "single_sample_driven": false
+        }
+    },
+    "runtime_seconds": 113.35903668403625,
+    "trajectory_evidence_cross_reference": {
+        "mean_pseudotime_by_cluster_per_root": {
+            "evidence": "COMPUTED (already-run Phase 4 DPT, not recomputed)",
+            "value": {
+                "0": {
+                    "0": 0.020609859377145767,
+                    "1": 0.10793490707874298,
+                    "2": 0.04518714174628258,
+                    "3": 0.05269888415932655,
+                    "4": 0.04228556901216507,
+                    "5": 0.04972238466143608,
+                    "6": 0.1293494999408722,
+                    "7": 0.464512437582016,
+                    "8": 0.11905916035175323,
+                    "9": 0.10431914031505585
+                },
+                "9": {
+                    "0": 0.11521437764167786,
+                    "1": 0.09425174444913864,
+                    "2": 0.09154798835515976,
+                    "3": 0.11853047460317612,
+                    "4": 0.10171006619930267,
+                    "5": 0.07955013960599899,
+                    "6": 0.1733672171831131,
+                    "7": 0.46087148785591125,
+                    "8": 0.17716862261295319,
+                    "9": 0.012005082331597805
+                }
+            }
+        },
+        "paga_connectivity_5_vs_7": {
+            "evidence": "COMPUTED (already-run Phase 4 PAGA, not recomputed)",
+            "value": {
+                "cluster_a": "7",
+                "cluster_b": "5",
+                "connectivity": 0.10283928744195046,
+                "is_strong_edge": false,
+                "n_edges_total": 45,
+                "rank": 20
+            }
+        }
+    }
+}

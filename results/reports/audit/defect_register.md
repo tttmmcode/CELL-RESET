@@ -1,0 +1,282 @@
+# Defect Register — CELL-RESET v8.0
+
+Audit date: 2026-10-10. 31 confirmed defects. All were verified directly against code, data, logs, or git history (see `audit_evidence_index.md` for commands run); none are invented or restated uncritically from a prior report. Severity: **Critical** (blocks project completion or invalidates a headline claim) / **High** / **Medium** / **Low** / **Informational**. Confidence reflects how directly each defect was observed (Confirmed = read the exact code/data; Suspected = inferred from indirect evidence).
+
+---
+
+### DEF-001 — Resistance-score focal-cluster selection uses an unfiltered (all-cells) mean in three modules, not the malignant-only mean
+- **Category**: Software correctness / Scientific correctness (pseudoreplication-adjacent)
+- **Severity**: High | **Confidence**: Confirmed (read all four sites directly)
+- **Evidence**: `cellreset/validation/circularity.py:119`, `cellreset/validation/sensitivity.py:90`, `cellreset/validation/pipeline.py:82` all compute `adata.obs.groupby(cluster_key)["resistance_score"].mean().idxmax()` — unfiltered. By contrast, `cellreset/annotation/discovery.py:125` and `cellreset/trajectory/pipeline.py:75-76` correctly pre-filter to `is_malignant` before the same groupby.
+- **Reproduction**: `grep -n 'groupby.*resistance_score.*mean' cellreset/ -r` and inspect each call site's preceding lines for an `is_malignant` filter.
+- **Expected behavior**: every module that selects a "focal cluster" by resistance score should use the same, malignant-only definition established as correct in commit `961b247`.
+- **Actual behavior**: 3 of 5 call sites still use the pre-fix, all-cells definition.
+- **Root cause**: the bug fix (commit `961b247`) was applied to `discovery.py` only; the fix was never propagated to sibling modules computing the identical statistic.
+- **Scientific consequence**: in the current data, the all-cells mean happens to still select cluster 7 as focal in each case (confirmed: cluster 7's all-cells mean, 0.786, is also the cluster-wise maximum), so the *headline conclusion is not currently flipped*. But `validation/pipeline.py:82`'s use is the most consequential — it selects the focal cluster for the actual pseudobulk DE comparison (`cluster{focal_cluster}_vs_other_malignant`), and there is no guarantee the two definitions will always agree on future reruns or dataset changes.
+- **Downstream features affected**: ANNOT-004, ANNOT-005, ANNOT-006, STAT-002, STAT-003.
+- **Fix**: replace `adata.obs.groupby(...)` with `adata.obs[adata.obs["is_malignant"]].groupby(...)` at all three sites; add a regression test per module analogous to `test_discovery.py::test_mean_resistance_score_excludes_non_malignant_cells`; re-run the three affected analyses (VIM-removal circularity test, threshold-sensitivity sweep, pseudobulk DE suite) and diff old vs. new numbers in a short addendum.
+- **Test to verify fix**: a planted-synthetic test with a majority-non-malignant cluster whose all-cells mean and malignant-only mean would select *different* clusters as focal — asserting the malignant-only cluster is selected.
+- **Estimated repair effort**: 7 hours total across 3 sites (2h + 2h + 3h, the last being larger because it also requires re-running pseudobulk DE).
+- **Deadline**: 2026-10-16. **Blocks project completion**: No, but blocks treating the related robustness claims as fully reconciled.
+
+### DEF-002 — "Robust to VIM removal" claim is true for resistance-score rank but not for SCLC-Y subtype-identity rank
+- **Category**: Scientific correctness (overclaiming/incomplete caveat)
+- **Severity**: Medium | **Confidence**: Confirmed
+- **Evidence**: `rigor_report.json: per_variant.B_vim_removed_from_SCLCY.focal_cluster_sclc_y_rank=10` (vs. rank 1 with VIM included); `validation_report.md:71`'s "robust to VIM removal" framing addresses only the resistance-score result.
+- **Reproduction**: compare `cluster5_vs_cluster7.json`'s resistance-rank-under-VIM-removal result against `rigor_report.json`'s SCLC-Y-rank-under-VIM-removal result.
+- **Root cause**: two different "robustness" questions (resistance ranking vs. subtype ranking) were tested but reported as if they were one finding.
+- **Scientific consequence**: Cluster 7's SCLC-Y subtype identity is substantially less secure than the headline framing implies.
+- **Downstream features**: ANNOT-008.
+- **Fix**: state both results explicitly and separately in the final report; do not use "robust to VIM removal" as an unqualified descriptor of Cluster 7.
+- **Verification**: manual review of final report language against both JSON sources.
+- **Effort**: 3 hours. **Deadline**: 2026-11-07. **Blocks completion**: No.
+
+### DEF-003 — Inconsistent evidentiary standard between Cluster 5 ("extremely stable") and Cluster 7 ("robust") leave-one-out framing
+- **Category**: Scientific correctness (communication)
+- **Severity**: Low-Medium | **Confidence**: Confirmed
+- **Evidence**: Cluster 5 LOO: `max_abs_delta=0.0267`/`full_mean=0.0559` = 47.8% relative swing. Cluster 7 LOO: `max_abs_delta=0.1211`/`full_mean=0.3147` = 38.5%. `validation_report.md:33-35` calls Cluster 5 "extremely stable" (true in absolute terms) while treating Cluster 7's larger absolute-but-smaller-relative swing as the benchmark for "robust."
+- **Root cause**: no single normalization convention (absolute vs. relative delta) was fixed before writing the narrative.
+- **Fix**: report both clusters' LOO stability on the same (relative-to-baseline) basis in the final write-up; `cluster_comparison.py` itself computes correctly, this is a reporting-language issue only.
+- **Effort**: 1 hour (writing only). **Deadline**: 2026-12-09. **Blocks completion**: No.
+
+### DEF-004 — Automated `priority_score` ranking contradicts the Cluster 7 headline narrative
+- **Category**: Scientific correctness (internal inconsistency)
+- **Severity**: Medium-High | **Confidence**: Confirmed
+- **Evidence**: `annotation_report.json: part9_biological_discovery.priority_ranking[0]` = cluster 5 (score 1.822) vs. cluster 7 (1.416). `validation_report.md:60-80` already acknowledges this but no code change followed.
+- **Root cause**: `priority_score`'s composite formula (in `discovery.py`) weights NE-indeterminate/hybrid fractions in a way that favors cluster 5 regardless of the dissociation-stress flag.
+- **Scientific consequence**: the pipeline's own automated output currently disagrees with the project's stated headline finding unless a human overrides it — a defensibility risk if a judge runs the pipeline and gets a different "top cluster" than the one in the report.
+- **Downstream features**: ANNOT-009.
+- **Fix**: either down-weight dissociation-stress-flagged clusters in the formula (requires a documented rationale for the new weighting) or keep the formula and explicitly document, in the report itself, why cluster 7 is prioritized despite not being `priority_ranking[0]`.
+- **Effort**: 4 hours (formula revision + re-run + report language) or 1 hour (documentation-only path). **Deadline**: 2026-11-07. **Blocks completion**: No, but should not ship unresolved and undocumented.
+
+### DEF-005 — Cluster 7's "dominant subtype SCLC-Y" label is not supported by its own top differential marker genes
+- **Category**: Scientific correctness (interpretation)
+- **Severity**: Medium | **Confidence**: Confirmed
+- **Evidence**: Cluster 7's actual top-30 markers are ribosomal-protein/ubiquitin genes (RPL/RPS/UBB/UBA52/UBC/FAU); YAP1/WWTR1/VIM do not appear. The SCLC-Y label comes from a separate marker-*scoring* pass (gene-set score), not from differential expression.
+- **Root cause**: subtype assignment and top-marker reporting are two different computations that were never cross-checked against each other.
+- **Fix**: report both facts side by side; soften language to "elevated SCLC-Y gene-set score; however, the cluster's own top differential genes are translation/ribosome-associated, not classical SCLC-Y markers."
+- **Effort**: 3 hours (investigation + write-up). **Deadline**: 2026-11-07. **Blocks completion**: No.
+
+### DEF-006 — GRN network is fully dense (no top-K pruning); degree/centrality-based ranking is currently uninformative
+- **Category**: Scientific correctness / Software correctness
+- **Severity**: Critical | **Confidence**: Confirmed
+- **Evidence**: `network_qc.py` output: regulator out-degree `{min:160, median:161, max:161}` across 1,378 regulators and 161 targets — confirms every TF nominally "regulates" nearly every target.
+- **Reproduction**: `python -c` loading `grn_network_edges.csv`, group by TF, count non-null targets — reproduces the same ~161 for nearly all TFs.
+- **Root cause**: `ExtraTreesRegressor.feature_importances_` rarely assigns exact zero to any feature when `max_features="sqrt"` samples across many trees; no top-K-per-target pruning step was added after switching from GRNBoost2 (which has this built in) to the native implementation.
+- **Scientific consequence**: "number of targets" is not currently a discriminating criterion for any candidate; only `summed_importance` is currently meaningful (already correctly used for ranking — see GRN-006, not a defect). Any future network-topology-based claim (hub genes, module structure) is blocked until this is fixed.
+- **Downstream features**: GRN-004 (the fix itself), REG-004, REG-005, Gate C of the deadline plan, and all of Phase 6.
+- **Fix**: implement top-K-per-target pruning (e.g., retain each target's top 10-20 regulators by importance) in `network_qc.py`/`candidate_scoring.py`, with the K value and its rationale documented; keep the original unpruned network file unchanged on disk; add tests for tied edge weights and for TFs absent from a given target's top-K.
+- **Test to verify fix**: assert the pruned network's out-degree distribution is non-uniform and that known highly-specific TF-target pairs survive pruning while diffuse low-importance edges are dropped.
+- **Effort**: 8 hours. **Deadline**: 2026-10-26. **Blocks project completion**: Effectively yes for any claim resting on network topology or for Phase 6 to proceed credibly.
+
+### DEF-007 — GRN Gate D full-scale run reproducibility not independently re-confirmed
+- **Category**: Reproducibility
+- **Severity**: Medium | **Confidence**: Confirmed (self-disclosed in `final_phase5_report.md` §20, confirmed present via file timestamps — only one Gate D run exists)
+- **Evidence**: determinism verified only at smoke-test scale (20-gene/100-cell); the actual 2,141-cell/1,512-gene run was executed once.
+- **Root cause**: time budget in the prior session; each run costs ~51 minutes.
+- **Fix**: re-run with the same seed and inputs; compare edge sets and importance correlation (target >0.9, matching the smoke-test precedent).
+- **Effort**: ~1 hour active (mostly wait time ~51 min compute). **Deadline**: 2026-10-26 (bundle with DEF-006's rerun). **Blocks completion**: No, but should precede citing any specific edge weight as final.
+
+### DEF-008 — `depmap_validation.py` field name changed after the run that produced `candidate_analysis.json`, never re-run
+- **Category**: Software correctness / Reproducibility
+- **Severity**: Low | **Confidence**: Confirmed
+- **Evidence**: current code (`depmap_validation.py:115,124`) uses `sclc_more_essential_than_pan_cancer_direction`; the saved `candidate_analysis.json` and `final_phase5_report.md` (lines 175, 268) use `sclc_selectively_essential_direction`. File mtimes: `depmap_validation.py` edited 22:46:22, `candidate_analysis.json` produced 22:42:41 (before the edit).
+- **Root cause**: a post-run rename intended to fix the field's implied-essentiality-at-positive-values issue (self-identified in `final_phase5_report.md` §16, §26 item 2) was never followed by a re-run.
+- **Fix**: rename consistently, re-run candidate scoring (cheap — no new GRN inference needed, just re-reading the existing `grn_network_edges.csv`), confirm `candidate_analysis.json`'s field name and values are unchanged except for the label fix.
+- **Effort**: 1 hour. **Deadline**: 2026-10-16. **Blocks completion**: No.
+
+### DEF-009 — Stale `NetworkInferenceError` docstring still references GRNBoost2/arboreto
+- **Category**: Software correctness (documentation drift)
+- **Severity**: Informational | **Confidence**: Confirmed
+- **Evidence**: `cellreset/grn/exceptions.py:28-30`.
+- **Fix**: update docstring to reflect the ExtraTrees pivot.
+- **Effort**: 15 minutes. **Deadline**: 2026-10-16. **Blocks completion**: No.
+
+### DEF-010 — `arboreto`/`dask`/`distributed`/`bokeh`/`pyarrow` installed but not reconcilable against dependency manifests
+- **Category**: Reproducibility
+- **Severity**: Medium | **Confidence**: Confirmed
+- **Evidence**: `pip show arboreto dask distributed bokeh pyarrow` all succeed in the live venv; `requirements.txt` only mentions `arboreto`/`pyscenic` explicitly (with a comment noting arboreto is "installed but NOT used"); `dask`/`distributed`/`bokeh`/`pyarrow` do not appear as declared dependencies in any of `pyproject.toml`, `requirements.txt`, or `environment.yml`.
+- **Root cause**: these were installed ad hoc as arboreto's transitive dependencies during the toolchain investigation and never captured in a manifest, nor uninstalled after the pivot away from arboreto.
+- **Scientific consequence**: none directly (the GRN result doesn't depend on them), but the environment cannot currently be reproduced from the manifest files alone.
+- **Fix**: either declare them explicitly (if arboreto is kept installed for a possible future revisit) or uninstall the entire chain now that the native ExtraTrees implementation supersedes it.
+- **Effort**: 2 hours (decide + update manifest or uninstall + confirm test suite still passes). **Deadline**: 2026-10-26. **Blocks completion**: No.
+
+### DEF-011 — No complete ingestion log matches the actual data-producing Phase 1 run
+- **Category**: Reproducibility / Data integrity
+- **Severity**: Medium | **Confidence**: Confirmed
+- **Evidence**: the only `*ingestion*.log` files are 3-line, wrong-version ("CELL-RESET v5.1 Initialized") stubs dated 2026-06-25, a full month before the `data/processed/single_cell/*` files they would need to describe (mtimes 2026-07-28). The log from 2026-07-28 (`cellreset_20260728_133012.log`) is only 7 lines and cuts off with no completion summary.
+- **Root cause**: unclear — likely a logging configuration or run-invocation issue during the actual ingestion run; not investigated further this audit (would require re-running ingestion, which is out of this audit's authorized scope).
+- **Scientific consequence**: the specific run that produced the current canonical single-cell data cannot be traced via logs; downstream numbers were independently cross-verified against the data itself and are not in doubt, but the *process* is not fully auditable.
+- **Fix**: re-run ingestion with full logging enabled (e.g., confirm the logger is attached to a file handler before the pipeline starts) and confirm it reproduces the same per-sample counts; archive the resulting log.
+- **Effort**: 3 hours. **Deadline**: 2026-10-16. **Blocks completion**: No.
+
+### DEF-012 — Treatment/drug-exposure variable encoded only implicitly via `dataset_name` string matching
+- **Category**: Data integrity
+- **Severity**: Medium | **Confidence**: Confirmed (Phase 1 agent), Partially mitigated (a `treatment_class` field does exist downstream and is used consistently in `resistance.py`/`cluster_comparison.py`, but its construction from raw dataset names was not confirmed to be a documented, explicit mapping table rather than inline string-matching logic)
+- **Evidence**: filenames like `GSM4104158_SC4_LY2606368.LB17003` encode treatment in the dataset name itself; no dedicated raw `treatment` column was found distinct from dataset-name-derived fields.
+- **Root cause**: GEO deposits name samples by treatment in the filename rather than a structured field; the project's ingestion code appears to parse this via string matching rather than an explicit, auditable lookup table.
+- **Scientific consequence**: low risk today (verified consistent in current use), but fragile — a future dataset with an unexpected naming convention could silently mis-assign treatment class.
+- **Fix**: materialize an explicit mapping table (dataset_name → treatment_class) as a checked-in config/data file, with the current string-matching logic replaced by a lookup against it.
+- **Effort**: 4 hours. **Deadline**: 2026-10-16. **Blocks completion**: No.
+
+### DEF-013 — Hardcoded, inconsistently-capitalized absolute Windows paths embedded in generated metadata JSON
+- **Category**: Software correctness / Reproducibility
+- **Severity**: Low | **Confidence**: Confirmed
+- **Evidence**: `data/processed/dataset_save_metadata.json` contains `"C:\\CELLRESET\\CELL-RESET\\Data\\Processed\\Raw.h5ad"` — note `Data\Processed` capitalized, while the actual directory on disk is `data\processed` (lowercase).
+- **Root cause**: the path string appears to have been assembled/typed rather than derived consistently from `cellreset/config.py`'s path configuration.
+- **Scientific consequence**: none on Windows (case-insensitive filesystem), but would break on a case-sensitive filesystem (Linux/macOS) and is a portability smell.
+- **Fix**: ensure all generated path strings are built from `config.paths`, not hand-assembled.
+- **Effort**: 2 hours. **Deadline**: 2026-10-26. **Blocks completion**: No.
+
+### DEF-014 — Entire `results/` directory excluded from git via `.gitignore`
+- **Category**: Reproducibility
+- **Severity**: Critical | **Confidence**: Confirmed
+- **Evidence**: `.gitignore:39: results/`; `git ls-files results/` returns zero files.
+- **Scientific consequence**: every report, log, and figure this project (and this audit) cites is unrecoverable from a fresh clone.
+- **Fix**: see `next_session_handoff.md` for the exact procedure (negate `results/reports/` from the ignore rule, or replace the blanket ignore with narrower rules for just the regenerable subdirectories).
+- **Effort**: 1 hour. **Deadline**: 2026-10-12. **Blocks completion**: Yes, in the sense that archival/reproducibility claims cannot be true until this is fixed — but it does not block any scientific analysis from proceeding in the meantime.
+
+### DEF-015 — Inconsistent random-seed declaration mechanism across modules
+- **Category**: Reproducibility
+- **Severity**: Low | **Confidence**: Confirmed
+- **Evidence**: `config/annotation.yaml` hardcodes `random_state: 0` in YAML (4 places); `cellreset/grn/types.py:48,60` and `cellreset/trajectory/types.py:34,40` bury the same value in Python dataclass defaults; `config/preprocessing.yaml`/`config/datasets.yaml`/`config/config.yaml` have no seed keys at all; `config/ctps.yaml` is empty.
+- **Scientific consequence**: none currently (seed=0 is used consistently in effect), but the inconsistent mechanism makes it easy for a future change to one module's seed to silently diverge from the others without anyone noticing.
+- **Fix**: pick one mechanism (recommend: YAML config, overridable, with code defaults matching) and apply it uniformly. Optional — low priority.
+- **Effort**: 3 hours. **Deadline**: 2026-10-26 (optional, cuttable). **Blocks completion**: No.
+
+### DEF-016 — `project_structure.txt` is stale, predates the Phase 3/4 subpackage refactor
+- **Category**: Reproducibility (documentation drift)
+- **Severity**: Low | **Confidence**: Confirmed
+- **Evidence**: file lists `cellreset/annotation.py`, `grn.py`, `preprocessing.py`, `trajectory.py`, `visualization.py` as flat files; current repo has these as real subpackages. mtime 2026-07-26, predating the Phase 3 (`fe16bf4`) and Phase 4/GRN subpackage commits.
+- **Fix**: regenerate via `tree` or delete if no longer maintained.
+- **Effort**: 30 minutes. **Deadline**: 2026-10-26. **Blocks completion**: No.
+
+### DEF-017 — Zero-byte legacy root-level modules shadow real subpackages of the same name
+- **Category**: Software correctness (dead code / clutter)
+- **Severity**: Low | **Confidence**: Confirmed
+- **Evidence**: `cellreset/preprocessing.py`, `optimization.py`, `perturbation.py`, `visualization.py` are all 0 bytes, coexisting with `cellreset/preprocessing/` (real package). Confirmed via grep that nothing imports these flat files directly (Python resolves the package over the module when both exist, so they are currently harmless but confusing).
+- **Fix**: delete `preprocessing.py`, `optimization.py`, `visualization.py` (confirmed unused). Leave `perturbation.py` in place pending the Phase 6 go/no-go decision (DEF-018/DEF-019 depend on it).
+- **Effort**: 30 minutes. **Deadline**: 2026-10-26. **Blocks completion**: No.
+
+### DEF-018 — CTP/CTPS module and config are entirely unimplemented
+- **Category**: Project-completion defect (expected gap, not an accidental bug)
+- **Severity**: Critical for Goal C only; not applicable to Goals A/B | **Confidence**: Confirmed
+- **Evidence**: `cellreset/ctp/{discovery,explainability,features,scoring}.py` are all 0 bytes; `cellreset/ctp/__init__.py:11-15` explicitly states "Not yet implemented"; `config/ctps.yaml` is 0 bytes.
+- **Fix**: build only if the Phase 6 go/no-go decision (PERT-001) authorizes it; otherwise formally mark `CUT_FROM_SCOPE` with a documented reason.
+- **Effort**: N/A pending decision. **Deadline**: 2026-11-09 (decision date). **Blocks completion**: No, if formally cut.
+
+### DEF-019 — No LINCS/L1000/CMap perturbation data or code exists anywhere in the repository
+- **Category**: Project-completion defect (expected gap)
+- **Severity**: Critical for Goal C only | **Confidence**: Confirmed (repo-wide search for filenames and code references found nothing except unrelated matplotlib `cmap=` keyword usages)
+- **Evidence**: `cellreset/perturbation.py` is 0 bytes; no file under `data/` matches LINCS/L1000/CMap naming.
+- **Fix**: same as DEF-018 — contingent on PERT-001, and additionally contingent on a fresh disk-space check (10GB free is unlikely to support a new download of this scale without explicit authorization).
+- **Effort**: N/A pending decision. **Deadline**: 2026-11-09. **Blocks completion**: No, if formally cut.
+
+### DEF-020 — 8 of 9 pipeline-stage notebooks are literally empty, contradicting the README
+- **Category**: Project-completion defect / documentation accuracy
+- **Severity**: Low-Medium | **Confidence**: Confirmed
+- **Evidence**: `notebooks/02_preprocessing.ipynb` through `09_figures.ipynb` (including `06_ctp_discovery.ipynb`, `07_ctps.ipynb`) are all 0 bytes; only `01_data_ingestion.ipynb` (3,118 bytes) and `config.ipynb` (1,023 bytes) have content. README states "Each stage can also be executed independently via notebooks."
+- **Fix**: either populate the notebooks (low priority — the production pipeline runs via `cellreset/` + scripts, not notebooks) or correct the README claim.
+- **Effort**: 1 hour (README fix only, recommended path). **Deadline**: 2026-10-26. **Blocks completion**: No.
+
+### DEF-021 — Orphaned duplicate directories `notebooks/data/` and `notebooks/results/`
+- **Category**: Data integrity / clutter
+- **Severity**: Low | **Confidence**: Confirmed
+- **Evidence**: `notebooks/data/` is empty; `notebooks/results/` contains 6KB of stale logs (`cellreset_20260625_230026.log`, `cellreset_20260625_230816.log`) and a report (`cellreset_report.json`) from the same early "v5.1"-era run flagged in DEF-011. These are confusingly named like the real top-level `data/`/`results/` directories.
+- **Root cause**: an early, abandoned project layout (per-notebook local output directories) was superseded by the current `cellreset/` package + top-level `results/` convention, but the old directories were never removed.
+- **Fix**: human-reviewed deletion candidate — flagged, not deleted, per audit boundaries.
+- **Effort**: 30 minutes (after authorization). **Deadline**: pending human decision. **Blocks completion**: No.
+
+### DEF-022 — `phase4_final_report.{md,json}` have no generating script in the repository
+- **Category**: Reproducibility
+- **Severity**: Medium | **Confidence**: Confirmed
+- **Evidence**: repo-wide grep for `"phase4_final"` across `scripts/`, `cellreset/`, `tests/` returns zero matches. Numbers were independently verified to match `trajectory_report.json`/`cluster5_vs_cluster7.json` exactly — no evidence of alteration — but the files were evidently manually assembled.
+- **Fix**: write a small `assemble_phase4_report.py` mirroring `scripts/run_cluster_5_vs_7_comparison.py`'s pattern, or explicitly label the report's header as "hand-assembled from trajectory_report.json + cluster5_vs_cluster7.json, not pipeline-generated."
+- **Effort**: 3 hours (script) or 15 minutes (label-only path). **Deadline**: 2026-11-07. **Blocks completion**: No.
+
+### DEF-023 — No persisted trajectory-specific run log
+- **Category**: Reproducibility
+- **Severity**: Low | **Confidence**: Confirmed
+- **Evidence**: no `results/logs/*traj*` file exists; Phase 4 logging goes to stdout only.
+- **Fix**: add a file handler to the trajectory pipeline's logger, consistent with ingestion/preprocessing/annotation's existing pattern.
+- **Effort**: 1 hour. **Deadline**: 2026-10-26 (optional). **Blocks completion**: No.
+
+### DEF-024 — "Root-sensitive" pseudotime conclusion is generalized from a single pairwise comparison (n=2 roots)
+- **Category**: Scientific correctness (statistical power)
+- **Severity**: Low-Medium | **Confidence**: Confirmed
+- **Evidence**: `trajectory/pipeline.py:86`: `candidate_roots = (root_a, root_b) if root_a != root_b else (root_a,)` — exactly 2, never more.
+- **Scientific consequence**: the negative/cautionary conclusion ("not root-invariant") is directionally justified by a single ρ, but "root-sensitive" as a general property is a thin basis from n=2. The project's own report is already appropriately hedged here ("NOT robust" rather than quantifying a degree of sensitivity), which limits the practical harm.
+- **Fix**: add 1-2 more independently-justified root criteria (cheap — reuses existing pipeline machinery) if time allows; otherwise state the n=2 caveat explicitly in the final report.
+- **Effort**: 4 hours (additional roots) or 15 minutes (caveat only). **Deadline**: 2026-11-07 optional / 2026-12-09 mandatory caveat. **Blocks completion**: No.
+
+### DEF-025 — Silent broad `except Exception` around the entire pseudobulk/DE block in `cluster_comparison.py`
+- **Category**: Software correctness (error handling)
+- **Severity**: Medium | **Confidence**: Confirmed
+- **Evidence**: `cellreset/validation/cluster_comparison.py:247-249` catches bare `Exception` around the whole pseudobulk/DE computation and returns `{"error": str(exc)}` instead of failing loudly.
+- **Reproduction**: did not trigger on the current run (pseudobulk results are present and populated in the actual report), but the pattern itself is the defect — any future input change that breaks this block would silently produce a report section that merely says "error" rather than halting the pipeline or surfacing a traceback.
+- **Fix**: narrow the exception type caught, or keep it broad but log the full traceback at ERROR level and re-raise (or at minimum flag the run as degraded) rather than returning a quiet dict.
+- **Test to verify fix**: a test that deliberately breaks the pseudobulk inputs and asserts the pipeline either raises or logs at ERROR level, not just returns `{"error": ...}` silently.
+- **Effort**: 2 hours. **Deadline**: 2026-10-26. **Blocks completion**: No.
+
+### DEF-026 — Narrow silent fallback in exact-duplicate detection for oversized matrices
+- **Category**: Software correctness (error handling)
+- **Severity**: Low-Medium | **Confidence**: Confirmed
+- **Evidence**: `cellreset/ingestion/validate.py:149-153`: `except Exception: return 0` as a fallback inside duplicate-row detection, used when the matrix is too large for the primary method.
+- **Scientific consequence**: a genuine "0 duplicates" result is currently indistinguishable from "duplicate check silently failed and defaulted to 0."
+- **Fix**: distinguish the two cases explicitly (e.g., return `None`/a distinct sentinel and log a warning naming the skip reason, rather than reporting a misleading 0).
+- **Effort**: 1 hour. **Deadline**: 2026-10-26. **Blocks completion**: No.
+
+### DEF-027 — DepMap reference data provenance (release version/date) not recorded
+- **Category**: Data integrity
+- **Severity**: Low | **Confidence**: Confirmed
+- **Evidence**: `sample_info_metadata.json`/`CRISPRGeneEffect_metadata.json` record only local ingestion timestamp (2026-07-28), file size, and row/column counts — no DepMap portal release identifier.
+- **Fix**: document the release version if recoverable from the original download; otherwise flag permanently as an unknown-provenance limitation in the final report.
+- **Effort**: 1 hour. **Deadline**: 2026-10-16. **Blocks completion**: No.
+
+### DEF-028 — Free disk space at 10GB/237GB (96% used), a continuing downward trend
+- **Category**: Performance and resources
+- **Severity**: Critical | **Confidence**: Confirmed (measured directly this audit via `df -h`)
+- **Evidence**: this session's `df -h .` → `237G total, 227G used, 10G free`. Prior audit (two months earlier) measured ~18-19GB free. This project's own on-disk footprint (~22GB, per `du`) has not grown correspondingly, so the decline is attributable to something else on the machine, not to CELL-RESET's own operations.
+- **Scientific/operational consequence**: blocks any larger-scale GRN rerun, any new dataset download (ruling out most of Phase 6's LINCS path by default), and creates real risk of a disk-full failure mid-run corrupting an in-progress output.
+- **Fix**: investigate non-project disk usage (outside this audit's authorized scope to remediate directly); treat 10GB as a hard ceiling for all remaining planning; re-measure before any compute-heavy rerun.
+- **Effort**: 2 hours investigation (by the student/owner, not Claude, since it concerns the whole machine). **Deadline**: immediately, before GRN-004/GRN-005. **Blocks project completion**: Potentially, if it degrades further — must be monitored continuously, not just checked once.
+
+### DEF-029 — ~800MB duplicated between `data/raw/` and `data/processed/reference/` DepMap CSVs
+- **Category**: Performance and resources
+- **Severity**: Low | **Confidence**: Confirmed
+- **Evidence**: `CCLE_expression.csv` (408.8MB in `data/raw/`, 408.6MB in `data/processed/reference/`) and `CRISPRGeneEffect.csv` (420.2MB / 400.4MB) — near-identical sizes consistent with the same source file copied during ingestion.
+- **Fix**: human-reviewed deletion candidate (keep the processed copy, which is the one actually consumed downstream); flagged, not deleted.
+- **Effort**: 15 minutes (after authorization). **Deadline**: pending human decision. **Blocks completion**: No.
+
+### DEF-030 — `data/processed/Raw.h5ad` (217MB) is a superseded, unrelated object easily confusable with the real integrated data
+- **Category**: Performance and resources / Data integrity
+- **Severity**: Low | **Confidence**: Confirmed
+- **Evidence**: shape [1,406, 19,221] (bulk-reference-scale, matching DepMap's ~1,406 cell lines), unrelated to the real 121,227×9,306 single-cell integrated object despite the misleadingly generic filename.
+- **Fix**: human-reviewed deletion candidate; flagged, not deleted.
+- **Effort**: 15 minutes (after authorization). **Deadline**: pending human decision. **Blocks completion**: No.
+
+### DEF-031 — README overstates the project's actual implementation state
+- **Category**: Project-completion defect / scientific communication
+- **Severity**: Medium | **Confidence**: Confirmed
+- **Evidence**: README presents LINCS L1000 integration, pySCENIC-based regulon modeling, "Core Transition Program," and per-stage notebook execution as if routine/implemented; none of these reflect the actual current state (LINCS: absent entirely; pySCENIC: never installed; CTP: 0-byte stubs; notebooks: 8/9 empty).
+- **Scientific consequence**: a reader (including a judge) who reads the README before the technical report will anchor on a materially inflated picture of what exists.
+- **Fix**: rewrite README to match `phase_status_matrix.md`'s actual determinations, retaining the original research question/hypothesis framing but correcting the pipeline/technology-stack claims.
+- **Effort**: 3 hours. **Deadline**: 2026-10-26. **Blocks completion**: No, but should not ship unrevised.
+
+---
+
+## Severity summary
+
+| Severity | Count | IDs |
+|---|---|---|
+| Critical | 4 | DEF-006, DEF-014, DEF-018/019 (paired, Goal-C-scoped), DEF-028 |
+| High | 1 | DEF-001 |
+| Medium-High | 1 | DEF-004 |
+| Medium | 10 | DEF-002, DEF-007, DEF-010, DEF-011, DEF-012, DEF-020, DEF-022, DEF-025, DEF-031, (DEF-005 borderline Medium) |
+| Low-Medium | 4 | DEF-003, DEF-005, DEF-024, DEF-026 |
+| Low | 10 | DEF-009, DEF-013, DEF-015, DEF-016, DEF-017, DEF-021, DEF-023, DEF-027, DEF-029, DEF-030 |
+| Informational | 1 | DEF-009 (cross-listed) |
+
+**Note on DEF-018/DEF-019**: these are "critical" only relative to Goal C; they do not block Goals A or B and are expected to be formally cut rather than fixed, per the Phase 6 decision rule in `deadline_execution_plan.md`.
+
+No duplicate defects were recorded under different IDs; where multiple features share one root cause (e.g., DEF-001 affecting ANNOT-004/005/006), this is noted via the "Downstream features affected" field rather than creating repeat entries.

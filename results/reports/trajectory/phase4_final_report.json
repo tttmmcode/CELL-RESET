@@ -1,0 +1,263 @@
+{
+    "cluster_5_vs_7_topology_cross_reference": {
+        "mean_pseudotime_by_cluster_per_root": {
+            "evidence": "COMPUTED (already-run Phase 4 DPT, not recomputed)",
+            "value": {
+                "0": {
+                    "0": 0.020609859377145767,
+                    "1": 0.10793490707874298,
+                    "2": 0.04518714174628258,
+                    "3": 0.05269888415932655,
+                    "4": 0.04228556901216507,
+                    "5": 0.04972238466143608,
+                    "6": 0.1293494999408722,
+                    "7": 0.464512437582016,
+                    "8": 0.11905916035175323,
+                    "9": 0.10431914031505585
+                },
+                "9": {
+                    "0": 0.11521437764167786,
+                    "1": 0.09425174444913864,
+                    "2": 0.09154798835515976,
+                    "3": 0.11853047460317612,
+                    "4": 0.10171006619930267,
+                    "5": 0.07955013960599899,
+                    "6": 0.1733672171831131,
+                    "7": 0.46087148785591125,
+                    "8": 0.17716862261295319,
+                    "9": 0.012005082331597805
+                }
+            }
+        },
+        "paga_connectivity_5_vs_7": {
+            "evidence": "COMPUTED (already-run Phase 4 PAGA, not recomputed)",
+            "value": {
+                "cluster_a": "7",
+                "cluster_b": "5",
+                "connectivity": 0.10283928744195046,
+                "is_strong_edge": false,
+                "n_edges_total": 45,
+                "rank": 20
+            }
+        }
+    },
+    "headline": "Pseudotime is NOT biological time; cross-sectional data cannot establish lineage direction.",
+    "paga_top_edge_overall": {
+        "cluster_a": "3",
+        "cluster_b": "4",
+        "connectivity": 0.5401646480580783
+    },
+    "paga_transition_support": {
+        "0_vs_discovery_priority_cluster_5": {
+            "cluster_a": "0",
+            "cluster_b": "5",
+            "connectivity": 0.1943172821760283,
+            "is_strong_edge": false,
+            "n_edges_total": 45,
+            "rank": 13
+        },
+        "0_vs_resistance_focal_cluster_7": {
+            "cluster_a": "0",
+            "cluster_b": "7",
+            "connectivity": 0.04473682133838384,
+            "is_strong_edge": false,
+            "n_edges_total": 45,
+            "rank": 28
+        },
+        "9_vs_discovery_priority_cluster_5": {
+            "cluster_a": "9",
+            "cluster_b": "5",
+            "connectivity": 0.14021437881267398,
+            "is_strong_edge": false,
+            "n_edges_total": 45,
+            "rank": 17
+        },
+        "9_vs_resistance_focal_cluster_7": {
+            "cluster_a": "9",
+            "cluster_b": "7",
+            "connectivity": 0.13591099836518952,
+            "is_strong_edge": false,
+            "n_edges_total": 45,
+            "rank": 19
+        },
+        "resistance_focal_7_vs_discovery_priority_5": {
+            "cluster_a": "7",
+            "cluster_b": "5",
+            "connectivity": 0.10283928744195046,
+            "is_strong_edge": false,
+            "n_edges_total": 45,
+            "rank": 20
+        }
+    },
+    "recommended_primary_framework": "diffusion pseudotime + PAGA, malignant-cell-only (as implemented). CellRank/scVelo correctly not added -- no velocity input available.",
+    "rna_velocity": "NOT COMPUTED -- no spliced/unspliced count layers exist in this dataset; not fabricated.",
+    "root_invariant_findings": {
+        "cluster_7_most_distal_from_both_roots": true,
+        "mean_pseudotime_by_cluster_per_root": {
+            "0": {
+                "0": 0.020609859377145767,
+                "1": 0.10793490707874298,
+                "2": 0.04518714174628258,
+                "3": 0.05269888415932655,
+                "4": 0.04228556901216507,
+                "5": 0.04972238466143608,
+                "6": 0.1293494999408722,
+                "7": 0.464512437582016,
+                "8": 0.11905916035175323,
+                "9": 0.10431914031505585
+            },
+            "9": {
+                "0": 0.11521437764167786,
+                "1": 0.09425174444913864,
+                "2": 0.09154798835515976,
+                "3": 0.11853047460317612,
+                "4": 0.10171006619930267,
+                "5": 0.07955013960599899,
+                "6": 0.1733672171831131,
+                "7": 0.46087148785591125,
+                "8": 0.17716862261295319,
+                "9": 0.012005082331597805
+            }
+        }
+    },
+    "root_sensitive_findings": {
+        "overall_rank_stability": "POOR",
+        "pairwise_spearman_rho": [
+            {
+                "n_cells_compared": 113382,
+                "root_a": "9",
+                "root_b": "0",
+                "spearman_rho": -0.25911695230698095
+            }
+        ]
+    },
+    "trajectory_associated_genes_summary": {
+        "early_pseudotime_top": [
+            {
+                "gene": "PFDN5",
+                "padj": 2.500890353005902e-12,
+                "pvalue": 3.842975719749022e-14,
+                "spearman_rho": -0.6314763670796182
+            },
+            {
+                "gene": "SNRPD2",
+                "padj": 1.439007110651286e-11,
+                "pvalue": 2.7988425427453553e-13,
+                "spearman_rho": -0.6144480391383257
+            },
+            {
+                "gene": "RPS25",
+                "padj": 1.5724806025133987e-11,
+                "pvalue": 3.1091385220552906e-13,
+                "spearman_rho": -0.6135169257476525
+            },
+            {
+                "gene": "WDR83OS",
+                "padj": 4.873717533668094e-11,
+                "pvalue": 1.162653441300577e-12,
+                "spearman_rho": -0.60157026749783
+            },
+            {
+                "gene": "UQCRB",
+                "padj": 5.110819831516346e-11,
+                "pvalue": 1.224707524638024e-12,
+                "spearman_rho": -0.6010889292196008
+            },
+            {
+                "gene": "RPL30",
+                "padj": 6.991304526909934e-11,
+                "pvalue": 1.7955316805625128e-12,
+                "spearman_rho": -0.597522291485836
+            },
+            {
+                "gene": "COX6B1",
+                "padj": 2.565328190082435e-10,
+                "pvalue": 8.049385681324641e-12,
+                "spearman_rho": -0.5830979247218496
+            },
+            {
+                "gene": "RPS27A",
+                "padj": 4.75265675818483e-10,
+                "pvalue": 1.6087329452269736e-11,
+                "spearman_rho": -0.5761934822062653
+            },
+            {
+                "gene": "RPS15",
+                "padj": 9.998528597915806e-10,
+                "pvalue": 3.8571585715149086e-11,
+                "spearman_rho": -0.5672374339146218
+            },
+            {
+                "gene": "RPL6",
+                "padj": 1.3408249488495279e-09,
+                "pvalue": 5.3598418329252566e-11,
+                "spearman_rho": -0.5637970488439991
+            }
+        ],
+        "late_pseudotime_top": [
+            {
+                "gene": "BRIP1",
+                "padj": 5.660410978517649e-25,
+                "pvalue": 6.082539198922898e-29,
+                "spearman_rho": 0.8183020871923548
+            },
+            {
+                "gene": "CHEK1",
+                "padj": 6.365153432254899e-22,
+                "pvalue": 1.3679676407167202e-25,
+                "spearman_rho": 0.7883536400089908
+            },
+            {
+                "gene": "NFATC2IP",
+                "padj": 1.773911840890109e-21,
+                "pvalue": 5.718606837169919e-25,
+                "spearman_rho": 0.7822078083496012
+            },
+            {
+                "gene": "SAV1",
+                "padj": 7.745205704321691e-20,
+                "pvalue": 3.329123449095934e-23,
+                "spearman_rho": 0.7635919409298695
+            },
+            {
+                "gene": "USP1",
+                "padj": 1.0619597093649437e-19,
+                "pvalue": 5.705779654872897e-23,
+                "spearman_rho": 0.760987927089087
+            },
+            {
+                "gene": "BRCA1",
+                "padj": 1.2199919842057542e-19,
+                "pvalue": 7.865841290817243e-23,
+                "spearman_rho": 0.7594202729121936
+            },
+            {
+                "gene": "BRCA2",
+                "padj": 2.284421408126985e-19,
+                "pvalue": 1.9554895333819455e-22,
+                "spearman_rho": 0.7549074446244307
+            },
+            {
+                "gene": "DTL",
+                "padj": 2.284421408126985e-19,
+                "pvalue": 1.9638266994429272e-22,
+                "spearman_rho": 0.7548861305066457
+            },
+            {
+                "gene": "EZH2",
+                "padj": 3.0234701932863316e-19,
+                "pvalue": 2.9240524113020617e-22,
+                "spearman_rho": 0.7528821343415513
+            },
+            {
+                "gene": "BTG3",
+                "padj": 9.986867155130793e-19,
+                "pvalue": 1.0731643192704484e-21,
+                "spearman_rho": 0.7462005839185671
+            }
+        ],
+        "n_genes_tested": 9306,
+        "n_significant": 1872,
+        "unit_of_replication": "pseudo-sample (dataset_name x pseudotime_bin), NOT individual cell"
+    }
+}

@@ -1,0 +1,80 @@
+{
+  "cluster_5_vs_7_comparison": {
+    "cluster_5_dissociation_artifact_flag": true,
+    "cluster_7_dissociation_artifact_flag": false,
+    "marker_jaccard_top30": 0.0,
+    "status": "COMPLETE"
+  },
+  "git": {
+    "branch": "main",
+    "commits": [
+      "48771c8 Fix pseudobulk-comparison summary miscount in validation report",
+      "961b247 Add Phase 3 rigor/validation layer and Phase 4 trajectory pipeline",
+      "fe16bf4 Add Phase 3 cell-state annotation pipeline",
+      "8156a56 Phase 2 complete",
+      "b9a8d04 Complete Phase 1 ingestion pipeline",
+      "2e87d05 Initialize CELL-RESET v8.0"
+    ],
+    "n_commits": 6,
+    "working_tree_clean": false
+  },
+  "phase_1_ingestion": {
+    "caveat": "one historical ingestion log incomplete; data independently verified",
+    "status": "COMPLETE WITH CAVEATS",
+    "tests": 74
+  },
+  "phase_2_preprocessing": {
+    "cells": 121227,
+    "datasets_excluded": 3,
+    "datasets_integrated": 24,
+    "genes": 9306,
+    "hvgs": 2000,
+    "status": "COMPLETE"
+  },
+  "phase_3_annotation": {
+    "known_bug_fixed_this_session": "mean_resistance_score was averaged over all cells in a cluster, not malignant cells only -- fixed in discovery.py",
+    "n_clusters": 10,
+    "status": "COMPLETE WITH SCIENTIFIC CAVEATS"
+  },
+  "phase_3_rigor_layer": {
+    "circularity_check": true,
+    "depmap_sclc_lines_with_crispr": 26,
+    "pseudobulk_comparisons_run": 3,
+    "status": "IMPLEMENTED AND RUN",
+    "tf_panel_total": 1390
+  },
+  "phase_4_trajectory": {
+    "n_connected_components": 1,
+    "n_malignant_cells": 113382,
+    "paga_supports_hypothesized_transitions": false,
+    "root_sensitivity_spearman": [
+      {
+        "n_cells_compared": 113382,
+        "root_a": "9",
+        "root_b": "0",
+        "spearman_rho": -0.25911695230698095
+      }
+    ],
+    "status": "IMPLEMENTED, RUN, CONDITIONAL"
+  },
+  "phase_5_grn": {
+    "recommended_method": "arboreto/GRNBoost2 (not full pySCENIC -- see grn_analysis_report)",
+    "status": "NOT STARTED",
+    "toolchain_investigated": true
+  },
+  "phase_6_reprogramming": {
+    "blocked_by": "Phase 5",
+    "status": "NOT STARTED"
+  },
+  "storage": {
+    "disk_free_gb": 19.3,
+    "disk_total_gb": 253.7,
+    "disk_used_gb": 234.4
+  },
+  "tests": {
+    "total_passed": 202,
+    "total_failed": 0,
+    "total_skipped": 0,
+    "baseline_before_this_cycle": 198
+  }
+}

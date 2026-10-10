@@ -1,0 +1,21 @@
+{
+    "actions_taken": [
+        "deleted __pycache__/.pytest_cache/egg-info (~1MB, negligible)",
+        "installed pydeseq2 (~1MB)"
+    ],
+    "data_processed_gb": 14,
+    "disk_free_gb_range_this_session": [
+        18,
+        20.4
+    ],
+    "disk_total_gb": 237,
+    "disk_used_gb": 219,
+    "flagged_not_deleted": [
+        "data/processed/Raw.h5ad (208MB)",
+        "data/processed/dataset_save_metadata.json",
+        "notebooks/results/",
+        "results/reports/Notebook01_report.json"
+    ],
+    "note": "free space dropped ~20GB->~18GB over the session; not clearly attributable to CELL-RESET operations, flagged for independent monitoring",
+    "trajectory_malignant_subset_persisted_to_disk": false
+}

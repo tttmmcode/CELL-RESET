@@ -1,0 +1,167 @@
+# Master Completion Checklist — CELL-RESET v8.0
+
+Audit date: **2026-10-10**. Deadline: **2026-12-31 23:59 America/Chicago** (82 days remaining). Full per-feature detail (status, priority, estimated effort, target date, blockers, acceptance criteria) lives in `feature_registry.csv` — this document is the readable index and narrative companion. Defect IDs (DEF-NNN) referenced below are fully detailed in `defect_register.md`.
+
+Status vocabulary used throughout: `NOT_INSPECTED`, `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED_UNVERIFIED`, `TESTING`, `BLOCKED`, `FAILED`, `COMPLETE_VERIFIED`, `CUT_FROM_SCOPE`, `OBSOLETE_PENDING_APPROVAL`. A feature is marked `COMPLETE_VERIFIED` only when its documented acceptance criteria (in `feature_registry.csv`) were actually checked against code/data this audit — not because a file exists or a test merely runs.
+
+## Index by subsystem
+
+| Subsystem | Prefix | Goal | Features | Complete | Cut from scope | Remaining (not started / in progress / unverified / blocked / failed) |
+|---|---|---|---|---:|---:|---:|
+| [Data ingestion](#data-ingestion-data) | DATA | A | 7 | 2 | 0 | 5 |
+| [Preprocessing & integration](#preprocessing--integration-prep) | PREP | A | 5 | 4 | 0 | 1 |
+| [Cell annotation & candidate states](#cell-annotation--candidate-states-annot) | ANNOT | A | 10 | 4 | 0 | 6 |
+| [Statistical analysis / validation layer](#statistical-analysis--validation-layer-stat) | STAT | A | 7 | 2 | 0 | 5 |
+| [Trajectory analysis](#trajectory-analysis-traj) | TRAJ | A | 6 | 4 | 1 | 1 |
+| [GRN inference](#grn-inference-grn) | GRN | B | 10 | 3 | 0 | 7 |
+| [Regulator validation](#regulator-validation-reg) | REG | B | 6 | 2 | 0 | 4 |
+| [Computational reprogramming (Goal C)](#computational-reprogramming-goal-c-pert) | PERT | C | 6 | 0 | 3 | 3 |
+| [Reproducibility & infra](#reproducibility--infra-repro) | REPRO | — | 8 | 0 | 0 | 8 |
+| [Scientific reporting](#scientific-reporting-doc) | DOC | A/B/C | 6 | 1 | 0 | 5 |
+| [Packaging & delivery](#packaging--delivery-pkg) | PKG | A/B/C | 4 | 0 | 0 | 4 |
+| **Total** | | | **75** | **22** | **4** | **49** |
+
+The "Remaining" column collapses `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED_UNVERIFIED`, `BLOCKED`, and `FAILED` into one count for this index; `feature_registry.csv` carries the exact status of every individual feature — use that file, not this table, when the distinction between e.g. "FAILED" (a known, fixable defect) and "NOT_STARTED" (no work begun) matters.
+
+**Denominator note**: "22/75 COMPLETE_VERIFIED" (29%) counts *features*, not effort or lines of code, and treats Goal-C features that are formally `CUT_FROM_SCOPE` as closed-but-not-complete (they are intentionally excluded, not finished). If the 3 `CUT_FROM_SCOPE` Goal-C features and the FAILED-but-cheap cosmetic fixes are set aside, the ratio of Goal A+B features that are either complete or on a documented ≤1-week fix path is considerably higher — but that is a different, softer denominator and is reported separately in `remaining_work_estimate.md`, not conflated with this count.
+
+---
+
+## Data ingestion (DATA)
+
+Phase 1. Goal A. 7 features, 2 complete, 3 failed (fixable), 2 blocked on human authorization.
+
+- [x] **DATA-001** Dataset registry and routing — `COMPLETE_VERIFIED`
+- [x] **DATA-002** Per-dataset ingestion + validation JSON — `COMPLETE_VERIFIED`
+- [ ] **DATA-003** Ingestion run traceability — `FAILED` (DEF-011: stale/wrong-version logs don't match the actual data-producing run)
+- [ ] **DATA-004** Explicit `treatment_class` mapping table independent of `dataset_name` string-matching — `IMPLEMENTED_UNVERIFIED` (DEF-012)
+- [ ] **DATA-005** DepMap provenance documentation — `NOT_STARTED` (DEF-027)
+- [ ] **DATA-006** `Raw.h5ad` disposition — `BLOCKED` on human authorization (DEF-030)
+- [ ] **DATA-007** Duplicate DepMap CSV disposition — `BLOCKED` on human authorization (DEF-029)
+
+## Preprocessing & integration (PREP)
+
+Phase 2. Goal A. 5 features, 4 complete — the best-supported subsystem in the project.
+
+- [x] **PREP-001** QC filtering — `COMPLETE_VERIFIED`
+- [x] **PREP-002** Normalization + HVG (2000 genes, verified via direct h5ad read) — `COMPLETE_VERIFIED`
+- [x] **PREP-003** Harmony integration (121,227×9,306, verified in 3 independent sources) — `COMPLETE_VERIFIED`
+- [x] **PREP-004** Raw counts preservation — `COMPLETE_VERIFIED`
+- [ ] **PREP-005** Fresh end-to-end reproduction from raw inputs — `NOT_STARTED`, blocked by disk margin (DEF-028)
+
+## Cell annotation & candidate states (ANNOT)
+
+Phase 3. Goal A. 10 features. Core findings (clustering, malignant calling, Cluster 7 vs. 5 comparison) are solid; several secondary robustness/interpretation claims need correction before they can be cited without qualification.
+
+- [x] **ANNOT-001** Leiden clustering (10 @ res 0.8) — `COMPLETE_VERIFIED`
+- [x] **ANNOT-002** Malignant cell identification — `COMPLETE_VERIFIED`
+- [x] **ANNOT-003** Resistance score (malignant-only, bug-fixed in `discovery.py`) — `COMPLETE_VERIFIED`
+- [ ] **ANNOT-004** Propagate fix to `circularity.py` — `FAILED` (DEF-001) — **P0, critical path**
+- [ ] **ANNOT-005** Propagate fix to `sensitivity.py` — `FAILED` (DEF-001) — **P0, critical path**
+- [ ] **ANNOT-006** Propagate fix to `validation/pipeline.py` pseudobulk focal-cluster selection — `FAILED` (DEF-001, highest-impact instance) — **P0, critical path**
+- [x] **ANNOT-007** Cluster 7 vs. 5 comparison — `COMPLETE_VERIFIED`
+- [ ] **ANNOT-008** Reconcile VIM-removal subtype-rank instability — `FAILED` (DEF-002)
+- [ ] **ANNOT-009** Reconcile `priority_score` vs. headline narrative — `FAILED` (DEF-004)
+- [ ] **ANNOT-010** Investigate cluster 7's own top markers vs. SCLC-Y label — `NOT_STARTED` (DEF-005)
+
+## Statistical analysis / validation layer (STAT)
+
+Cross-cutting with Phase 3. Goal A. 7 features.
+
+- [x] **STAT-001** Pseudobulk DE infrastructure (pydeseq2) — `COMPLETE_VERIFIED`
+- [ ] **STAT-002** VIM-removal circularity test — `IMPLEMENTED_UNVERIFIED`, blocked on ANNOT-004
+- [ ] **STAT-003** Threshold-perturbation sweep — `IMPLEMENTED_UNVERIFIED`, blocked on ANNOT-005
+- [x] **STAT-004** Leave-one-sample-out sensitivity — `COMPLETE_VERIFIED` (correctly malignant-filtered; reporting-language fix only, DEF-003)
+- [ ] **STAT-005** Harden silent broad except in `cluster_comparison.py` — `NOT_STARTED` (DEF-025)
+- [ ] **STAT-006** Harden silent fallback in duplicate-detection — `NOT_STARTED` (DEF-026)
+- [ ] **STAT-007** Paired naive-vs-treated same-cell-line comparison — `IMPLEMENTED_UNVERIFIED` (confirmed correctly malignant-filtered this audit; needs consumption/documentation check)
+
+## Trajectory analysis (TRAJ)
+
+Phase 4. Goal A. 6 features. Mechanically sound, honestly reports a negative result.
+
+- [x] **TRAJ-001** Two independently-derived root candidates — `COMPLETE_VERIFIED`
+- [x] **TRAJ-002** Root-sensitivity quantification (ρ=-0.259) — `COMPLETE_VERIFIED`
+- [x] **TRAJ-003** PAGA connectivity (negative result preserved) — `COMPLETE_VERIFIED`
+- [x] **TRAJ-004** Late-pseudotime DDR/HR genes (pseudobulk resolution) — `COMPLETE_VERIFIED`
+- [ ] **TRAJ-005** Automate `phase4_final_report` generation — `FAILED` (DEF-022, currently hand-assembled)
+- [ ] **TRAJ-006** Add a 3rd/4th pseudotime root — `CUT_FROM_SCOPE` by default (DEF-024, optional strengthening only)
+
+## GRN inference (GRN)
+
+Phase 5. Goal B. 10 features. Real, executed, heavily cross-checked — and the location of the project's single biggest open scientific limitation.
+
+- [x] **GRN-001** Stratified malignant-cell subsampling — `COMPLETE_VERIFIED`
+- [x] **GRN-002** TF panel construction — `COMPLETE_VERIFIED`
+- [x] **GRN-003** Native ExtraTrees GENIE3-equivalent inference (221,831 edges) — `COMPLETE_VERIFIED`
+- [ ] **GRN-004** Top-K-per-target network pruning — `FAILED` (DEF-006) — **P0, critical path, Gate E**
+- [ ] **GRN-005** Second reproducibility rerun at pilot scale — `NOT_STARTED` (DEF-007), blocked on GRN-004 + disk check
+- [x] **GRN-006** Candidate ranking by summed importance (not raw degree) — `COMPLETE_VERIFIED`
+- [ ] **GRN-007** Confounder testing beyond dissociation-stress — `NOT_STARTED`, blocked on GRN-004
+- [ ] **GRN-008** Stability/bootstrap resampling — `NOT_STARTED`, blocked on GRN-004
+- [ ] **GRN-009** Fix `depmap_validation.py` field-name mismatch — `FAILED` (DEF-008)
+- [ ] **GRN-010** Fix stale exceptions docstring — `FAILED` (DEF-009, cosmetic)
+
+## Regulator validation (REG)
+
+Phase 5/6a. Goal B. 6 features.
+
+- [x] **REG-001** DepMap SCLC line identification (77 lines, exact-match) — `COMPLETE_VERIFIED`
+- [x] **REG-002** DepMap CRISPR essentiality test (HES6/KLF6 significant, ASCL1 negative) — `COMPLETE_VERIFIED`
+- [ ] **REG-003** Cross-reference DepMap subtypes vs. PDX cohort subtypes — `NOT_STARTED`
+- [ ] **REG-004** Non-circular candidate-vs-marker distinction, applied to pruned network — `IMPLEMENTED_UNVERIFIED`, blocked on GRN-004
+- [ ] **REG-005** Minimum-evidence rule for naming a "master regulator" — `NOT_STARTED`, blocked on REG-003/GRN-007/GRN-008
+- [ ] **REG-006** DepMap provenance doc (cross-link to DATA-005) — `NOT_STARTED`
+
+## Computational reprogramming (Goal C) (PERT)
+
+Phase 6. Goal C — conditional. 6 features. **This subsystem does not exist as code today** and is the project's primary cuttable scope.
+
+- [ ] **PERT-001** Formal Phase 6 go/no-go decision — `NOT_STARTED` — **P0, decision gate, 2026-11-09**
+- [ ] **PERT-002** Resistant-vs-reference signature definition — `NOT_STARTED`, contingent on PERT-001
+- [ ] **PERT-003** Computational reversal/distance score — `NOT_STARTED`, contingent on PERT-002
+- [x] **PERT-004** LINCS/CMap data acquisition — `CUT_FROM_SCOPE` (DEF-019; disk constraint + no authorization)
+- [x] **PERT-005** CTP/CTPS composite scoring module — `CUT_FROM_SCOPE` by default (DEF-018), pending PERT-001
+- [x] **PERT-006** Candidate intervention/compound nomination — `CUT_FROM_SCOPE` by default, pending PERT-001/003
+
+## Reproducibility & infra (REPRO)
+
+Cross-cutting. 8 features, including the project's single highest-priority immediate fix.
+
+- [ ] **REPRO-001** Track `results/reports/` in git — `FAILED` (DEF-014) — **P0, do first, 2026-10-12**
+- [ ] **REPRO-002** Reconcile dependency manifests with installed packages — `FAILED` (DEF-010)
+- [ ] **REPRO-003** Consistent seed-declaration mechanism — `NOT_STARTED` (DEF-015, optional)
+- [ ] **REPRO-004** Regenerate/remove stale `project_structure.txt` — `NOT_STARTED` (DEF-016)
+- [ ] **REPRO-005** Remove zero-byte legacy shadow modules — `NOT_STARTED` (DEF-017)
+- [ ] **REPRO-006** Orphaned `notebooks/data`/`notebooks/results` disposition — `BLOCKED` on human authorization (DEF-021)
+- [ ] **REPRO-007** Fix hardcoded/miscapitalized paths in generated metadata — `NOT_STARTED` (DEF-013)
+- [ ] **REPRO-008** Rewrite README to match actual phase statuses — `NOT_STARTED` (DEF-031, DEF-020)
+
+## Scientific reporting (DOC)
+
+Cross-cutting, Goals A/B/C. 6 features.
+
+- [x] **DOC-001** Scientific validity matrix — `COMPLETE_VERIFIED` (delivered this audit as `scientific_validity_matrix.md`)
+- [ ] **DOC-002** Statistics appendix (effect sizes + uncertainty, consolidated) — `NOT_STARTED`, blocked on ANNOT-004/005/006, GRN-007/008
+- [ ] **DOC-003** Regenerate all headline figures post-fix — `NOT_STARTED`, blocked on ANNOT-004/005/006
+- [ ] **DOC-004** Limitations section — `NOT_STARTED`, blocked on PERT-001
+- [ ] **DOC-005** Final manuscript/report + abstract + references — `NOT_STARTED`, blocked on DOC-002/003/004 — **critical path**
+- [ ] **DOC-006** Non-board presentation materials (if required) — `NOT_STARTED`, blocked on DOC-005
+
+## Packaging & delivery (PKG)
+
+Cross-cutting, final-stage gate. 4 features.
+
+- [ ] **PKG-001** Fresh reproducibility spot-check — `NOT_STARTED`, blocked on DOC-005
+- [ ] **PKG-002** Final claims audit — `NOT_STARTED`, blocked on DOC-005, PKG-001 — **critical path**
+- [ ] **PKG-003** Archival/version-control final state check — `NOT_STARTED`, blocked on REPRO-001
+- [ ] **PKG-004** Final freeze and submission packaging — `NOT_STARTED`, blocked on PKG-002/003 — **last critical-path item**
+
+---
+
+## How to use this checklist
+
+- Filter by phase/goal/priority/status/blocker: use `feature_registry.csv` (one row per feature, all these fields present as columns).
+- Identify incomplete dependencies of a feature: look up its `blockers` column in the CSV, then recursively look up each blocker's own status.
+- Calculate remaining effort: sum `remaining_effort_hours_estimate` in the CSV, filtered as needed — see `remaining_work_estimate.md` for pre-computed rollups by subsystem/goal/severity.
+- Critical path: see `dependency_graph.md`.

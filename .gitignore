@@ -36,7 +36,11 @@ data/interim/
 # =========================
 # RESULTS
 # =========================
-results/
+# results/reports/ is the project's evidence corpus (audit docs, phase reports,
+# GRN/trajectory/validation outputs) and must be version-controlled -- only the
+# large/regenerable subdirectories (figures, logs) stay ignored for now.
+results/*
+!results/reports/
 figures/
 
 # =========================

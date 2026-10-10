@@ -1,0 +1,1613 @@
+{
+    "candidates": [
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 160,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 160,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 160,
+                "rank_by_network_centrality": 1,
+                "summed_importance": 1.3128562895451348
+            },
+            "regulator": "FOS",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 160,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 160,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 160,
+                "rank_by_network_centrality": 2,
+                "summed_importance": 1.212203818745791
+            },
+            "regulator": "JUNB",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 160,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 160,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 160,
+                "rank_by_network_centrality": 3,
+                "summed_importance": 1.1784964533644016
+            },
+            "regulator": "JUN",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 4,
+                "summed_importance": 1.0536567752029935
+            },
+            "regulator": "YBX1",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 160,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 160,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 160,
+                "rank_by_network_centrality": 5,
+                "summed_importance": 0.969073332334002
+            },
+            "regulator": "SOX4",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 6,
+                "summed_importance": 0.9349645305089282
+            },
+            "regulator": "SOX11",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 160,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4",
+                    "BCL2"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 160,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4",
+                    "BCL2"
+                ]
+            },
+            "is_named_sclc_priority_tf": true,
+            "network_evidence": {
+                "n_targets": 160,
+                "rank_by_network_centrality": 7,
+                "summed_importance": 0.8750510635892147
+            },
+            "regulator": "ASCL1",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 160,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATR",
+                    "B4GALNT4",
+                    "BCL2"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 160,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATR",
+                    "B4GALNT4",
+                    "BCL2"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 160,
+                "rank_by_network_centrality": 8,
+                "summed_importance": 0.8475036004611273
+            },
+            "regulator": "ATF3",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 160,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 160,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 160,
+                "rank_by_network_centrality": 9,
+                "summed_importance": 0.8325337517861312
+            },
+            "regulator": "EGR1",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 10,
+                "summed_importance": 0.8063110840548254
+            },
+            "regulator": "HMGN3",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 160,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 160,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 160,
+                "rank_by_network_centrality": 11,
+                "summed_importance": 0.7589741793020559
+            },
+            "regulator": "ZNF90",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 160,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 160,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 160,
+                "rank_by_network_centrality": 12,
+                "summed_importance": 0.7584030374013973
+            },
+            "regulator": "KLF6",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 13,
+                "summed_importance": 0.741915347578133
+            },
+            "regulator": "HES6",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 14,
+                "summed_importance": 0.6676568931311722
+            },
+            "regulator": "JUND",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 15,
+                "summed_importance": 0.6648863146836711
+            },
+            "regulator": "DLX5",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 16,
+                "summed_importance": 0.6632001805498634
+            },
+            "regulator": "ZNF706",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 17,
+                "summed_importance": 0.6417549970371028
+            },
+            "regulator": "ELF3",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 160,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 160,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 160,
+                "rank_by_network_centrality": 18,
+                "summed_importance": 0.6053958702984529
+            },
+            "regulator": "FOSB",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 19,
+                "summed_importance": 0.5814500442163204
+            },
+            "regulator": "ATF4",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 160,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 160,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 160,
+                "rank_by_network_centrality": 20,
+                "summed_importance": 0.5794490301507886
+            },
+            "regulator": "KLF4",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 21,
+                "summed_importance": 0.5474515831930148
+            },
+            "regulator": "HMGA1",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 22,
+                "summed_importance": 0.534543888543275
+            },
+            "regulator": "TFDP1",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 23,
+                "summed_importance": 0.5241692360434721
+            },
+            "regulator": "ISL1",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 24,
+                "summed_importance": 0.5213529049911703
+            },
+            "regulator": "HOXB2",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": true,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 25,
+                "summed_importance": 0.5157845413679241
+            },
+            "regulator": "HES1",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 26,
+                "summed_importance": 0.5008209397150046
+            },
+            "regulator": "MAFB",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": true,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 27,
+                "summed_importance": 0.4839842359401247
+            },
+            "regulator": "NKX2-1",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 28,
+                "summed_importance": 0.4799715669236496
+            },
+            "regulator": "KLF10",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 29,
+                "summed_importance": 0.4662441196969943
+            },
+            "regulator": "NFIB",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        },
+        {
+            "independent_de_evidence": {
+                "n_targets_overlapping_de_hits": 161,
+                "targets_overlapping_de_hits": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "independent_trajectory_evidence": {
+                "n_targets_overlapping_trajectory_genes": 161,
+                "targets_overlapping_trajectory_genes": [
+                    "ABCC1",
+                    "ARC",
+                    "ARPC1B",
+                    "ARPC2",
+                    "ASCL1",
+                    "ASCL2",
+                    "ATAD5",
+                    "ATF3",
+                    "ATR",
+                    "B4GALNT4"
+                ]
+            },
+            "is_named_sclc_priority_tf": false,
+            "network_evidence": {
+                "n_targets": 161,
+                "rank_by_network_centrality": 30,
+                "summed_importance": 0.4486584230342406
+            },
+            "regulator": "XBP1",
+            "stability_score": null,
+            "tier": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not stability-tested",
+            "validation_score": null
+        }
+    ],
+    "depmap_validation": {
+        "multiple_testing_correction": "Benjamini-Hochberg FDR",
+        "n_candidates_requested": 15,
+        "n_candidates_with_crispr_data": 15,
+        "n_pan_cancer_lines_with_crispr_data_available": 1182,
+        "n_sclc_lines_with_crispr_data_available": 26,
+        "n_statistical_tests_run": 15,
+        "per_gene": {
+            "ASCL1": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": 0.0463175686635572,
+                "pvalue_fdr_adjusted": 0.6729051260529455,
+                "pvalue_raw": 0.31402239215804123,
+                "sclc_mean_dependency": 0.029985833447826214,
+                "sclc_median_dependency": 0.0663829881818158,
+                "sclc_selectively_essential_direction": true,
+                "significant_after_fdr_correction": false
+            },
+            "ATF3": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.2872787417338514,
+                "pvalue_fdr_adjusted": 0.9944309773153998,
+                "pvalue_raw": 0.9944309773153998,
+                "sclc_mean_dependency": -0.132826421589981,
+                "sclc_median_dependency": -0.11870593716608324,
+                "sclc_selectively_essential_direction": false,
+                "significant_after_fdr_correction": false
+            },
+            "DLX5": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": 0.12239630955109496,
+                "pvalue_fdr_adjusted": 0.9571691674653301,
+                "pvalue_raw": 0.7574625657044176,
+                "sclc_mean_dependency": 0.14373125686715976,
+                "sclc_median_dependency": 0.14319874176804526,
+                "sclc_selectively_essential_direction": false,
+                "significant_after_fdr_correction": false
+            },
+            "EGR1": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.29066235962804055,
+                "pvalue_fdr_adjusted": 0.9944309773153998,
+                "pvalue_raw": 0.9899395686076276,
+                "sclc_mean_dependency": -0.1916897558662772,
+                "sclc_median_dependency": -0.14811017562173662,
+                "sclc_selectively_essential_direction": false,
+                "significant_after_fdr_correction": false
+            },
+            "FOS": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.09336069423601949,
+                "pvalue_fdr_adjusted": 0.005346599653769957,
+                "pvalue_raw": 0.0010693199307539915,
+                "sclc_mean_dependency": -0.5550878462854187,
+                "sclc_median_dependency": -0.20901262942810167,
+                "sclc_selectively_essential_direction": true,
+                "significant_after_fdr_correction": true
+            },
+            "HES6": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.018378910954470275,
+                "pvalue_fdr_adjusted": 1.2869967481976645e-05,
+                "pvalue_raw": 8.579978321317763e-07,
+                "sclc_mean_dependency": -0.25573016787939934,
+                "sclc_median_dependency": -0.1728101505550199,
+                "sclc_selectively_essential_direction": true,
+                "significant_after_fdr_correction": true
+            },
+            "HMGN3": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.1578763268167983,
+                "pvalue_fdr_adjusted": 0.9571691674653301,
+                "pvalue_raw": 0.737127082721907,
+                "sclc_mean_dependency": -0.12095429338827933,
+                "sclc_median_dependency": -0.1495342647696094,
+                "sclc_selectively_essential_direction": false,
+                "significant_after_fdr_correction": false
+            },
+            "JUN": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.10979911951604363,
+                "pvalue_fdr_adjusted": 0.2910093994266195,
+                "pvalue_raw": 0.11640375977064782,
+                "sclc_mean_dependency": -0.1375754445068912,
+                "sclc_median_dependency": -0.1317529660971984,
+                "sclc_selectively_essential_direction": true,
+                "significant_after_fdr_correction": false
+            },
+            "JUNB": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": 0.05339006085085906,
+                "pvalue_fdr_adjusted": 0.9944309773153998,
+                "pvalue_raw": 0.9031994183439273,
+                "sclc_mean_dependency": 0.07625911523215353,
+                "sclc_median_dependency": 0.0849164669084022,
+                "sclc_selectively_essential_direction": false,
+                "significant_after_fdr_correction": false
+            },
+            "JUND": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -1.2638765791415152,
+                "pvalue_fdr_adjusted": 0.13223529155078462,
+                "pvalue_raw": 0.03678239623988508,
+                "sclc_mean_dependency": -1.4256855851224148,
+                "sclc_median_dependency": -1.2534362202243123,
+                "sclc_selectively_essential_direction": true,
+                "significant_after_fdr_correction": false
+            },
+            "KLF6": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.02632465309093753,
+                "pvalue_fdr_adjusted": 0.0002923606594631721,
+                "pvalue_raw": 3.898142126175628e-05,
+                "sclc_mean_dependency": -0.15434181836573435,
+                "sclc_median_dependency": -0.11260233753478015,
+                "sclc_selectively_essential_direction": true,
+                "significant_after_fdr_correction": true
+            },
+            "SOX11": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.09274784951507381,
+                "pvalue_fdr_adjusted": 0.8357894740501952,
+                "pvalue_raw": 0.5014736844301171,
+                "sclc_mean_dependency": -0.09009802065932054,
+                "sclc_median_dependency": -0.1001963243882841,
+                "sclc_selectively_essential_direction": false,
+                "significant_after_fdr_correction": false
+            },
+            "SOX4": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.06244929903404878,
+                "pvalue_fdr_adjusted": 0.8020043353063625,
+                "pvalue_raw": 0.42773564549672666,
+                "sclc_mean_dependency": -0.06350467590448433,
+                "sclc_median_dependency": -0.05812173636302795,
+                "sclc_selectively_essential_direction": true,
+                "significant_after_fdr_correction": false
+            },
+            "YBX1": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.0652338733324908,
+                "pvalue_fdr_adjusted": 0.13223529155078462,
+                "pvalue_raw": 0.0440784305169282,
+                "sclc_mean_dependency": -0.10545664875340988,
+                "sclc_median_dependency": -0.11552711341438224,
+                "sclc_selectively_essential_direction": true,
+                "significant_after_fdr_correction": false
+            },
+            "ZNF90": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": 0.028818741054809357,
+                "pvalue_fdr_adjusted": 0.9571691674653301,
+                "pvalue_raw": 0.7657353339722641,
+                "sclc_mean_dependency": 0.0414225844604987,
+                "sclc_median_dependency": 0.09553471742909031,
+                "sclc_selectively_essential_direction": false,
+                "significant_after_fdr_correction": false
+            }
+        }
+    },
+    "network_qc": {
+        "importance_distribution": {
+            "max": 0.0490633573702886,
+            "mean": 0.0007257777316966146,
+            "median": 0.0003939247187107,
+            "min": 0.0,
+            "p95": 0.0025027488801465997
+        },
+        "n_edges": 221831,
+        "n_unique_regulators": 1378,
+        "n_unique_targets": 161,
+        "regulator_out_degree_distribution": {
+            "max": 161,
+            "median": 161.0,
+            "min": 160
+        },
+        "target_in_degree_distribution": {
+            "max": 1378,
+            "median": 1378.0,
+            "min": 1377
+        },
+        "top_regulators_by_summed_importance": [
+            {
+                "TF": "FOS",
+                "n_targets": 160,
+                "summed_importance": 1.3128562895451348
+            },
+            {
+                "TF": "JUNB",
+                "n_targets": 160,
+                "summed_importance": 1.212203818745791
+            },
+            {
+                "TF": "JUN",
+                "n_targets": 160,
+                "summed_importance": 1.1784964533644016
+            },
+            {
+                "TF": "YBX1",
+                "n_targets": 161,
+                "summed_importance": 1.0536567752029935
+            },
+            {
+                "TF": "SOX4",
+                "n_targets": 160,
+                "summed_importance": 0.969073332334002
+            },
+            {
+                "TF": "SOX11",
+                "n_targets": 161,
+                "summed_importance": 0.9349645305089282
+            },
+            {
+                "TF": "ASCL1",
+                "n_targets": 160,
+                "summed_importance": 0.8750510635892147
+            },
+            {
+                "TF": "ATF3",
+                "n_targets": 160,
+                "summed_importance": 0.8475036004611273
+            },
+            {
+                "TF": "EGR1",
+                "n_targets": 160,
+                "summed_importance": 0.8325337517861312
+            },
+            {
+                "TF": "HMGN3",
+                "n_targets": 161,
+                "summed_importance": 0.8063110840548254
+            },
+            {
+                "TF": "ZNF90",
+                "n_targets": 160,
+                "summed_importance": 0.7589741793020559
+            },
+            {
+                "TF": "KLF6",
+                "n_targets": 160,
+                "summed_importance": 0.7584030374013973
+            },
+            {
+                "TF": "HES6",
+                "n_targets": 161,
+                "summed_importance": 0.741915347578133
+            },
+            {
+                "TF": "JUND",
+                "n_targets": 161,
+                "summed_importance": 0.6676568931311722
+            },
+            {
+                "TF": "DLX5",
+                "n_targets": 161,
+                "summed_importance": 0.6648863146836711
+            },
+            {
+                "TF": "ZNF706",
+                "n_targets": 161,
+                "summed_importance": 0.6632001805498634
+            },
+            {
+                "TF": "ELF3",
+                "n_targets": 161,
+                "summed_importance": 0.6417549970371028
+            },
+            {
+                "TF": "FOSB",
+                "n_targets": 160,
+                "summed_importance": 0.6053958702984529
+            },
+            {
+                "TF": "ATF4",
+                "n_targets": 161,
+                "summed_importance": 0.5814500442163204
+            },
+            {
+                "TF": "KLF4",
+                "n_targets": 160,
+                "summed_importance": 0.5794490301507886
+            },
+            {
+                "TF": "HMGA1",
+                "n_targets": 161,
+                "summed_importance": 0.5474515831930148
+            },
+            {
+                "TF": "TFDP1",
+                "n_targets": 161,
+                "summed_importance": 0.534543888543275
+            },
+            {
+                "TF": "ISL1",
+                "n_targets": 161,
+                "summed_importance": 0.5241692360434721
+            },
+            {
+                "TF": "HOXB2",
+                "n_targets": 161,
+                "summed_importance": 0.5213529049911703
+            },
+            {
+                "TF": "HES1",
+                "n_targets": 161,
+                "summed_importance": 0.5157845413679241
+            },
+            {
+                "TF": "MAFB",
+                "n_targets": 161,
+                "summed_importance": 0.5008209397150046
+            },
+            {
+                "TF": "NKX2-1",
+                "n_targets": 161,
+                "summed_importance": 0.4839842359401247
+            },
+            {
+                "TF": "KLF10",
+                "n_targets": 161,
+                "summed_importance": 0.4799715669236496
+            },
+            {
+                "TF": "NFIB",
+                "n_targets": 161,
+                "summed_importance": 0.4662441196969943
+            },
+            {
+                "TF": "XBP1",
+                "n_targets": 161,
+                "summed_importance": 0.4486584230342406
+            }
+        ]
+    }
+}

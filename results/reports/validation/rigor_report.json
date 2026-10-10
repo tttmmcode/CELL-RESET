@@ -1,0 +1,792 @@
+{
+    "part_circularity_sensitivity": {
+        "focal_cluster": "7",
+        "focal_cluster_survives_all_variants": true,
+        "interpretation": "Cluster 7 remains in the top-2 clusters by mean resistance score under all 4 panel variants (including full VIM removal from both panels) -- the finding is not an artifact of the shared VIM gene.",
+        "n_clusters": 10,
+        "per_variant": {
+            "A_original": {
+                "emt_plasticity_panel": [
+                    "VIM",
+                    "ZEB1",
+                    "SNAI2"
+                ],
+                "focal_cluster_resistance_rank": 1,
+                "focal_cluster_resistance_score": 0.7856156060790227,
+                "focal_cluster_sclc_y_rank": 1,
+                "focal_cluster_sclc_y_score": 0.5346516521979789,
+                "per_cluster_resistance_score": {
+                    "0": -0.37629174639430546,
+                    "1": 0.13032883024509548,
+                    "2": -0.18136854896681306,
+                    "3": -0.033444285061737945,
+                    "4": -0.09827308641431107,
+                    "5": 0.09455702285840878,
+                    "6": 0.00301893959170041,
+                    "7": 0.7856156060790227,
+                    "8": -0.09031834253956132,
+                    "9": 0.259111136989078
+                },
+                "per_cluster_sclc_y_score": {
+                    "0": -0.028380777393300315,
+                    "1": 0.03785771115810087,
+                    "2": -0.03291824567419539,
+                    "3": 0.05145830773319269,
+                    "4": -0.003586556818250971,
+                    "5": 0.06356170881122855,
+                    "6": 0.017063234729019026,
+                    "7": 0.5346516521979789,
+                    "8": -0.017816382318640252,
+                    "9": 0.03378081159567242
+                },
+                "sclc_y_panel": [
+                    "YAP1",
+                    "WWTR1",
+                    "VIM"
+                ]
+            },
+            "B_vim_removed_from_SCLCY": {
+                "emt_plasticity_panel": [
+                    "VIM",
+                    "ZEB1",
+                    "SNAI2"
+                ],
+                "focal_cluster_resistance_rank": 1,
+                "focal_cluster_resistance_score": 0.7856156060790227,
+                "focal_cluster_sclc_y_rank": 10,
+                "focal_cluster_sclc_y_score": -0.030055814815846148,
+                "per_cluster_resistance_score": {
+                    "0": -0.37629174639430546,
+                    "1": 0.13032883024509548,
+                    "2": -0.18136854896681306,
+                    "3": -0.033444285061737945,
+                    "4": -0.09827308641431107,
+                    "5": 0.09455702285840878,
+                    "6": 0.00301893959170041,
+                    "7": 0.7856156060790227,
+                    "8": -0.09031834253956132,
+                    "9": 0.259111136989078
+                },
+                "per_cluster_sclc_y_score": {
+                    "0": -0.003127122822232155,
+                    "1": -0.0075509652412542455,
+                    "2": -0.002844770891519059,
+                    "3": 0.09343752572770979,
+                    "4": 0.0006223216275168535,
+                    "5": -0.01009495679099265,
+                    "6": -0.007451829780668812,
+                    "7": -0.030055814815846148,
+                    "8": -0.002524383516424428,
+                    "9": -0.0023534163430596507
+                },
+                "sclc_y_panel": [
+                    "YAP1",
+                    "WWTR1"
+                ]
+            },
+            "C_vim_removed_from_emt": {
+                "emt_plasticity_panel": [
+                    "ZEB1",
+                    "SNAI2"
+                ],
+                "focal_cluster_resistance_rank": 2,
+                "focal_cluster_resistance_score": 0.22286692126258215,
+                "focal_cluster_sclc_y_rank": 1,
+                "focal_cluster_sclc_y_score": 0.5346516521979789,
+                "per_cluster_resistance_score": {
+                    "0": -0.3534952063024115,
+                    "1": 0.1198787277593632,
+                    "2": -0.1351379345425565,
+                    "3": -0.013488336568255046,
+                    "4": -0.08663436793118831,
+                    "5": 0.02982970583849817,
+                    "6": -0.02523187814313163,
+                    "7": 0.22286692126258215,
+                    "8": -0.07707602489295955,
+                    "9": 0.2665222146766404
+                },
+                "per_cluster_sclc_y_score": {
+                    "0": -0.028380777393300315,
+                    "1": 0.03785771115810087,
+                    "2": -0.03291824567419539,
+                    "3": 0.05145830773319269,
+                    "4": -0.003586556818250971,
+                    "5": 0.06356170881122855,
+                    "6": 0.017063234729019026,
+                    "7": 0.5346516521979789,
+                    "8": -0.017816382318640252,
+                    "9": 0.03378081159567242
+                },
+                "sclc_y_panel": [
+                    "YAP1",
+                    "WWTR1",
+                    "VIM"
+                ]
+            },
+            "D_fully_non_overlapping": {
+                "emt_plasticity_panel": [
+                    "ZEB1",
+                    "SNAI2"
+                ],
+                "focal_cluster_resistance_rank": 2,
+                "focal_cluster_resistance_score": 0.22286692126258215,
+                "focal_cluster_sclc_y_rank": 10,
+                "focal_cluster_sclc_y_score": -0.030055814815846148,
+                "per_cluster_resistance_score": {
+                    "0": -0.3534952063024115,
+                    "1": 0.1198787277593632,
+                    "2": -0.1351379345425565,
+                    "3": -0.013488336568255046,
+                    "4": -0.08663436793118831,
+                    "5": 0.02982970583849817,
+                    "6": -0.02523187814313163,
+                    "7": 0.22286692126258215,
+                    "8": -0.07707602489295955,
+                    "9": 0.2665222146766404
+                },
+                "per_cluster_sclc_y_score": {
+                    "0": -0.003127122822232155,
+                    "1": -0.0075509652412542455,
+                    "2": -0.002844770891519059,
+                    "3": 0.09343752572770979,
+                    "4": 0.0006223216275168535,
+                    "5": -0.01009495679099265,
+                    "6": -0.007451829780668812,
+                    "7": -0.030055814815846148,
+                    "8": -0.002524383516424428,
+                    "9": -0.0023534163430596507
+                },
+                "sclc_y_panel": [
+                    "YAP1",
+                    "WWTR1"
+                ]
+            }
+        },
+        "rank_stability": {
+            "A_original": {
+                "resistance_rank_spearman_vs_baseline": 0.9999999999999999,
+                "sclc_y_rank_spearman_vs_baseline": 0.9999999999999999
+            },
+            "B_vim_removed_from_SCLCY": {
+                "resistance_rank_spearman_vs_baseline": 0.9999999999999999,
+                "sclc_y_rank_spearman_vs_baseline": -0.3939393939393939
+            },
+            "C_vim_removed_from_emt": {
+                "resistance_rank_spearman_vs_baseline": 0.9757575757575757,
+                "sclc_y_rank_spearman_vs_baseline": 0.9999999999999999
+            },
+            "D_fully_non_overlapping": {
+                "resistance_rank_spearman_vs_baseline": 0.9757575757575757,
+                "sclc_y_rank_spearman_vs_baseline": -0.3939393939393939
+            }
+        }
+    },
+    "part_depmap_interface": {
+        "corrected_note": "Earlier informal reports cited 235 SCLC cell lines; the verified, precise count using sample_info.csv's exact 'Subtype' label is 77 (matches lineage_subtype=='SCLC' exactly). 235 conflated SCLC with other lung-cancer subtypes (NSCLC) and should not be used.",
+        "dependency_metric": "CERES/Chronos gene effect score (CRISPRGeneEffect.csv) -- more negative = more essential; ~0 = non-essential.",
+        "id_join_key": "DepMap_ID",
+        "n_genes_in_crispr_table": 18531,
+        "n_genes_in_expression_table": 19221,
+        "n_sclc_lines_total": 77,
+        "n_sclc_lines_with_both": 23,
+        "n_sclc_lines_with_crispr_data": 26,
+        "n_sclc_lines_with_expression_data": 50,
+        "recommended_usage": "Phase 5/6, once GRN inference nominates candidate master regulators from the transcriptional trajectory: pull each candidate gene's CRISPRGeneEffect score across the n_sclc_lines_with_crispr_data lines, and ask whether it is significantly more essential in SCLC lines than in a matched non-SCLC comparison set (do not run this test yet -- no candidates exist).",
+        "sclc_subtype_label_used": "Small Cell Lung Cancer (SCLC)"
+    },
+    "part_pseudobulk_de": {
+        "comparisons": {
+            "cluster7_vs_cluster9": {
+                "stats": {
+                    "alpha": 0.05,
+                    "condition_col": "leiden",
+                    "group_a": "7",
+                    "group_b": "9",
+                    "min_abs_log2fc": 1.0,
+                    "min_replicates_per_group": 3,
+                    "n_genes_tested": 9306,
+                    "n_replicates_a": 11,
+                    "n_replicates_b": 21,
+                    "n_significant": 635,
+                    "n_significant_down": 73,
+                    "n_significant_up": 562,
+                    "skipped": false,
+                    "top_down_genes": [
+                        "AIF1L",
+                        "PCCA",
+                        "SERTAD4-AS1",
+                        "SLC12A5",
+                        "CPLX2",
+                        "FASTKD2",
+                        "BPNT1",
+                        "RPRM",
+                        "HSD17B11",
+                        "CDC7",
+                        "PI4KB",
+                        "JMJD4",
+                        "SLC35A5",
+                        "ISYNA1",
+                        "SMKR1"
+                    ],
+                    "top_up_genes": [
+                        "LGALS3",
+                        "H3F3C",
+                        "CCL5",
+                        "MEF2C",
+                        "EMP1",
+                        "HIST1H2AL",
+                        "BLVRB",
+                        "TIMP2",
+                        "HLA-DMA",
+                        "ZEB2",
+                        "ZNF90",
+                        "FILIP1L",
+                        "EMP3",
+                        "HIST3H2A",
+                        "ANXA1"
+                    ]
+                },
+                "top_down_in_focal": [
+                    "AIF1L",
+                    "PCCA",
+                    "SERTAD4-AS1",
+                    "SLC12A5",
+                    "CPLX2",
+                    "FASTKD2",
+                    "BPNT1",
+                    "RPRM",
+                    "HSD17B11",
+                    "CDC7",
+                    "PI4KB",
+                    "JMJD4",
+                    "SLC35A5",
+                    "ISYNA1",
+                    "SMKR1"
+                ],
+                "top_up_in_focal": [
+                    "LGALS3",
+                    "H3F3C",
+                    "CCL5",
+                    "MEF2C",
+                    "EMP1",
+                    "HIST1H2AL",
+                    "BLVRB",
+                    "TIMP2",
+                    "HLA-DMA",
+                    "ZEB2",
+                    "ZNF90",
+                    "FILIP1L",
+                    "EMP3",
+                    "HIST3H2A",
+                    "ANXA1"
+                ]
+            },
+            "cluster7_vs_other_malignant": {
+                "stats": {
+                    "alpha": 0.05,
+                    "condition_col": "is_focal",
+                    "group_a": "focal",
+                    "group_b": "other_malignant",
+                    "min_abs_log2fc": 1.0,
+                    "min_replicates_per_group": 3,
+                    "n_genes_tested": 9306,
+                    "n_replicates_a": 11,
+                    "n_replicates_b": 202,
+                    "n_significant": 731,
+                    "n_significant_down": 276,
+                    "n_significant_up": 455,
+                    "skipped": false,
+                    "top_down_genes": [
+                        "IFI27",
+                        "CLU",
+                        "FXYD3",
+                        "DEPDC1",
+                        "S100A14",
+                        "CRABP2",
+                        "NEUROD1",
+                        "LDLR",
+                        "MYO6",
+                        "AURKA",
+                        "ASPM",
+                        "PLK1",
+                        "KIF23",
+                        "ESCO2",
+                        "DEFB1"
+                    ],
+                    "top_up_genes": [
+                        "CCL5",
+                        "EMP1",
+                        "H3F3C",
+                        "MEF2C",
+                        "HLA-DMA",
+                        "LGALS3",
+                        "ZNF90",
+                        "TIMP2",
+                        "ZEB2",
+                        "HIST3H2A",
+                        "EMP3",
+                        "BLVRB",
+                        "HIST1H2AL",
+                        "S100A4",
+                        "TRPS1"
+                    ]
+                },
+                "top_down_in_focal": [
+                    "IFI27",
+                    "CLU",
+                    "FXYD3",
+                    "DEPDC1",
+                    "S100A14",
+                    "CRABP2",
+                    "NEUROD1",
+                    "LDLR",
+                    "MYO6",
+                    "AURKA",
+                    "ASPM",
+                    "PLK1",
+                    "KIF23",
+                    "ESCO2",
+                    "DEFB1"
+                ],
+                "top_up_in_focal": [
+                    "CCL5",
+                    "EMP1",
+                    "H3F3C",
+                    "MEF2C",
+                    "HLA-DMA",
+                    "LGALS3",
+                    "ZNF90",
+                    "TIMP2",
+                    "ZEB2",
+                    "HIST3H2A",
+                    "EMP3",
+                    "BLVRB",
+                    "HIST1H2AL",
+                    "S100A4",
+                    "TRPS1"
+                ]
+            },
+            "drug_exposed_vs_treatment_naive_samples": {
+                "note": "This IS the sample-level 'resistance-associated vs non-resistance-associated' comparison -- treatment_class (parsed from real GEO sample names) is the only sample-level resistance-relevant metadata this cohort has; resistance_class is a per-cell computed label, not sample metadata, so it cannot be used as a pseudobulk grouping variable without reintroducing the same circularity this analysis exists to check.",
+                "stats": {
+                    "alpha": 0.05,
+                    "condition_col": "exposure_group",
+                    "group_a": "exposed",
+                    "group_b": "naive",
+                    "min_abs_log2fc": 1.0,
+                    "min_replicates_per_group": 3,
+                    "n_genes_tested": 9306,
+                    "n_replicates_a": 7,
+                    "n_replicates_b": 17,
+                    "n_significant": 107,
+                    "n_significant_down": 107,
+                    "n_significant_up": 0,
+                    "skipped": false,
+                    "top_down_genes": [
+                        "HOXA4",
+                        "RCAN2",
+                        "GNG8",
+                        "VIM",
+                        "SEMA6A",
+                        "ACSL6",
+                        "CADM2",
+                        "DLX6-AS1",
+                        "HIST1H2BF",
+                        "NEB",
+                        "FAM184B",
+                        "NPPC",
+                        "ELN",
+                        "NFIA",
+                        "HES4"
+                    ],
+                    "top_up_genes": [
+                        "NFKBID",
+                        "UBE2C",
+                        "HEXIM1",
+                        "ATG16L1",
+                        "STMN1",
+                        "CDH24",
+                        "SLC38A2",
+                        "ILKAP",
+                        "MNS1",
+                        "CAPN10",
+                        "FAM133B",
+                        "TROAP",
+                        "NUSAP1",
+                        "NOXO1",
+                        "FGD6"
+                    ]
+                },
+                "top_down_in_exposed": [
+                    "HOXA4",
+                    "RCAN2",
+                    "GNG8",
+                    "VIM",
+                    "SEMA6A",
+                    "ACSL6",
+                    "CADM2",
+                    "DLX6-AS1",
+                    "HIST1H2BF",
+                    "NEB",
+                    "FAM184B",
+                    "NPPC",
+                    "ELN",
+                    "NFIA",
+                    "HES4"
+                ],
+                "top_up_in_exposed": [
+                    "NFKBID",
+                    "UBE2C",
+                    "HEXIM1",
+                    "ATG16L1",
+                    "STMN1",
+                    "CDH24",
+                    "SLC38A2",
+                    "ILKAP",
+                    "MNS1",
+                    "CAPN10",
+                    "FAM133B",
+                    "TROAP",
+                    "NUSAP1",
+                    "NOXO1",
+                    "FGD6"
+                ]
+            }
+        },
+        "focal_cluster": "7",
+        "n_pseudo_samples_by_cluster": 213,
+        "n_pseudo_samples_by_sample": 24,
+        "root_candidate_cluster": "9"
+    },
+    "part_tf_coverage": {
+        "n_raw_datasets_checked": 27,
+        "n_tfs_absent_everywhere": 0,
+        "n_tfs_in_integrated_matrix": 678,
+        "n_tfs_missing_from_integrated_matrix": 712,
+        "n_tfs_present_in_all_raw_datasets": 458,
+        "n_tfs_present_in_any_raw_dataset": 1390,
+        "n_tfs_total": 1390,
+        "panel_name": "hs_hgnc_curated_tfs_pyscenic",
+        "sclc_priority_tf_status": {
+            "ASCL1": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": true,
+                "n_raw_datasets_present": 26
+            },
+            "ATOH1": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": false,
+                "n_raw_datasets_present": 26
+            },
+            "FOXA2": {
+                "in_all_raw_datasets": true,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": false,
+                "n_raw_datasets_present": 27
+            },
+            "HES1": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": true,
+                "n_raw_datasets_present": 26
+            },
+            "INSM1": {
+                "in_all_raw_datasets": true,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": true,
+                "n_raw_datasets_present": 27
+            },
+            "MYC": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": false,
+                "n_raw_datasets_present": 26
+            },
+            "MYCL": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": true,
+                "n_raw_datasets_present": 26
+            },
+            "MYCN": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": false,
+                "n_raw_datasets_present": 26
+            },
+            "NEUROD1": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": true,
+                "n_raw_datasets_present": 26
+            },
+            "NKX2-1": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": false,
+                "n_raw_datasets_present": 26
+            },
+            "NOTCH1": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": false,
+                "in_integrated_matrix": false,
+                "n_raw_datasets_present": 26
+            },
+            "NOTCH2": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": false,
+                "in_integrated_matrix": false,
+                "n_raw_datasets_present": 26
+            },
+            "NOTCH3": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": false,
+                "in_integrated_matrix": false,
+                "n_raw_datasets_present": 27
+            },
+            "ONECUT2": {
+                "in_all_raw_datasets": true,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": true,
+                "n_raw_datasets_present": 27
+            },
+            "POU2F3": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": false,
+                "n_raw_datasets_present": 26
+            },
+            "PROX1": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": true,
+                "n_raw_datasets_present": 26
+            },
+            "RB1": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": false,
+                "in_integrated_matrix": false,
+                "n_raw_datasets_present": 26
+            },
+            "REST": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": true,
+                "n_raw_datasets_present": 26
+            },
+            "SOX2": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": true,
+                "n_raw_datasets_present": 26
+            },
+            "SOX9": {
+                "in_all_raw_datasets": true,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": true,
+                "n_raw_datasets_present": 27
+            },
+            "TP53": {
+                "in_all_raw_datasets": true,
+                "in_any_raw_dataset": true,
+                "in_integrated_matrix": true,
+                "n_raw_datasets_present": 27
+            },
+            "WWTR1": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": false,
+                "in_integrated_matrix": true,
+                "n_raw_datasets_present": 26
+            },
+            "YAP1": {
+                "in_all_raw_datasets": false,
+                "in_any_raw_dataset": false,
+                "in_integrated_matrix": false,
+                "n_raw_datasets_present": 26
+            }
+        },
+        "sclc_priority_tfs_missing_from_integrated": [
+            "POU2F3",
+            "YAP1",
+            "NKX2-1",
+            "MYC",
+            "MYCN",
+            "RB1",
+            "NOTCH1",
+            "NOTCH2",
+            "NOTCH3",
+            "FOXA2",
+            "ATOH1"
+        ],
+        "sclc_priority_tfs_recoverable_from_raw": [
+            "POU2F3",
+            "NKX2-1",
+            "MYC",
+            "MYCN",
+            "FOXA2",
+            "ATOH1"
+        ],
+        "sclc_priority_tfs_unrecoverable": [
+            "YAP1",
+            "RB1",
+            "NOTCH1",
+            "NOTCH2",
+            "NOTCH3"
+        ],
+        "tfs_absent_everywhere": []
+    },
+    "part_threshold_sensitivity": {
+        "hybrid_fraction_range": [
+            0.010521952338113634,
+            0.017145578663279884
+        ],
+        "hybrid_margin": {
+            "baseline": 0.05,
+            "parameter": "subtype.hybrid_margin",
+            "sweep": [
+                {
+                    "hybrid_fraction_of_malignant": 0.010521952338113634,
+                    "hybrid_margin": 0.04000000000000001,
+                    "n_hybrid_of_malignant": 1193,
+                    "perturbation_fraction": -0.2
+                },
+                {
+                    "hybrid_fraction_of_malignant": 0.012065407207493254,
+                    "hybrid_margin": 0.045000000000000005,
+                    "n_hybrid_of_malignant": 1368,
+                    "perturbation_fraction": -0.1
+                },
+                {
+                    "hybrid_fraction_of_malignant": 0.01357358310842991,
+                    "hybrid_margin": 0.05,
+                    "n_hybrid_of_malignant": 1539,
+                    "perturbation_fraction": 0.0
+                },
+                {
+                    "hybrid_fraction_of_malignant": 0.015452188178017674,
+                    "hybrid_margin": 0.05500000000000001,
+                    "n_hybrid_of_malignant": 1752,
+                    "perturbation_fraction": 0.1
+                },
+                {
+                    "hybrid_fraction_of_malignant": 0.017145578663279884,
+                    "hybrid_margin": 0.06,
+                    "n_hybrid_of_malignant": 1944,
+                    "perturbation_fraction": 0.2
+                }
+            ]
+        },
+        "malignant_count_range": [
+            113152,
+            114852
+        ],
+        "malignant_threshold": {
+            "baseline": 0.1,
+            "parameter": "celltype.malignant_score_threshold",
+            "sweep": [
+                {
+                    "agreement_with_baseline": 0.9878739884679155,
+                    "malignant_fraction_overall": 0.9474127050904502,
+                    "n_malignant": 114852,
+                    "perturbation_fraction": -0.2,
+                    "threshold": 0.08000000000000002
+                },
+                {
+                    "agreement_with_baseline": 0.996230212741386,
+                    "malignant_fraction_overall": 0.9390564808169797,
+                    "n_malignant": 113839,
+                    "perturbation_fraction": -0.1,
+                    "threshold": 0.09000000000000001
+                },
+                {
+                    "agreement_with_baseline": 1.0,
+                    "malignant_fraction_overall": 0.9352866935583657,
+                    "n_malignant": 113382,
+                    "perturbation_fraction": 0.0,
+                    "threshold": 0.1
+                },
+                {
+                    "agreement_with_baseline": 0.9991256073317001,
+                    "malignant_fraction_overall": 0.9344123008900658,
+                    "n_malignant": 113276,
+                    "perturbation_fraction": 0.1,
+                    "threshold": 0.11000000000000001
+                },
+                {
+                    "agreement_with_baseline": 0.9981027328895378,
+                    "malignant_fraction_overall": 0.9333894264479036,
+                    "n_malignant": 113152,
+                    "perturbation_fraction": 0.2,
+                    "threshold": 0.12
+                }
+            ]
+        },
+        "resistance_enrichment_ratio_range": [
+            1.5789404054974603,
+            2.8451939858244253
+        ],
+        "resistance_percentile": {
+            "baseline": 0.75,
+            "focal_cluster": "7",
+            "parameter": "resistance.resistant_percentile",
+            "sweep": [
+                {
+                    "enrichment_ratio": 1.5789404054974603,
+                    "focal_cluster_baseline_malignant_fraction": 0.005362403203330334,
+                    "focal_cluster_fraction_of_resistant_like": 0.008466915088307278,
+                    "n_resistant_like": 45353,
+                    "percentile": 0.6000000000000001,
+                    "perturbation_fraction": -0.2,
+                    "score_cutoff": 0.2652508325683976
+                },
+                {
+                    "enrichment_ratio": 1.7358370254995137,
+                    "focal_cluster_baseline_malignant_fraction": 0.005362403203330334,
+                    "focal_cluster_fraction_of_resistant_like": 0.009308258025997992,
+                    "n_resistant_like": 36849,
+                    "percentile": 0.675,
+                    "perturbation_fraction": -0.1,
+                    "score_cutoff": 0.32349632548858326
+                },
+                {
+                    "enrichment_ratio": 1.9604917337264705,
+                    "focal_cluster_baseline_malignant_fraction": 0.005362403203330334,
+                    "focal_cluster_fraction_of_resistant_like": 0.010512947153037466,
+                    "n_resistant_like": 28346,
+                    "percentile": 0.75,
+                    "perturbation_fraction": 0.0,
+                    "score_cutoff": 0.41740580124225457
+                },
+                {
+                    "enrichment_ratio": 2.433211089752088,
+                    "focal_cluster_baseline_malignant_fraction": 0.005362403203330334,
+                    "focal_cluster_fraction_of_resistant_like": 0.01304785894206549,
+                    "n_resistant_like": 19850,
+                    "percentile": 0.8250000000000001,
+                    "perturbation_fraction": 0.1,
+                    "score_cutoff": 0.5035322593672888
+                },
+                {
+                    "enrichment_ratio": 2.8451939858244253,
+                    "focal_cluster_baseline_malignant_fraction": 0.005362403203330334,
+                    "focal_cluster_fraction_of_resistant_like": 0.0152570773436811,
+                    "n_resistant_like": 11339,
+                    "percentile": 0.8999999999999999,
+                    "perturbation_fraction": 0.2,
+                    "score_cutoff": 0.6388439609625174
+                }
+            ]
+        }
+    },
+    "summary": {
+        "focal_cluster_survives_circularity_check": true,
+        "n_depmap_sclc_lines_with_crispr": 26,
+        "n_pseudobulk_comparisons_run": 3,
+        "n_pseudobulk_comparisons_skipped": 0,
+        "n_sclc_priority_tfs_missing_from_integrated": 11,
+        "n_tf_panel_total": 1390,
+        "runtime_seconds": 505.45038986206055
+    }
+}

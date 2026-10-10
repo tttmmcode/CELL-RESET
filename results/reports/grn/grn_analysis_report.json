@@ -1,0 +1,22 @@
+{
+    "cell_scope_design": {
+        "min_cells_per_stratum": 10,
+        "random_state": 0,
+        "status": "DESIGNED, NOT EXECUTED",
+        "strategy": "stratified by leiden cluster x dataset_name x treatment_class",
+        "target_n_cells": "20000-30000 malignant cells"
+    },
+    "compatibility_check": {
+        "llvmlite_installed": "0.48.0",
+        "numba_installed": "0.66.0",
+        "numba_jit_verified_working": true,
+        "pyscenic_pip_dry_run": "resolves cleanly on Python 3.14.5, ~35 transitive deps"
+    },
+    "gene_panel_status": "NOT YET BUILT -- needs 678 already-integrated TFs + up to 718 recoverable-from-raw TFs + ~7900 target genes",
+    "reason_not_run_this_session": [
+        "substantial multi-step work deserving dedicated verification, not a session tail-end rush",
+        "storage margin (~18-19GB free) makes an unauthorized large database download inappropriate"
+    ],
+    "recommended_method": "arboreto/GRNBoost2 first (no cisTarget database download needed); full pySCENIC motif-based regulon pruning as an additive follow-on if authorized",
+    "status": "NOT STARTED -- toolchain investigated only"
+}

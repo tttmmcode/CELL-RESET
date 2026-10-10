@@ -1,0 +1,1378 @@
+{
+    "batch_correction": {
+        "batch_key": "dataset_name",
+        "method": "harmony",
+        "n_batches": 24,
+        "n_pcs": 50,
+        "post_correction_batch_silhouette": -0.01953052623868298,
+        "pre_correction_batch_silhouette": 0.1849912703037262
+    },
+    "gene_harmonization": {
+        "n_common_genes": 9306,
+        "per_dataset": {
+            "GSM4104144_SC16.LB17028.matrix": {
+                "genes_after": 9306,
+                "genes_before": 19841
+            },
+            "GSM4104145_SC16.LB17029.matrix": {
+                "genes_after": 9306,
+                "genes_before": 19681
+            },
+            "GSM4104146_SC39.LB17018.matrix": {
+                "genes_after": 9306,
+                "genes_before": 19634
+            },
+            "GSM4104147_SC39.LB17019.matrix": {
+                "genes_after": 9306,
+                "genes_before": 19222
+            },
+            "GSM4104148_SC39.LB17020.matrix": {
+                "genes_after": 9306,
+                "genes_before": 17136
+            },
+            "GSM4104149_SC49.LB17023.matrix": {
+                "genes_after": 9306,
+                "genes_before": 18756
+            },
+            "GSM4104150_SC49.LB17024.matrix": {
+                "genes_after": 9306,
+                "genes_before": 16225
+            },
+            "GSM4104151_SC49.LB17025.matrix": {
+                "genes_after": 9306,
+                "genes_before": 18073
+            },
+            "GSM4104152_SC4.LB17009.matrix": {
+                "genes_after": 9306,
+                "genes_before": 20006
+            },
+            "GSM4104153_SC4.LB17013.matrix": {
+                "genes_after": 9306,
+                "genes_before": 19375
+            },
+            "GSM4104154_SC4.LB17014.matrix": {
+                "genes_after": 9306,
+                "genes_before": 19016
+            },
+            "GSM4104157_SC55-3.LB17026.matrix": {
+                "genes_after": 9306,
+                "genes_before": 11034
+            },
+            "GSM4104158_SC4_LY2606368.LB17003.matrix": {
+                "genes_after": 9306,
+                "genes_before": 19353
+            },
+            "GSM4104159_SC4_LY2606368.LB17016.matrix": {
+                "genes_after": 9306,
+                "genes_before": 19166
+            },
+            "GSM4104160_SC4_Talazoparib.LB17004.matrix": {
+                "genes_after": 9306,
+                "genes_before": 18767
+            },
+            "GSM4104161_SC4_Talazoparib.LB17011.matrix": {
+                "genes_after": 9306,
+                "genes_before": 19887
+            },
+            "GSM4104162_SC4_Talazoparib.LB17015.matrix": {
+                "genes_after": 9306,
+                "genes_before": 18260
+            },
+            "GSM4104163_SC55.LB19001.matrix": {
+                "genes_after": 9306,
+                "genes_before": 19490
+            },
+            "GSM4104164_SC68_cr.LB19003.matrix": {
+                "genes_after": 9306,
+                "genes_before": 18310
+            },
+            "GSM4104165_SC68_veh.LB19002.matrix": {
+                "genes_after": 9306,
+                "genes_before": 19351
+            },
+            "GSM4104166_SC75.LB19004.matrix": {
+                "genes_after": 9306,
+                "genes_before": 19068
+            },
+            "GSM4851437_SC53cis.matrix": {
+                "genes_after": 9306,
+                "genes_before": 17926
+            },
+            "GSM4851438_SC53.matrix": {
+                "genes_after": 9306,
+                "genes_before": 19470
+            },
+            "GSM4998196_SCLC2_filtered_feature_bc_matrix": {
+                "genes_after": 9306,
+                "genes_before": 21329
+            }
+        }
+    },
+    "hvg": {
+        "batch_key_used": "dataset_name",
+        "flavor": "seurat",
+        "n_highly_variable": 2000,
+        "n_top_genes_requested": 2000,
+        "top_20_genes": [
+            "HSPA6",
+            "CCL5",
+            "LGALS3",
+            "ANXA1",
+            "VIM",
+            "HIST3H2A",
+            "LGALS1",
+            "CRYAB",
+            "S100A4",
+            "DLK1",
+            "EMP1",
+            "ZNF90",
+            "TIMP2",
+            "SPARC",
+            "NDUFA4L2",
+            "EMP3",
+            "H3F3C",
+            "CXCL14",
+            "FN1",
+            "GHRH"
+        ]
+    },
+    "integration": {
+        "cells_per_dataset": {
+            "GSM4104144_SC16.LB17028.matrix": 6320,
+            "GSM4104145_SC16.LB17029.matrix": 3890,
+            "GSM4104146_SC39.LB17018.matrix": 2582,
+            "GSM4104147_SC39.LB17019.matrix": 39980,
+            "GSM4104148_SC39.LB17020.matrix": 1196,
+            "GSM4104149_SC49.LB17023.matrix": 2589,
+            "GSM4104150_SC49.LB17024.matrix": 502,
+            "GSM4104151_SC49.LB17025.matrix": 1838,
+            "GSM4104152_SC4.LB17009.matrix": 5596,
+            "GSM4104153_SC4.LB17013.matrix": 5298,
+            "GSM4104154_SC4.LB17014.matrix": 3595,
+            "GSM4104157_SC55-3.LB17026.matrix": 574,
+            "GSM4104158_SC4_LY2606368.LB17003.matrix": 4102,
+            "GSM4104159_SC4_LY2606368.LB17016.matrix": 3836,
+            "GSM4104160_SC4_Talazoparib.LB17004.matrix": 2635,
+            "GSM4104161_SC4_Talazoparib.LB17011.matrix": 5851,
+            "GSM4104162_SC4_Talazoparib.LB17015.matrix": 1968,
+            "GSM4104163_SC55.LB19001.matrix": 4678,
+            "GSM4104164_SC68_cr.LB19003.matrix": 2172,
+            "GSM4104165_SC68_veh.LB19002.matrix": 4282,
+            "GSM4104166_SC75.LB19004.matrix": 3953,
+            "GSM4851437_SC53cis.matrix": 2427,
+            "GSM4851438_SC53.matrix": 6031,
+            "GSM4998196_SCLC2_filtered_feature_bc_matrix": 5332
+        },
+        "dataset_names": [
+            "GSM4104144_SC16.LB17028.matrix",
+            "GSM4104145_SC16.LB17029.matrix",
+            "GSM4104146_SC39.LB17018.matrix",
+            "GSM4104147_SC39.LB17019.matrix",
+            "GSM4104148_SC39.LB17020.matrix",
+            "GSM4104149_SC49.LB17023.matrix",
+            "GSM4104150_SC49.LB17024.matrix",
+            "GSM4104151_SC49.LB17025.matrix",
+            "GSM4104152_SC4.LB17009.matrix",
+            "GSM4104153_SC4.LB17013.matrix",
+            "GSM4104154_SC4.LB17014.matrix",
+            "GSM4104157_SC55-3.LB17026.matrix",
+            "GSM4104158_SC4_LY2606368.LB17003.matrix",
+            "GSM4104159_SC4_LY2606368.LB17016.matrix",
+            "GSM4104160_SC4_Talazoparib.LB17004.matrix",
+            "GSM4104161_SC4_Talazoparib.LB17011.matrix",
+            "GSM4104162_SC4_Talazoparib.LB17015.matrix",
+            "GSM4104163_SC55.LB19001.matrix",
+            "GSM4104164_SC68_cr.LB19003.matrix",
+            "GSM4104165_SC68_veh.LB19002.matrix",
+            "GSM4104166_SC75.LB19004.matrix",
+            "GSM4851437_SC53cis.matrix",
+            "GSM4851438_SC53.matrix",
+            "GSM4998196_SCLC2_filtered_feature_bc_matrix"
+        ],
+        "n_cells_total": 121227,
+        "n_datasets": 24,
+        "n_genes_common": 9306
+    },
+    "normalization": {
+        "log_transform": true,
+        "median_counts_before": 6422.0,
+        "n_cells": 121227,
+        "n_genes": 9306,
+        "raw_counts_preserved": true,
+        "target_sum": null
+    },
+    "per_dataset": [
+        {
+            "dataset_name": "GSE281740_sclc_cellranger",
+            "excluded_from_integration": true,
+            "filter_stats": {
+                "cells_after": 7532,
+                "cells_before": 58069,
+                "cells_removed": 50537,
+                "dataset_name": "GSE281740_sclc_cellranger",
+                "genes_after": 5030,
+                "genes_before": 6907,
+                "genes_removed": 1877,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 37111,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 1877,
+                    "min_genes_per_cell": 13426
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSE281740_sclc_cellranger.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSE281740_sclc_cellranger",
+                "errors": [],
+                "median_complexity": 0.8119574902336238,
+                "median_counts_per_cell": 2186.0,
+                "median_genes_per_cell": 525.0,
+                "median_pct_mito": 32.25508499145508,
+                "median_pct_ribo": 13.279302597045898,
+                "missing_values_pct": 0.0,
+                "n_cells": 58069,
+                "n_constant_genes": 597,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 6907,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 948,
+                "n_mad_outlier_cells": 14,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSE281740_sclc_cellranger_qc_summary.json",
+            "runtime_seconds": 5.391584,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104144_SC16.LB17028.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 6320,
+                "cells_before": 6327,
+                "cells_removed": 7,
+                "dataset_name": "GSM4104144_SC16.LB17028.matrix",
+                "genes_after": 19841,
+                "genes_before": 32738,
+                "genes_removed": 12897,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 7,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 12897,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104144_SC16.LB17028.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104144_SC16.LB17028.matrix",
+                "errors": [],
+                "median_complexity": 0.884538393455108,
+                "median_counts_per_cell": 9698.0,
+                "median_genes_per_cell": 3373.0,
+                "median_pct_mito": 2.777987480163574,
+                "median_pct_ribo": 15.603591918945312,
+                "missing_values_pct": 0.0,
+                "n_cells": 6327,
+                "n_constant_genes": 10081,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 12895,
+                "n_mad_outlier_cells": 237,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104144_SC16.LB17028.matrix_qc_summary.json",
+            "runtime_seconds": 5.00278,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104145_SC16.LB17029.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 3890,
+                "cells_before": 3890,
+                "cells_removed": 0,
+                "dataset_name": "GSM4104145_SC16.LB17029.matrix",
+                "genes_after": 19681,
+                "genes_before": 32738,
+                "genes_removed": 13057,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 0,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 13057,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104145_SC16.LB17029.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104145_SC16.LB17029.matrix",
+                "errors": [],
+                "median_complexity": 0.8712287293506413,
+                "median_counts_per_cell": 13322.5,
+                "median_genes_per_cell": 3939.5,
+                "median_pct_mito": 2.9412147998809814,
+                "median_pct_ribo": 16.914043426513672,
+                "missing_values_pct": 0.0,
+                "n_cells": 3890,
+                "n_constant_genes": 10278,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 13057,
+                "n_mad_outlier_cells": 119,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104145_SC16.LB17029.matrix_qc_summary.json",
+            "runtime_seconds": 3.727182,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104146_SC39.LB17018.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 2582,
+                "cells_before": 2582,
+                "cells_removed": 0,
+                "dataset_name": "GSM4104146_SC39.LB17018.matrix",
+                "genes_after": 19634,
+                "genes_before": 32738,
+                "genes_removed": 13104,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 0,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 13104,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104146_SC39.LB17018.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104146_SC39.LB17018.matrix",
+                "errors": [],
+                "median_complexity": 0.8663756703358365,
+                "median_counts_per_cell": 12521.0,
+                "median_genes_per_cell": 3629.0,
+                "median_pct_mito": 4.511930465698242,
+                "median_pct_ribo": 18.122684478759766,
+                "missing_values_pct": 0.0,
+                "n_cells": 2582,
+                "n_constant_genes": 10202,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 13104,
+                "n_mad_outlier_cells": 19,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104146_SC39.LB17018.matrix_qc_summary.json",
+            "runtime_seconds": 2.906498,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104147_SC39.LB17019.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 39980,
+                "cells_before": 40166,
+                "cells_removed": 186,
+                "dataset_name": "GSM4104147_SC39.LB17019.matrix",
+                "genes_after": 19222,
+                "genes_before": 32738,
+                "genes_removed": 13516,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 184,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 13516,
+                    "min_genes_per_cell": 2
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104147_SC39.LB17019.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104147_SC39.LB17019.matrix",
+                "errors": [],
+                "median_complexity": 0.9375732027809178,
+                "median_counts_per_cell": 645.0,
+                "median_genes_per_cell": 433.0,
+                "median_pct_mito": 4.144133567810059,
+                "median_pct_ribo": 20.617321014404297,
+                "missing_values_pct": 0.0,
+                "n_cells": 40166,
+                "n_constant_genes": 10479,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 13504,
+                "n_mad_outlier_cells": 766,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104147_SC39.LB17019.matrix_qc_summary.json",
+            "runtime_seconds": 5.834673,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104148_SC39.LB17020.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 1196,
+                "cells_before": 1217,
+                "cells_removed": 21,
+                "dataset_name": "GSM4104148_SC39.LB17020.matrix",
+                "genes_after": 17136,
+                "genes_before": 32738,
+                "genes_removed": 15602,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 21,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 15602,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104148_SC39.LB17020.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104148_SC39.LB17020.matrix",
+                "errors": [],
+                "median_complexity": 0.8769921176830994,
+                "median_counts_per_cell": 4830.0,
+                "median_genes_per_cell": 1704.0,
+                "median_pct_mito": 3.7974681854248047,
+                "median_pct_ribo": 21.730382919311523,
+                "missing_values_pct": 0.0,
+                "n_cells": 1217,
+                "n_constant_genes": 12422,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 15564,
+                "n_mad_outlier_cells": 16,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104148_SC39.LB17020.matrix_qc_summary.json",
+            "runtime_seconds": 3.007853,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104149_SC49.LB17023.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 2589,
+                "cells_before": 2589,
+                "cells_removed": 0,
+                "dataset_name": "GSM4104149_SC49.LB17023.matrix",
+                "genes_after": 18756,
+                "genes_before": 32738,
+                "genes_removed": 13982,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 0,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 13982,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104149_SC49.LB17023.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104149_SC49.LB17023.matrix",
+                "errors": [],
+                "median_complexity": 0.8771980375291534,
+                "median_counts_per_cell": 9320.0,
+                "median_genes_per_cell": 3102.0,
+                "median_pct_mito": 1.5425045490264893,
+                "median_pct_ribo": 24.951784133911133,
+                "missing_values_pct": 0.0,
+                "n_cells": 2589,
+                "n_constant_genes": 10844,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 13982,
+                "n_mad_outlier_cells": 40,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104149_SC49.LB17023.matrix_qc_summary.json",
+            "runtime_seconds": 2.76567,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104150_SC49.LB17024.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 502,
+                "cells_before": 502,
+                "cells_removed": 0,
+                "dataset_name": "GSM4104150_SC49.LB17024.matrix",
+                "genes_after": 16225,
+                "genes_before": 32738,
+                "genes_removed": 16513,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 0,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 16513,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104150_SC49.LB17024.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104150_SC49.LB17024.matrix",
+                "errors": [],
+                "median_complexity": 0.8717392566294351,
+                "median_counts_per_cell": 7851.0,
+                "median_genes_per_cell": 2548.0,
+                "median_pct_mito": 1.1979036331176758,
+                "median_pct_ribo": 20.935226440429688,
+                "missing_values_pct": 0.0,
+                "n_cells": 502,
+                "n_constant_genes": 13217,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 16513,
+                "n_mad_outlier_cells": 4,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104150_SC49.LB17024.matrix_qc_summary.json",
+            "runtime_seconds": 1.970103,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104151_SC49.LB17025.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 1838,
+                "cells_before": 1838,
+                "cells_removed": 0,
+                "dataset_name": "GSM4104151_SC49.LB17025.matrix",
+                "genes_after": 18073,
+                "genes_before": 32738,
+                "genes_removed": 14665,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 0,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 14665,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104151_SC49.LB17025.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104151_SC49.LB17025.matrix",
+                "errors": [],
+                "median_complexity": 0.8745738677785003,
+                "median_counts_per_cell": 9844.0,
+                "median_genes_per_cell": 3150.5,
+                "median_pct_mito": 1.904212474822998,
+                "median_pct_ribo": 25.693927764892578,
+                "missing_values_pct": 0.0,
+                "n_cells": 1838,
+                "n_constant_genes": 11511,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 14665,
+                "n_mad_outlier_cells": 42,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104151_SC49.LB17025.matrix_qc_summary.json",
+            "runtime_seconds": 3.894056,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104152_SC4.LB17009.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 5596,
+                "cells_before": 5605,
+                "cells_removed": 9,
+                "dataset_name": "GSM4104152_SC4.LB17009.matrix",
+                "genes_after": 20006,
+                "genes_before": 32738,
+                "genes_removed": 12732,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 9,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 12732,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104152_SC4.LB17009.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104152_SC4.LB17009.matrix",
+                "errors": [],
+                "median_complexity": 0.870038669398342,
+                "median_counts_per_cell": 11715.0,
+                "median_genes_per_cell": 3494.0,
+                "median_pct_mito": 4.55843448638916,
+                "median_pct_ribo": 25.49346351623535,
+                "missing_values_pct": 0.0,
+                "n_cells": 5605,
+                "n_constant_genes": 9959,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 12731,
+                "n_mad_outlier_cells": 112,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104152_SC4.LB17009.matrix_qc_summary.json",
+            "runtime_seconds": 4.689077,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104153_SC4.LB17013.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 5298,
+                "cells_before": 5318,
+                "cells_removed": 20,
+                "dataset_name": "GSM4104153_SC4.LB17013.matrix",
+                "genes_after": 19375,
+                "genes_before": 32738,
+                "genes_removed": 13363,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 20,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 13363,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104153_SC4.LB17013.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104153_SC4.LB17013.matrix",
+                "errors": [],
+                "median_complexity": 0.8799552993752828,
+                "median_counts_per_cell": 9720.0,
+                "median_genes_per_cell": 3270.0,
+                "median_pct_mito": 5.147066116333008,
+                "median_pct_ribo": 23.713687896728516,
+                "missing_values_pct": 0.0,
+                "n_cells": 5318,
+                "n_constant_genes": 10733,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 13356,
+                "n_mad_outlier_cells": 95,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104153_SC4.LB17013.matrix_qc_summary.json",
+            "runtime_seconds": 5.538443,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104154_SC4.LB17014.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 3595,
+                "cells_before": 3605,
+                "cells_removed": 10,
+                "dataset_name": "GSM4104154_SC4.LB17014.matrix",
+                "genes_after": 19016,
+                "genes_before": 32738,
+                "genes_removed": 13722,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 10,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 13722,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104154_SC4.LB17014.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104154_SC4.LB17014.matrix",
+                "errors": [],
+                "median_complexity": 0.8733881912962286,
+                "median_counts_per_cell": 10990.0,
+                "median_genes_per_cell": 3422.0,
+                "median_pct_mito": 5.057899475097656,
+                "median_pct_ribo": 25.247817993164062,
+                "missing_values_pct": 0.0,
+                "n_cells": 3605,
+                "n_constant_genes": 11010,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 13717,
+                "n_mad_outlier_cells": 49,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104154_SC4.LB17014.matrix_qc_summary.json",
+            "runtime_seconds": 5.236473,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104155_SC55-1.LB17001.matrix",
+            "excluded_from_integration": true,
+            "filter_stats": {
+                "cells_after": 134,
+                "cells_before": 1065,
+                "cells_removed": 931,
+                "dataset_name": "GSM4104155_SC55-1.LB17001.matrix",
+                "genes_after": 4868,
+                "genes_before": 32738,
+                "genes_removed": 27870,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 0,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 27870,
+                    "min_genes_per_cell": 931
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104155_SC55-1.LB17001.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104155_SC55-1.LB17001.matrix",
+                "errors": [],
+                "median_complexity": 0.5146185714698567,
+                "median_counts_per_cell": 707.0,
+                "median_genes_per_cell": 31.0,
+                "median_pct_mito": 0.0,
+                "median_pct_ribo": 1.0555554628372192,
+                "missing_values_pct": 0.0,
+                "n_cells": 1065,
+                "n_constant_genes": 22114,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 27114,
+                "n_mad_outlier_cells": 0,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104155_SC55-1.LB17001.matrix_qc_summary.json",
+            "runtime_seconds": 1.929905,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104156_SC55-2.LB17002.matrix",
+            "excluded_from_integration": true,
+            "filter_stats": {
+                "cells_after": 133,
+                "cells_before": 1050,
+                "cells_removed": 917,
+                "dataset_name": "GSM4104156_SC55-2.LB17002.matrix",
+                "genes_after": 4742,
+                "genes_before": 32738,
+                "genes_removed": 27996,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 0,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 27996,
+                    "min_genes_per_cell": 917
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104156_SC55-2.LB17002.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104156_SC55-2.LB17002.matrix",
+                "errors": [],
+                "median_complexity": 0.5119134615872079,
+                "median_counts_per_cell": 697.5,
+                "median_genes_per_cell": 29.0,
+                "median_pct_mito": 0.0,
+                "median_pct_ribo": 1.0666742324829102,
+                "missing_values_pct": 0.0,
+                "n_cells": 1050,
+                "n_constant_genes": 22283,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 27291,
+                "n_mad_outlier_cells": 0,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104156_SC55-2.LB17002.matrix_qc_summary.json",
+            "runtime_seconds": 1.454374,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104157_SC55-3.LB17026.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 574,
+                "cells_before": 2052,
+                "cells_removed": 1478,
+                "dataset_name": "GSM4104157_SC55-3.LB17026.matrix",
+                "genes_after": 11034,
+                "genes_before": 32738,
+                "genes_removed": 21704,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 37,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 21704,
+                    "min_genes_per_cell": 1441
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104157_SC55-3.LB17026.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104157_SC55-3.LB17026.matrix",
+                "errors": [],
+                "median_complexity": 0.5844095554501234,
+                "median_counts_per_cell": 620.5,
+                "median_genes_per_cell": 50.0,
+                "median_pct_mito": 0.32768988609313965,
+                "median_pct_ribo": 1.0610079765319824,
+                "missing_values_pct": 0.0,
+                "n_cells": 2052,
+                "n_constant_genes": 17529,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 21273,
+                "n_mad_outlier_cells": 529,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104157_SC55-3.LB17026.matrix_qc_summary.json",
+            "runtime_seconds": 1.445037,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104158_SC4_LY2606368.LB17003.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 4102,
+                "cells_before": 4102,
+                "cells_removed": 0,
+                "dataset_name": "GSM4104158_SC4_LY2606368.LB17003.matrix",
+                "genes_after": 19353,
+                "genes_before": 32738,
+                "genes_removed": 13385,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 0,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 13385,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104158_SC4_LY2606368.LB17003.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104158_SC4_LY2606368.LB17003.matrix",
+                "errors": [],
+                "median_complexity": 0.8847902648278232,
+                "median_counts_per_cell": 10144.5,
+                "median_genes_per_cell": 3557.5,
+                "median_pct_mito": 3.430136203765869,
+                "median_pct_ribo": 19.89300537109375,
+                "missing_values_pct": 0.0,
+                "n_cells": 4102,
+                "n_constant_genes": 10791,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 13385,
+                "n_mad_outlier_cells": 40,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104158_SC4_LY2606368.LB17003.matrix_qc_summary.json",
+            "runtime_seconds": 4.300202,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104159_SC4_LY2606368.LB17016.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 3836,
+                "cells_before": 3845,
+                "cells_removed": 9,
+                "dataset_name": "GSM4104159_SC4_LY2606368.LB17016.matrix",
+                "genes_after": 19166,
+                "genes_before": 32738,
+                "genes_removed": 13572,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 9,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 13572,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104159_SC4_LY2606368.LB17016.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104159_SC4_LY2606368.LB17016.matrix",
+                "errors": [],
+                "median_complexity": 0.8789341532081695,
+                "median_counts_per_cell": 9553.0,
+                "median_genes_per_cell": 3230.0,
+                "median_pct_mito": 5.0230817794799805,
+                "median_pct_ribo": 23.906755447387695,
+                "missing_values_pct": 0.0,
+                "n_cells": 3845,
+                "n_constant_genes": 10775,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 13570,
+                "n_mad_outlier_cells": 66,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104159_SC4_LY2606368.LB17016.matrix_qc_summary.json",
+            "runtime_seconds": 7.689136,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104160_SC4_Talazoparib.LB17004.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 2635,
+                "cells_before": 2635,
+                "cells_removed": 0,
+                "dataset_name": "GSM4104160_SC4_Talazoparib.LB17004.matrix",
+                "genes_after": 18767,
+                "genes_before": 32738,
+                "genes_removed": 13971,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 0,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 13971,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104160_SC4_Talazoparib.LB17004.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104160_SC4_Talazoparib.LB17004.matrix",
+                "errors": [],
+                "median_complexity": 0.8743630410268506,
+                "median_counts_per_cell": 13402.0,
+                "median_genes_per_cell": 4078.0,
+                "median_pct_mito": 4.377753257751465,
+                "median_pct_ribo": 23.183977127075195,
+                "missing_values_pct": 0.0,
+                "n_cells": 2635,
+                "n_constant_genes": 11384,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 13971,
+                "n_mad_outlier_cells": 11,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104160_SC4_Talazoparib.LB17004.matrix_qc_summary.json",
+            "runtime_seconds": 5.202799,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104161_SC4_Talazoparib.LB17011.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 5851,
+                "cells_before": 5851,
+                "cells_removed": 0,
+                "dataset_name": "GSM4104161_SC4_Talazoparib.LB17011.matrix",
+                "genes_after": 19887,
+                "genes_before": 32738,
+                "genes_removed": 12851,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 0,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 12851,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104161_SC4_Talazoparib.LB17011.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104161_SC4_Talazoparib.LB17011.matrix",
+                "errors": [],
+                "median_complexity": 0.878227624519114,
+                "median_counts_per_cell": 9840.0,
+                "median_genes_per_cell": 3241.0,
+                "median_pct_mito": 4.606365203857422,
+                "median_pct_ribo": 25.283018112182617,
+                "missing_values_pct": 0.0,
+                "n_cells": 5851,
+                "n_constant_genes": 10139,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 12851,
+                "n_mad_outlier_cells": 73,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104161_SC4_Talazoparib.LB17011.matrix_qc_summary.json",
+            "runtime_seconds": 6.767032,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104162_SC4_Talazoparib.LB17015.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 1968,
+                "cells_before": 1973,
+                "cells_removed": 5,
+                "dataset_name": "GSM4104162_SC4_Talazoparib.LB17015.matrix",
+                "genes_after": 18260,
+                "genes_before": 32738,
+                "genes_removed": 14478,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 5,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 14478,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104162_SC4_Talazoparib.LB17015.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104162_SC4_Talazoparib.LB17015.matrix",
+                "errors": [],
+                "median_complexity": 0.8701387457750673,
+                "median_counts_per_cell": 11725.0,
+                "median_genes_per_cell": 3554.0,
+                "median_pct_mito": 5.411092758178711,
+                "median_pct_ribo": 25.870647430419922,
+                "missing_values_pct": 0.0,
+                "n_cells": 1973,
+                "n_constant_genes": 11706,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 14478,
+                "n_mad_outlier_cells": 28,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104162_SC4_Talazoparib.LB17015.matrix_qc_summary.json",
+            "runtime_seconds": 3.883875,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104163_SC55.LB19001.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 4678,
+                "cells_before": 4684,
+                "cells_removed": 6,
+                "dataset_name": "GSM4104163_SC55.LB19001.matrix",
+                "genes_after": 19490,
+                "genes_before": 32738,
+                "genes_removed": 13248,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 6,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 13248,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104163_SC55.LB19001.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104163_SC55.LB19001.matrix",
+                "errors": [],
+                "median_complexity": 0.8906393302895796,
+                "median_counts_per_cell": 8738.0,
+                "median_genes_per_cell": 3244.5,
+                "median_pct_mito": 3.5946943759918213,
+                "median_pct_ribo": 13.340309143066406,
+                "missing_values_pct": 0.0,
+                "n_cells": 4684,
+                "n_constant_genes": 10406,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 13247,
+                "n_mad_outlier_cells": 129,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104163_SC55.LB19001.matrix_qc_summary.json",
+            "runtime_seconds": 4.073149,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104164_SC68_cr.LB19003.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 2172,
+                "cells_before": 2176,
+                "cells_removed": 4,
+                "dataset_name": "GSM4104164_SC68_cr.LB19003.matrix",
+                "genes_after": 18310,
+                "genes_before": 33694,
+                "genes_removed": 15384,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 4,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 15384,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104164_SC68_cr.LB19003.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104164_SC68_cr.LB19003.matrix",
+                "errors": [],
+                "median_complexity": 0.8721028150096812,
+                "median_counts_per_cell": 11172.0,
+                "median_genes_per_cell": 3490.0,
+                "median_pct_mito": 4.155561923980713,
+                "median_pct_ribo": 18.694982528686523,
+                "missing_values_pct": 0.0,
+                "n_cells": 2176,
+                "n_constant_genes": 12340,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 33694,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 15384,
+                "n_mad_outlier_cells": 76,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104164_SC68_cr.LB19003.matrix_qc_summary.json",
+            "runtime_seconds": 3.362618,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104165_SC68_veh.LB19002.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 4282,
+                "cells_before": 4284,
+                "cells_removed": 2,
+                "dataset_name": "GSM4104165_SC68_veh.LB19002.matrix",
+                "genes_after": 19351,
+                "genes_before": 32738,
+                "genes_removed": 13387,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 2,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 13387,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104165_SC68_veh.LB19002.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104165_SC68_veh.LB19002.matrix",
+                "errors": [],
+                "median_complexity": 0.8616131092068121,
+                "median_counts_per_cell": 12440.5,
+                "median_genes_per_cell": 3412.0,
+                "median_pct_mito": 4.237898826599121,
+                "median_pct_ribo": 25.42409896850586,
+                "missing_values_pct": 0.0,
+                "n_cells": 4284,
+                "n_constant_genes": 10428,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 32738,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 13387,
+                "n_mad_outlier_cells": 76,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104165_SC68_veh.LB19002.matrix_qc_summary.json",
+            "runtime_seconds": 5.314821,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4104166_SC75.LB19004.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 3953,
+                "cells_before": 3959,
+                "cells_removed": 6,
+                "dataset_name": "GSM4104166_SC75.LB19004.matrix",
+                "genes_after": 19068,
+                "genes_before": 33694,
+                "genes_removed": 14626,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 6,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 14626,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104166_SC75.LB19004.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4104166_SC75.LB19004.matrix",
+                "errors": [],
+                "median_complexity": 0.8830245604691237,
+                "median_counts_per_cell": 8446.0,
+                "median_genes_per_cell": 2952.0,
+                "median_pct_mito": 4.943542003631592,
+                "median_pct_ribo": 18.491832733154297,
+                "missing_values_pct": 0.0,
+                "n_cells": 3959,
+                "n_constant_genes": 11801,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 33694,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 14626,
+                "n_mad_outlier_cells": 135,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4104166_SC75.LB19004.matrix_qc_summary.json",
+            "runtime_seconds": 4.077728,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4851437_SC53cis.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 2427,
+                "cells_before": 2465,
+                "cells_removed": 38,
+                "dataset_name": "GSM4851437_SC53cis.matrix",
+                "genes_after": 17926,
+                "genes_before": 33694,
+                "genes_removed": 15768,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 38,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 15768,
+                    "min_genes_per_cell": 0
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4851437_SC53cis.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4851437_SC53cis.matrix",
+                "errors": [],
+                "median_complexity": 0.8746888697673387,
+                "median_counts_per_cell": 7193.0,
+                "median_genes_per_cell": 2798.0,
+                "median_pct_mito": 4.229390621185303,
+                "median_pct_ribo": 16.41626739501953,
+                "missing_values_pct": 0.0,
+                "n_cells": 2465,
+                "n_constant_genes": 12914,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 33694,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 15745,
+                "n_mad_outlier_cells": 49,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4851437_SC53cis.matrix_qc_summary.json",
+            "runtime_seconds": 2.71768,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4851438_SC53.matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 6031,
+                "cells_before": 6493,
+                "cells_removed": 462,
+                "dataset_name": "GSM4851438_SC53.matrix",
+                "genes_after": 19470,
+                "genes_before": 33538,
+                "genes_removed": 14068,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 460,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 14068,
+                    "min_genes_per_cell": 2
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4851438_SC53.matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4851438_SC53.matrix",
+                "errors": [],
+                "median_complexity": 0.8775004645535915,
+                "median_counts_per_cell": 8378.0,
+                "median_genes_per_cell": 2853.0,
+                "median_pct_mito": 4.726401329040527,
+                "median_pct_ribo": 17.144271850585938,
+                "missing_values_pct": 0.0,
+                "n_cells": 6493,
+                "n_constant_genes": 11288,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 33538,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 14010,
+                "n_mad_outlier_cells": 447,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4851438_SC53.matrix_qc_summary.json",
+            "runtime_seconds": 4.952151,
+            "success": true
+        },
+        {
+            "dataset_name": "GSM4998196_SCLC2_filtered_feature_bc_matrix",
+            "excluded_from_integration": false,
+            "filter_stats": {
+                "cells_after": 5332,
+                "cells_before": 6031,
+                "cells_removed": 699,
+                "dataset_name": "GSM4998196_SCLC2_filtered_feature_bc_matrix",
+                "genes_after": 21329,
+                "genes_before": 33538,
+                "genes_removed": 12209,
+                "removal_reasons": {
+                    "constant_gene": 0,
+                    "max_pct_mito": 400,
+                    "max_pct_ribo": 0,
+                    "min_cells_per_gene": 12209,
+                    "min_genes_per_cell": 299
+                }
+            },
+            "output_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4998196_SCLC2_filtered_feature_bc_matrix.h5ad",
+            "qc_summary": {
+                "dataset_name": "GSM4998196_SCLC2_filtered_feature_bc_matrix",
+                "errors": [],
+                "median_complexity": 0.8693288978179873,
+                "median_counts_per_cell": 13877.0,
+                "median_genes_per_cell": 4181.0,
+                "median_pct_mito": 8.396838188171387,
+                "median_pct_ribo": 11.075593948364258,
+                "missing_values_pct": 0.0,
+                "n_cells": 6031,
+                "n_constant_genes": 9383,
+                "n_duplicate_cells": 0,
+                "n_duplicate_genes": 0,
+                "n_genes": 33538,
+                "n_invalid_genes": 0,
+                "n_low_abundance_genes": 12168,
+                "n_mad_outlier_cells": 564,
+                "warnings": []
+            },
+            "qc_summary_path": "C:\\CELLRESET\\CELL-RESET\\data\\processed\\preprocessed\\per_sample\\GSM4998196_SCLC2_filtered_feature_bc_matrix_qc_summary.json",
+            "runtime_seconds": 6.463264,
+            "success": true
+        }
+    ],
+    "summary": {
+        "excluded_from_integration": [
+            "GSE281740_sclc_cellranger",
+            "GSM4104155_SC55-1.LB17001.matrix",
+            "GSM4104156_SC55-2.LB17002.matrix"
+        ],
+        "failed_datasets": 0,
+        "runtime_seconds": 805.441162,
+        "successful_datasets": 27,
+        "total_datasets": 27
+    }
+}

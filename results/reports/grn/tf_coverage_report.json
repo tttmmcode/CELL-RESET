@@ -1,0 +1,185 @@
+{
+    "n_raw_datasets_checked": 27,
+    "n_tfs_absent_everywhere": 0,
+    "n_tfs_in_integrated_matrix": 678,
+    "n_tfs_missing_from_integrated_matrix": 712,
+    "n_tfs_present_in_all_raw_datasets": 458,
+    "n_tfs_present_in_any_raw_dataset": 1390,
+    "n_tfs_total": 1390,
+    "panel_name": "hs_hgnc_curated_tfs_pyscenic",
+    "panel_provenance": {
+        "derivation": "pySCENIC curated subset of Lambert et al. 2018 Cell human TF census, filtered to TFs with cisTarget motif annotations",
+        "fetched": "2026-08-17",
+        "provenance_file": "cellreset/resources/tf_panels/PROVENANCE.md",
+        "source_url": "https://raw.githubusercontent.com/aertslab/pySCENIC/master/resources/hs_hgnc_curated_tfs.txt"
+    },
+    "sclc_priority_tf_status": {
+        "ASCL1": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": true,
+            "n_raw_datasets_present": 26
+        },
+        "ATOH1": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": false,
+            "n_raw_datasets_present": 26
+        },
+        "FOXA2": {
+            "in_all_raw_datasets": true,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": false,
+            "n_raw_datasets_present": 27
+        },
+        "HES1": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": true,
+            "n_raw_datasets_present": 26
+        },
+        "INSM1": {
+            "in_all_raw_datasets": true,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": true,
+            "n_raw_datasets_present": 27
+        },
+        "MYC": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": false,
+            "n_raw_datasets_present": 26
+        },
+        "MYCL": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": true,
+            "n_raw_datasets_present": 26
+        },
+        "MYCN": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": false,
+            "n_raw_datasets_present": 26
+        },
+        "NEUROD1": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": true,
+            "n_raw_datasets_present": 26
+        },
+        "NKX2-1": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": false,
+            "n_raw_datasets_present": 26
+        },
+        "NOTCH1": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": false,
+            "in_integrated_matrix": false,
+            "n_raw_datasets_present": 26
+        },
+        "NOTCH2": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": false,
+            "in_integrated_matrix": false,
+            "n_raw_datasets_present": 26
+        },
+        "NOTCH3": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": false,
+            "in_integrated_matrix": false,
+            "n_raw_datasets_present": 27
+        },
+        "ONECUT2": {
+            "in_all_raw_datasets": true,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": true,
+            "n_raw_datasets_present": 27
+        },
+        "POU2F3": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": false,
+            "n_raw_datasets_present": 26
+        },
+        "PROX1": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": true,
+            "n_raw_datasets_present": 26
+        },
+        "RB1": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": false,
+            "in_integrated_matrix": false,
+            "n_raw_datasets_present": 26
+        },
+        "REST": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": true,
+            "n_raw_datasets_present": 26
+        },
+        "SOX2": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": true,
+            "n_raw_datasets_present": 26
+        },
+        "SOX9": {
+            "in_all_raw_datasets": true,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": true,
+            "n_raw_datasets_present": 27
+        },
+        "TP53": {
+            "in_all_raw_datasets": true,
+            "in_any_raw_dataset": true,
+            "in_integrated_matrix": true,
+            "n_raw_datasets_present": 27
+        },
+        "WWTR1": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": false,
+            "in_integrated_matrix": true,
+            "n_raw_datasets_present": 26
+        },
+        "YAP1": {
+            "in_all_raw_datasets": false,
+            "in_any_raw_dataset": false,
+            "in_integrated_matrix": false,
+            "n_raw_datasets_present": 26
+        }
+    },
+    "sclc_priority_tfs_missing_from_integrated": [
+        "POU2F3",
+        "YAP1",
+        "NKX2-1",
+        "MYC",
+        "MYCN",
+        "RB1",
+        "NOTCH1",
+        "NOTCH2",
+        "NOTCH3",
+        "FOXA2",
+        "ATOH1"
+    ],
+    "sclc_priority_tfs_recoverable_from_raw": [
+        "POU2F3",
+        "NKX2-1",
+        "MYC",
+        "MYCN",
+        "FOXA2",
+        "ATOH1"
+    ],
+    "sclc_priority_tfs_unrecoverable": [
+        "YAP1",
+        "RB1",
+        "NOTCH1",
+        "NOTCH2",
+        "NOTCH3"
+    ],
+    "tfs_absent_everywhere": []
+}

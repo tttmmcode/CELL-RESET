@@ -1,0 +1,12 @@
+{
+    "depmap_interface_ready": true,
+    "depmap_queried": false,
+    "n_candidates": 0,
+    "scoring_framework_designed": true,
+    "scoring_tiers": [
+        "DISCOVERY SCORE (regulon activity/connectivity/trajectory)",
+        "VALIDATION SCORE (DepMap CRISPR + expression)",
+        "FINAL PRIORITY SCORE (explicit combination)"
+    ],
+    "status": "NOT POSSIBLE YET -- no GRN exists"
+}

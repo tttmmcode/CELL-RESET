@@ -1,0 +1,108 @@
+# Resource & Storage Audit — CELL-RESET v8.0
+
+Audit date: 2026-10-10. All figures below were measured directly this session (`df -h`, PowerShell `Get-ChildItem -Recurse` size rollups, direct file listings) — not carried over from a prior report.
+
+## Disk space
+
+```
+Filesystem      Size  Used Avail Use%
+C:              237G  227G   10G  96%
+```
+
+**10GB free, 96% used.** The prior audit (≈2 months earlier, per the project's own `storage_audit.md`) measured ~18-19GB free. This project's own on-disk footprint has not grown correspondingly (see below) — the decline is attributable to something else on the machine, not to CELL-RESET's own operations, but it must still be treated as a hard operating constraint for this project's remaining schedule.
+
+## Project footprint breakdown
+
+| Directory | Size |
+|---|---:|
+| `data/` | 21,099 MB |
+| `venv/` | 887 MB |
+| `results/` | 14.3 MB |
+| `cellreset/` | 1 MB |
+| everything else (tests, scripts, config, notebooks, docs, figures, caches) | <1 MB combined |
+| **Project total** | **~22.0 GB** |
+
+### `data/` subdirectory breakdown
+
+| Subdirectory | Size |
+|---|---:|
+| `data/processed/` | 14,210.5 MB |
+| `data/interim/` | 3,708.9 MB |
+| `data/raw/` | 3,179.8 MB |
+| `data/external/` | 0 MB (empty) |
+
+### `data/processed/` breakdown
+
+| Subdirectory | Size |
+|---|---:|
+| `preprocessed/` | 6,429.2 MB |
+| `annotated/` | 4,100.8 MB |
+| `single_cell/` | 2,664.0 MB |
+| `reference/` | 809.4 MB |
+
+## Largest individual files
+
+| Size | Path |
+|---:|---|
+| 4,100.8 MB | `data/processed/annotated/annotated.h5ad` — **canonical, irreplaceable without a full Phase 3 rerun** |
+| 4,031.9 MB | `data/processed/preprocessed/integrated/integrated.h5ad` — **canonical, irreplaceable without a full Phase 2 rerun** |
+| 1,533.0 MB | `data/raw/GSE281740_sclc_cellranger.csv/GSE281740_sclc_cellranger.csv` — raw, re-downloadable from GEO if lost (not canonical in the sense of being unique project output, but re-acquisition would consume download bandwidth/authorization) |
+| 420.2 MB | `data/raw/CRISPRGeneEffect.csv` — raw DepMap, re-downloadable |
+| 408.8 MB | `data/raw/CCLE_expression.csv` — raw DepMap, re-downloadable |
+| 408.6 MB | `data/processed/reference/CCLE_expression.csv` — **duplicate of the above (DEF-029)** |
+| 400.4 MB | `data/processed/reference/CRISPRGeneEffect.csv` — **duplicate of the above (DEF-029)** |
+| 293.1 MB | `data/interim/GSM4104163_SC55.LB19001.matrix/matrix.mtx` | 
+| 268.5 MB | `data/interim/GSM4104165_SC68_veh.LB19002.matrix/matrix.mtx` |
+| 267.5 MB | `data/processed/single_cell/GSE281740_sclc_cellranger.h5ad` |
+| (+ several more `data/interim/*.matrix/matrix.mtx` files in the 230-290MB range — raw per-sample intermediate matrices, regenerable from `data/raw/GSE138267_RAW/*.tar.gz` via the ingestion pipeline) |
+| 217.2 MB | `data/processed/Raw.h5ad` — **superseded, unrelated object (DEF-030), not part of the canonical lineage** |
+
+## Canonical vs. regenerable classification
+
+| Artifact class | Example | Regenerable? | Risk if lost |
+|---|---|---|---|
+| Raw GEO/DepMap downloads | `data/raw/GSE138267_RAW/*.tar.gz`, `CCLE_expression.csv` | Yes, by re-downloading (requires network access + authorization) | Low (external source still exists) but costs download time/bandwidth and requires re-authorization under this audit's boundaries |
+| Per-sample interim matrices | `data/interim/*.matrix/` | Yes, by re-extracting from `data/raw/` archives | Low |
+| Per-dataset processed h5ad | `data/processed/single_cell/*.h5ad` | Yes, by re-running ingestion (DEF-011's log gap means the exact prior run can't be traced, but the pipeline is deterministic given the same raw inputs) | Low-Medium |
+| **Integrated/annotated h5ad** | `integrated.h5ad`, `annotated.h5ad` | Yes in principle (deterministic pipeline, seed=0), but **not independently re-verified this audit** (PREP-005 not run) and would cost real compute time | **Medium — treat as canonical until a fresh rerun is actually confirmed to reproduce them** |
+| GRN network edges | `grn_network_edges.csv` | Yes (deterministic, seed=0, ~51 min), but the one existing run has not itself been reproduced a second time yet (DEF-007) | Medium |
+| All `results/reports/*` | every JSON/MD report cited throughout this audit | **No — not derivable from code+data alone without re-running every pipeline stage, and currently not even in git (DEF-014)** | **Critical — this is the actual irreplaceable layer today, not the raw/processed data** |
+
+## Why this flips the usual intuition
+
+In most projects, raw/processed *data* is the irreplaceable layer and reports are "just" regenerable summaries. Here, the opposite is closer to true for the scientific record: the h5ad files are regenerable (with effort) from raw data + deterministic code, but the **reports are the only record of exactly what each analysis concluded**, and they are the one thing not currently protected by version control. This is why `DEF-014`/`REPRO-001` is this audit's top-priority action rather than, e.g., backing up the h5ad files.
+
+## Cleanup candidates (flagged for human review — **nothing has been deleted**)
+
+| Candidate | Size | Reason | Status |
+|---|---:|---|---|
+| `data/processed/Raw.h5ad` | 217 MB | Superseded, unrelated 1,406×19,221 object (DEF-030) | Flagged, awaiting authorization (DATA-006) |
+| `data/raw/{CCLE_expression,CRISPRGeneEffect}.csv` duplicated in `data/processed/reference/` | ~800 MB combined | Near-identical duplicate copies (DEF-029) | Flagged, awaiting authorization (DATA-007) |
+| `arboreto`/`dask`/`distributed`/`bokeh`/`pyarrow` in `venv/` | ~150-300 MB (not independently remeasured this audit) | Superseded by native ExtraTrees implementation (DEF-010) | Flagged, requires a decision (keep declared vs. uninstall) |
+| `notebooks/data/` (empty) and `notebooks/results/` (6KB stale v5.1-era logs) | negligible size, but confusing | Orphaned duplicate directories from an abandoned early layout (DEF-021) | Flagged, awaiting authorization (REPRO-006) |
+| 4 zero-byte legacy shadow modules | 0 bytes | Dead code (DEF-017) | Flagged, low priority |
+
+Total flagged-for-review reclaimable space: roughly **1-1.3 GB** — not enough to meaningfully change the 10GB-free constraint on its own, but worth doing regardless for cleanliness, and every bit matters given the current margin.
+
+## Compute forecast for remaining work
+
+| Operation | Estimated runtime | Estimated peak memory | Estimated temp disk | Feasible at current 10GB free? |
+|---|---|---|---|---|
+| GRN network pruning (GRN-004) — pure post-processing of existing `grn_network_edges.csv`, no new cell/gene sampling | Minutes (pandas groupby/sort on 221,831 rows) | <1 GB | Negligible (new file, tens of MB) | **Yes** |
+| GRN Gate D rerun at the **same pilot scale** (2,141 cells, 1,512 genes) for reproducibility confirmation (GRN-005) | ~51 minutes (measured previously: 650.9s actual fitting + I/O overhead) | Not formally profiled previously; no OOM occurred after the cell-scope-first restructuring fix | Output is tens of MB (edge list), not GB | **Yes**, but re-check free space immediately before running, per the storage-conservation requirement |
+| Confounder/stability testing (GRN-007/008) — reduced bootstrap (5-10 resamples) of the same pilot-scale pipeline | ~5-10× the single-run time if done sequentially (~4-8 hours), or parallelizable if resources allow | Same per-run profile × concurrency | Same × number of concurrent runs | **Yes if run sequentially**; verify available RAM before attempting parallel resamples |
+| A **full-scale** GRN run at the originally-designed ~25,000-cell × ~9,700-gene scope | Unmeasured; naive extrapolation from the pilot (2,141 cells, 1,512 genes, 51 min) suggests at least an order of magnitude longer, with unknown memory scaling for `ExtraTreesRegressor` at that feature count | Unknown — the pilot run already required restructuring to avoid an `ArrayMemoryError` at only 2,141 cells; the full scale is a materially higher risk | Unknown | **Not recommended within current constraints** — treat as out of scope for this deadline (see `deadline_execution_plan.md`) |
+| Any new external dataset download (Phase 6 stretch path) | N/A | N/A | Depends entirely on dataset size, unknown until a specific dataset is named | **Not recommended** at 10GB free without a specific, pre-approved, size-bounded dataset |
+| Fresh end-to-end reproduction from `data/raw/` (PREP-005) | Likely 30-90 minutes based on existing per-stage logs | Moderate (full 121,227×9,306 matrix operations) | Would write a second copy of `integrated.h5ad`/`annotated.h5ad` (~8GB combined) unless written to overwrite the existing ones | **Risky at 10GB free** — do not attempt without first confirming free space will not be exhausted mid-write; consider writing to a temporary path and comparing rather than overwriting in place |
+
+## Safe stopping conditions for any future compute-heavy run
+
+1. Re-check `df -h` immediately before starting any operation estimated to write >500MB.
+2. If free space drops below 5GB during a run, stop the run (do not let it continue to a disk-full crash, which risks leaving a corrupted/partial output file in place of a good one).
+3. For the GRN reruns specifically: write new outputs to a distinctly-named path (e.g., `grn_network_edges_rerun2.csv`) rather than overwriting the existing verified one, until the comparison confirms the rerun is valid.
+4. For PREP-005 (full reproduction): do not overwrite `integrated.h5ad`/`annotated.h5ad` in place; write to a temporary location, compare shapes/key-statistics, and only then decide whether to keep or discard.
+
+## What was not measured this audit
+
+- Peak memory usage during any specific pipeline stage was not formally profiled (no memory-profiler instrumentation exists in the codebase; this matches the project's own prior disclosure that memory was never formally profiled for the GRN run either).
+- The exact cause of the 18GB→10GB system-wide disk decline could not be attributed to any specific non-project process — this would require inspecting the whole machine, outside this project's scope.
