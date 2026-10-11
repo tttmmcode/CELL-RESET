@@ -116,6 +116,10 @@ Total flagged-for-review reclaimable space: roughly **1-1.3 GB** — not enough 
 - **Storage impact of this fix**: negligible (~8MB added to `.git` for the new report files; renames are free in git's object model). Confirmed via direct blob-hash comparison before/after for the two largest renamed files (`CCLE_expression.csv`, `CRISPRGeneEffect.csv` — hashes identical).
 - **New finding**: `.git` itself is 1.8GB, dominated by ~850MB of DepMap CSVs committed in `b9a8d04` and never since removed from history (DEF-033). This was not part of the prior audit cycle's storage picture and should be factored into any future "is there enough disk" calculation — the 10-11GB *free* figure already accounts for `.git`'s current size, but a decision to rewrite history (REPRO-010) and reclaim ~850MB would materially improve the margin if ever needed.
 
+## Phase 3 addendum (2026-10-11)
+
+GRN pruning (GRN-004) ran as forecast: pure pandas post-processing, negligible disk/memory impact confirmed directly (`results/reports/grn/` grew from 7.3MB to 7.5MB; `df -h` still reports 10-11GB free, within normal noise of the prior measurement). The one compute-heavier operation this phase (a second full Gate A-D GRN refit at the same pilot scale with a different random seed, for model-fit stability evidence) was launched as a background job per the same ~51-minute/tens-of-MB-output forecast already on record for GRN-005-type reruns; see `next_session_handoff.md` for its outcome.
+
 ## What was not measured this audit
 
 - Peak memory usage during any specific pipeline stage was not formally profiled (no memory-profiler instrumentation exists in the codebase; this matches the project's own prior disclosure that memory was never formally profiled for the GRN run either).

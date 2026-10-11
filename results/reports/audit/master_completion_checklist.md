@@ -13,17 +13,19 @@ Status vocabulary used throughout: `NOT_INSPECTED`, `NOT_STARTED`, `IN_PROGRESS`
 | [Cell annotation & candidate states](#cell-annotation--candidate-states-annot) | ANNOT | A | 10 | 7 | 0 | 3 |
 | [Statistical analysis / validation layer](#statistical-analysis--validation-layer-stat) | STAT | A | 7 | 4 | 0 | 3 |
 | [Trajectory analysis](#trajectory-analysis-traj) | TRAJ | A | 6 | 4 | 1 | 1 |
-| [GRN inference](#grn-inference-grn) | GRN | B | 10 | 3 | 0 | 7 |
+| [GRN inference](#grn-inference-grn) | GRN | B | 10 | 4 | 0 | 6 |
 | [Regulator validation](#regulator-validation-reg) | REG | B | 6 | 2 | 0 | 4 |
 | [Computational reprogramming (Goal C)](#computational-reprogramming-goal-c-pert) | PERT | C | 6 | 0 | 3 | 3 |
 | [Reproducibility & infra](#reproducibility--infra-repro) | REPRO | — | 10 | 2 | 0 | 8 |
 | [Scientific reporting](#scientific-reporting-doc) | DOC | A/B/C | 6 | 1 | 0 | 5 |
 | [Packaging & delivery](#packaging--delivery-pkg) | PKG | A/B/C | 4 | 0 | 0 | 4 |
-| **Total** | | | **77** | **29** | **4** | **44** |
+| **Total** | | | **77** | **30** | **4** | **43** |
 
 *Updated 2026-10-10 (same day, post-audit fix session): REPRO-001 and the newly-discovered REPRO-009 are now `COMPLETE_VERIFIED` (commit `a13cc95`); REPRO-010 (git-history cleanup decision) was added, `BLOCKED` pending human authorization. Total feature count rose from 75 to 77.*
 
 *Updated 2026-10-10/11 (Phase 2 — resistance-score bug fix): ANNOT-004, ANNOT-005, ANNOT-006, STAT-002, STAT-003 are now `COMPLETE_VERIFIED` (DEF-001 resolved). Focal-cluster identity (cluster 7) unchanged throughout; the VIM-removal circularity verdict flipped from `True` to `False` — a real finding, documented in `defect_register.md` and appended as a dated correction to `results/reports/validation/validation_report.md`.*
+
+*Updated 2026-10-11 (Phase 3 — GRN pruning): GRN-004 is now `COMPLETE_VERIFIED` (DEF-006 resolved: top-K-per-target pruning implemented, K=20, 13 new tests). A new defect, DEF-034 (DE/trajectory evidence-wiring circularity in `run_grn_candidate_analysis.py`), was discovered and resolved in the same session. GRN-007/GRN-008/REG-004/REG-005 remain not started — pruning does not by itself validate any candidate or clear the already-documented dissociation-stress confound. See `results/reports/grn/phase3_grn_pruning_report_2026-10-11.md`.*
 
 The "Remaining" column collapses `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED_UNVERIFIED`, `BLOCKED`, and `FAILED` into one count for this index; `feature_registry.csv` carries the exact status of every individual feature — use that file, not this table, when the distinction between e.g. "FAILED" (a known, fixable defect) and "NOT_STARTED" (no work begun) matters.
 
@@ -98,11 +100,11 @@ Phase 5. Goal B. 10 features. Real, executed, heavily cross-checked — and the 
 - [x] **GRN-001** Stratified malignant-cell subsampling — `COMPLETE_VERIFIED`
 - [x] **GRN-002** TF panel construction — `COMPLETE_VERIFIED`
 - [x] **GRN-003** Native ExtraTrees GENIE3-equivalent inference (221,831 edges) — `COMPLETE_VERIFIED`
-- [ ] **GRN-004** Top-K-per-target network pruning — `FAILED` (DEF-006) — **P0, critical path, Gate E**
-- [ ] **GRN-005** Second reproducibility rerun at pilot scale — `NOT_STARTED` (DEF-007), blocked on GRN-004 + disk check
+- [x] **GRN-004** Top-K-per-target network pruning — `COMPLETE_VERIFIED` (DEF-006 resolved 2026-10-11; K=20, 13 new tests, dense_network_warning False post-fix)
+- [ ] **GRN-005** Second reproducibility rerun at pilot scale — `NOT_STARTED` (DEF-007), unblocked (GRN-004 complete) but not yet attempted + disk check
 - [x] **GRN-006** Candidate ranking by summed importance (not raw degree) — `COMPLETE_VERIFIED`
-- [ ] **GRN-007** Confounder testing beyond dissociation-stress — `NOT_STARTED`, blocked on GRN-004
-- [ ] **GRN-008** Stability/bootstrap resampling — `NOT_STARTED`, blocked on GRN-004
+- [ ] **GRN-007** Confounder testing beyond dissociation-stress — `NOT_STARTED`, unblocked (GRN-004 complete), not yet attempted. FOS/JUN/JUNB remain top-3 pruned-network regulators — confound not cleared by pruning.
+- [ ] **GRN-008** Stability/bootstrap resampling — `NOT_STARTED`, unblocked (GRN-004 complete), not yet attempted
 - [ ] **GRN-009** Fix `depmap_validation.py` field-name mismatch — `FAILED` (DEF-008)
 - [ ] **GRN-010** Fix stale exceptions docstring — `FAILED` (DEF-009, cosmetic)
 
@@ -113,7 +115,7 @@ Phase 5/6a. Goal B. 6 features.
 - [x] **REG-001** DepMap SCLC line identification (77 lines, exact-match) — `COMPLETE_VERIFIED`
 - [x] **REG-002** DepMap CRISPR essentiality test (HES6/KLF6 significant, ASCL1 negative) — `COMPLETE_VERIFIED`
 - [ ] **REG-003** Cross-reference DepMap subtypes vs. PDX cohort subtypes — `NOT_STARTED`
-- [ ] **REG-004** Non-circular candidate-vs-marker distinction, applied to pruned network — `IMPLEMENTED_UNVERIFIED`, blocked on GRN-004
+- [ ] **REG-004** Non-circular candidate-vs-marker distinction, applied to pruned network — `IMPLEMENTED_UNVERIFIED`; GRN-004 unblocked, discovery score now computed on pruned network (DEF-034 evidence-wiring fix applied); validation/stability tiers still blocked on GRN-007/GRN-008
 - [ ] **REG-005** Minimum-evidence rule for naming a "master regulator" — `NOT_STARTED`, blocked on REG-003/GRN-007/GRN-008
 - [ ] **REG-006** DepMap provenance doc (cross-link to DATA-005) — `NOT_STARTED`
 

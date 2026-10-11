@@ -92,7 +92,20 @@ def build_priority_target_genes() -> tuple[list[str], dict[str, Any]]:
     for genes in sources.values():
         all_genes.update(genes)
 
-    provenance = {"n_genes_total": len(all_genes), "n_genes_per_source": {k: len(v) for k, v in sources.items()}}
+    provenance = {
+        "n_genes_total": len(all_genes),
+        "n_genes_per_source": {k: len(v) for k, v in sources.items()},
+        # Exposed so callers scoring candidate regulators (e.g.
+        # candidate_scoring.score_candidates) can pass DE-specific and
+        # trajectory-specific evidence gene sets separately, rather
+        # than the full merged target panel for both -- see DEF-034:
+        # the original candidate_analysis.json run passed this same
+        # merged `all_genes` set as BOTH de_evidence_genes and
+        # trajectory_evidence_genes, making the two "independent"
+        # evidence columns identical for every candidate by
+        # construction, not actually independent checks.
+        "gene_sets_by_source": {k: sorted(v) for k, v in sources.items()},
+    }
     logger.info("Priority target gene panel: %d genes, sources: %s", len(all_genes), provenance["n_genes_per_source"])
 
     return sorted(all_genes), provenance

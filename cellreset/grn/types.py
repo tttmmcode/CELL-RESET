@@ -78,11 +78,41 @@ class CandidateScoringConfig:
 
 
 @dataclass(slots=True)
+class PruningConfig:
+    """
+    Part J2: top-K-per-target edge pruning (DEF-006/GRN-004).
+
+    Edges are pruned per TARGET, not globally and not per-TF. Each
+    target's ExtraTreesRegressor.feature_importances_ sum to 1.0 by
+    construction (a property of how sklearn normalizes tree-ensemble
+    importances, verified empirically on the Gate D output: every one
+    of the 161 targets' per-target importance sum falls in
+    0.99999994-0.99999997). That makes importances directly comparable
+    ONLY within a single target's own regression -- a TF's importance
+    for target A is not comparable to a different TF's importance for
+    target B, because the two targets may differ in how concentrated
+    or diffuse their true regulatory signal is (and in R^2, which
+    feature_importances_ does not reflect at all). A single global
+    top-K over all edges would therefore silently favor targets whose
+    importance happens to concentrate on few TFs, which is not a valid
+    basis for cross-target regulator ranking. Top-K-per-target avoids
+    this by asking a well-posed question for each target independently:
+    "which TFs best explain this target's expression, relative to all
+    other candidate TFs considered for this same target?"
+    """
+
+    top_k_per_target: int = 20
+
+
+@dataclass(slots=True)
 class GRNConfig:
     gene_panel: GenePanelConfig = field(default_factory=GenePanelConfig)
     cell_scope: CellScopeConfig = field(default_factory=CellScopeConfig)
     network: NetworkConfig = field(default_factory=NetworkConfig)
     candidate_scoring: CandidateScoringConfig = field(default_factory=CandidateScoringConfig)
+    pruning: PruningConfig = field(default_factory=PruningConfig)
 
 
-__all__ = ["GenePanelConfig", "CellScopeConfig", "NetworkConfig", "CandidateScoringConfig", "GRNConfig"]
+__all__ = [
+    "GenePanelConfig", "CellScopeConfig", "NetworkConfig", "CandidateScoringConfig", "PruningConfig", "GRNConfig",
+]

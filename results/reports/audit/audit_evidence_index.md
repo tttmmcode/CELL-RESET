@@ -169,3 +169,19 @@ Retained unchanged from cycle 1 (not superseded, still valid, not re-verified th
 - `cellreset/validation/pipeline.py:75` (`malignant = _minimal_adata_for_pseudobulk(adata, adata.obs["is_malignant"].to_numpy())`) — shows the module clearly has access to a malignant-filtered variable (`malignant`) elsewhere in the same function.
 - `cellreset/validation/pipeline.py:82` (`focal_cluster = str(adata.obs.groupby("leiden", observed=True)["resistance_score"].mean().idxmax())`) — shows the focal-cluster selection one line below uses the unfiltered `adata.obs` instead, not the `malignant` variable already in scope — this is the bug, and its proximity to the correct variable makes it a clear oversight rather than an intentional design choice.
 - `cellreset/validation/pipeline.py:89` (`by_cluster_pb.obs["is_focal"] = (by_cluster_pb.obs["leiden"] == focal_cluster)...`) — confirms `focal_cluster` (computed from the buggy line 82) is what actually drives the labeled pseudobulk DE comparison, establishing the consequence chain.
+
+## Phase 3 (2026-10-11): GRN pruning, regulator-ranking stability, DEF-034 discovery
+
+Commands/evidence actually run this phase (not carried over from a prior report):
+
+```
+python -m pytest tests/grn/ -q --no-header          # 29 passed (16 pre-existing + 13 new pruning tests)
+python -m pytest tests/ -q --no-header               # full-suite rerun, see next_session_handoff.md for final count
+python scripts/run_grn_pruning_analysis.py           # baseline + K-sweep + cross-method check + pruned-network candidate rescoring
+python scripts/run_grn_refit_stability_check.py      # seed=1 full refit (background), model-fit stability check
+```
+
+- Baseline data-quality check on `grn_network_edges.csv` run directly: `0` duplicate TF-target pairs, `0` self-edges, `0` NaN/non-finite importances, `23797` exact-zero importances (10.7%); confirmed per-target importance sums to 0.99999994-0.99999997 across all 161 targets (direct pandas computation, not read from a prior report) — this is the evidentiary basis for choosing top-K-per-target pruning over a global top-K (see `cellreset/grn/types.py::PruningConfig` docstring and `phase3_grn_pruning_report_2026-10-11.md` §2).
+- DEF-034 (evidence-wiring circularity) was found by direct inspection of `results/reports/grn/candidate_analysis.json`: HES6's entry shows `independent_de_evidence.n_targets_overlapping_de_hits=161`, `independent_trajectory_evidence.n_targets_overlapping_trajectory_genes=161`, and `network_evidence.n_targets=161` — all three identical, traced to `scripts/run_grn_candidate_analysis.py`'s pre-fix lines passing `de_evidence_genes=set(priority_genes)` and `trajectory_evidence_genes=set(priority_genes)` (the same merged set for both arguments). Verified the defect is structural (guaranteed by the invocation, not a coincidence of HES6's specific data) by checking several other candidates in the same file showing the identical pattern.
+- Sensitivity sweep (K=10/15/20/30) and the cross-method (percentile-per-target) robustness check were both computed directly against the real, unmodified `grn_network_edges.csv` this session — not simulated or asserted. Exact figures (edges retained, HES6 rank, top-30 overlap, Spearman ρ) are in `grn_pruning_report_2026-10-11.json` and summarized in `phase3_grn_pruning_report_2026-10-11.md` §2-4.
+- Model-fit stability check (seed=1 full refit, `run_grn_refit_stability_check.py`): launched as a background job; see `next_session_handoff.md` for whether it completed within this session and, if so, its result.

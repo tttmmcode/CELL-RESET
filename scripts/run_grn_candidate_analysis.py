@@ -38,16 +38,32 @@ def main() -> None:
     qc = summarize_network(network, top_n=30)
     logger.info("Network QC: %d unique regulators, %d unique targets", qc["n_unique_regulators"], qc["n_unique_targets"])
 
-    priority_genes, _ = build_priority_target_genes()
+    priority_genes, provenance = build_priority_target_genes()
 
     # SCLC-priority TFs, reused from the tf_panel config (named regulators check).
     from cellreset.grn.types import GenePanelConfig as _GPC  # noqa
     from cellreset.validation.types import TFPanelConfig
     sclc_priority_tfs = set(TFPanelConfig().sclc_priority_tfs)
 
+    # DEF-034 fix: use the DE-specific and trajectory-specific gene
+    # sets individually, not the full merged target panel for both --
+    # the merged set was previously passed as BOTH arguments, which
+    # made the two "independent evidence" columns identical for every
+    # candidate by construction (see priority_targets.py's provenance
+    # docstring note). These two sources are still each a SUBSET of the
+    # network's own target panel (by construction -- see
+    # priority_targets.py's module docstring), so overlap counts
+    # remain partially mechanical pre-pruning; this fix removes the
+    # literal duplication but does not remove that deeper target-panel
+    # dependency, which is a documented limitation, not something this
+    # fix claims to resolve.
+    by_source = provenance.get("gene_sets_by_source", {})
+    de_evidence_genes = set(by_source.get("cluster5_vs_7_pseudobulk_de_top", []))
+    trajectory_evidence_genes = set(by_source.get("trajectory_associated_genes", []))
+
     candidates = score_candidates(
         network, qc,
-        de_evidence_genes=set(priority_genes), trajectory_evidence_genes=set(priority_genes),
+        de_evidence_genes=de_evidence_genes, trajectory_evidence_genes=trajectory_evidence_genes,
         sclc_priority_tfs=sclc_priority_tfs, top_n=30,
     )
     logger.info("Scored %d discovery-stage candidates. Top 5: %s", len(candidates), [c["regulator"] for c in candidates[:5]])

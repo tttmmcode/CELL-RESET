@@ -61,7 +61,7 @@ Audit date: 2026-10-10. 31 confirmed defects. All were verified directly against
 - **Fix**: report both facts side by side; soften language to "elevated SCLC-Y gene-set score; however, the cluster's own top differential genes are translation/ribosome-associated, not classical SCLC-Y markers."
 - **Effort**: 3 hours (investigation + write-up). **Deadline**: 2026-11-07. **Blocks completion**: No.
 
-### DEF-006 — GRN network is fully dense (no top-K pruning); degree/centrality-based ranking is currently uninformative
+### DEF-006 — GRN network is fully dense (no top-K pruning); degree/centrality-based ranking is currently uninformative — **RESOLVED 2026-10-11**
 - **Category**: Scientific correctness / Software correctness
 - **Severity**: Critical | **Confidence**: Confirmed
 - **Evidence**: `network_qc.py` output: regulator out-degree `{min:160, median:161, max:161}` across 1,378 regulators and 161 targets — confirms every TF nominally "regulates" nearly every target.
@@ -72,6 +72,19 @@ Audit date: 2026-10-10. 31 confirmed defects. All were verified directly against
 - **Fix**: implement top-K-per-target pruning (e.g., retain each target's top 10-20 regulators by importance) in `network_qc.py`/`candidate_scoring.py`, with the K value and its rationale documented; keep the original unpruned network file unchanged on disk; add tests for tied edge weights and for TFs absent from a given target's top-K.
 - **Test to verify fix**: assert the pruned network's out-degree distribution is non-uniform and that known highly-specific TF-target pairs survive pruning while diffuse low-importance edges are dropped.
 - **Effort**: 8 hours. **Deadline**: 2026-10-26. **Blocks project completion**: Effectively yes for any claim resting on network topology or for Phase 6 to proceed credibly.
+- **RESOLUTION (2026-10-11)**: Implemented `cellreset/grn/pruning.py::prune_top_k_per_target` (top-K-per-target, chosen over global top-K because each target's `feature_importances_` are normalized by sklearn to sum to 1.0 and are therefore comparable only within a target's own regression, not across targets — see `PruningConfig`'s docstring). K=20 selected after a sensitivity sweep over K∈{10,15,20,30} confirmed HES6's rank is stable (11-13) across the whole range. The chosen pruned network's `dense_network_warning` flag (from `network_qc.summarize_network`) is confirmed `False`, versus `True` for the original. 13 new regression tests (`tests/grn/test_pruning.py`) cover deterministic tie-breaking, reproducibility, self-edge/duplicate/non-finite-weight cleaning, empty input, invalid parameters, and coverage accounting. Original `grn_network_edges.csv` untouched; pruned output written to `grn_network_edges_pruned_top20.csv`. A cross-method robustness check (percentile-per-target pruning) and a parameter-sensitivity sweep both corroborate the K=20 ranking (~80% top-30 overlap, Spearman ρ=0.51-0.65 vs. the unpruned baseline and vs. the alternative method respectively). Full detail: `results/reports/grn/phase3_grn_pruning_report_2026-10-11.md`.
+- **Outcome**: `fixed` (code + tests + real-data recompute). **Caveat carried forward, not resolved by this fix**: FOS/JUN/JUNB (known dissociation-stress-response genes, DEF-002/the project's own prior 27%-dissociation-stress-gene finding) remain the top-3 pruned-network regulators by summed importance — pruning fixes degree/centrality-meaninglessness, it does not test for or clear the dissociation-stress confound (GRN-007, still `NOT_STARTED`).
+
+### DEF-034 — `run_grn_candidate_analysis.py` passed the same merged gene set as BOTH "independent" DE and trajectory evidence, making the two evidence columns identical by construction — **RESOLVED 2026-10-11**
+- **Category**: Software correctness / Scientific correctness (circularity)
+- **Severity**: Medium-High | **Confidence**: Confirmed
+- **Evidence**: existing `results/reports/grn/candidate_analysis.json`: every candidate's `independent_de_evidence.n_targets_overlapping_de_hits` equals its `independent_trajectory_evidence.n_targets_overlapping_trajectory_genes` equals its own `n_targets` exactly (e.g. HES6: 161/161/161) — mathematically guaranteed, not a coincidental finding, because `scripts/run_grn_candidate_analysis.py` (pre-fix) passed `de_evidence_genes=set(priority_genes)` and `trajectory_evidence_genes=set(priority_genes)` — the identical, fully-merged target-gene panel for both arguments.
+- **Root cause**: `priority_targets.py`'s `build_priority_target_genes()` only ever returned the fully-merged gene list; the calling script had no way to request the DE-specific or trajectory-specific subsets individually, so it fell back to passing the merged set to both.
+- **Scientific consequence**: the existing `candidate_analysis.json`'s two "independent evidence" columns carried zero discriminating information for any candidate — a candidate's own `n_targets` mechanically determined both column values. This does not affect `network_evidence` (summed importance, used for the actual ranking) or `validation_score`/`stability_score` (both correctly `null`, unaffected).
+- **Fix**: `priority_targets.py` now additionally exposes `provenance["gene_sets_by_source"]` (additive, non-breaking); `run_grn_candidate_analysis.py` updated to pass the DE-specific (`cluster5_vs_7_pseudobulk_de_top`) and trajectory-specific (`trajectory_associated_genes`) sets separately going forward. New test `test_build_priority_target_genes_exposes_distinct_gene_sets_by_source` added.
+- **Verification**: re-scored candidates on the pruned network using the corrected wiring (`grn_pruning_report_2026-10-11.json`) — HES6's overlap counts changed from the mechanical 161/161/161 to genuinely discriminating 7/78 (DE) and 20/78 (trajectory), confirming the fix produces materially different, non-trivial output rather than a cosmetic change.
+- **Not resolved by this fix**: both evidence subsets remain subsets of the network's own 161-gene target panel by construction (a separate, deeper, documented limitation — see `priority_targets.py`'s module docstring and the Phase 3 report §1a).
+- **Outcome**: `fixed`. The original `candidate_analysis.json` was left untouched (historical, pre-fix record); the corrected re-scoring lives in the new, separately-dated pruning report.
 
 ### DEF-007 — GRN Gate D full-scale run reproducibility not independently re-confirmed
 - **Category**: Reproducibility
@@ -257,13 +270,14 @@ Audit date: 2026-10-10. 31 confirmed defects. All were verified directly against
 - **Fix**: document the release version if recoverable from the original download; otherwise flag permanently as an unknown-provenance limitation in the final report.
 - **Effort**: 1 hour. **Deadline**: 2026-10-16. **Blocks completion**: No.
 
-### DEF-028 — Free disk space at 10GB/237GB (96% used), a continuing downward trend
+### DEF-028 — Free disk space at 10GB/237GB (96% used), a continuing downward trend; **extended 2026-10-11 to free system memory, also volatile**
 - **Category**: Performance and resources
 - **Severity**: Critical | **Confidence**: Confirmed (measured directly this audit via `df -h`)
 - **Evidence**: this session's `df -h .` → `237G total, 227G used, 10G free`. Prior audit (two months earlier) measured ~18-19GB free. This project's own on-disk footprint (~22GB, per `du`) has not grown correspondingly, so the decline is attributable to something else on the machine, not to CELL-RESET's own operations.
 - **Scientific/operational consequence**: blocks any larger-scale GRN rerun, any new dataset download (ruling out most of Phase 6's LINCS path by default), and creates real risk of a disk-full failure mid-run corrupting an in-progress output.
 - **Fix**: investigate non-project disk usage (outside this audit's authorized scope to remediate directly); treat 10GB as a hard ceiling for all remaining planning; re-measure before any compute-heavy rerun.
 - **Effort**: 2 hours investigation (by the student/owner, not Claude, since it concerns the whole machine). **Deadline**: immediately, before GRN-004/GRN-005. **Blocks project completion**: Potentially, if it degrades further — must be monitored continuously, not just checked once.
+- **Phase 3 addendum (2026-10-11)**: this machine's *free system memory* (14GB total RAM) is similarly volatile and not under this project's control. A Phase 3 attempt to re-fit the GRN with a different random seed (for a model-fit stability check) failed twice with `MemoryError` — once while running concurrently with a full test-suite re-run (~1.2GB free at the time, a real contention case), and once again when re-attempted in isolation minutes later, by which point free memory had independently dropped to ~359MB with no project job running at all. This is the same "something else on the machine" pattern already on record for disk, now confirmed for RAM as well. **Practical consequence**: any future GRN-005 (reproducibility rerun) or GRN-008 (bootstrap resampling, which requires multiple concurrent or sequential full fits) attempt should re-check free memory immediately beforehand and expect possible failure unrelated to the pipeline's own correctness — not retry repeatedly hoping for a better moment, but document the measured constraint, as done here.
 
 ### DEF-029 — ~800MB duplicated between `data/raw/` and `data/processed/reference/` DepMap CSVs
 - **Category**: Performance and resources
@@ -291,13 +305,13 @@ Audit date: 2026-10-10. 31 confirmed defects. All were verified directly against
 
 ## Severity summary
 
-33 defects total (31 from the audit cycle + 2 newly discovered during the 2026-10-10 fix session: DEF-032, DEF-033). 2 are now resolved (DEF-014, DEF-032).
+34 defects total (31 from the audit cycle + 3 newly discovered during the fix sessions: DEF-032, DEF-033 on 2026-10-10; DEF-034 on 2026-10-11). 5 are now resolved (DEF-001, DEF-006, DEF-014, DEF-032, DEF-034).
 
 | Severity | Count | IDs |
 |---|---|---|
-| Critical | 5 | DEF-006, DEF-014 (**resolved**), DEF-018/019 (paired, Goal-C-scoped), DEF-028, DEF-032 (**resolved**) |
-| High | 2 | DEF-001, DEF-033 |
-| Medium-High | 1 | DEF-004 |
+| Critical | 5 | DEF-006 (**resolved**), DEF-014 (**resolved**), DEF-018/019 (paired, Goal-C-scoped), DEF-028, DEF-032 (**resolved**) |
+| High | 2 | DEF-001 (**resolved**), DEF-033 |
+| Medium-High | 2 | DEF-004, DEF-034 (**resolved**) |
 | Medium | 10 | DEF-002, DEF-007, DEF-010, DEF-011, DEF-012, DEF-020, DEF-022, DEF-025, DEF-031, (DEF-005 borderline Medium) |
 | Low-Medium | 4 | DEF-003, DEF-005, DEF-024, DEF-026 |
 | Low | 10 | DEF-009, DEF-013, DEF-015, DEF-016, DEF-017, DEF-021, DEF-023, DEF-027, DEF-029, DEF-030 |
@@ -305,6 +319,8 @@ Audit date: 2026-10-10. 31 confirmed defects. All were verified directly against
 
 **Note on DEF-018/DEF-019**: these are "critical" only relative to Goal C; they do not block Goals A or B and are expected to be formally cut rather than fixed, per the Phase 6 decision rule in `deadline_execution_plan.md`.
 
-**Resolved this session (2026-10-10, commit `a13cc95`)**: DEF-014 (results/reports/ now tracked in git) and DEF-032 (case-insensitive path drift fixed via case-only renames). Both were verified post-fix, not just assumed fixed.
+**Resolved 2026-10-10 (commit `a13cc95`)**: DEF-014 (results/reports/ now tracked in git) and DEF-032 (case-insensitive path drift fixed via case-only renames).
+**Resolved 2026-10-10/11 (commit `bddc08b`)**: DEF-001 (resistance-score focal-cluster selection, malignant-only mean).
+**Resolved 2026-10-11 (Phase 3, pending commit)**: DEF-006 (GRN top-K-per-target pruning) and DEF-034 (DE/trajectory evidence-wiring circularity, newly discovered this session). All five were verified post-fix (tests + real-data recompute), not just assumed fixed.
 
 No duplicate defects were recorded under different IDs; where multiple features share one root cause (e.g., DEF-001 affecting ANNOT-004/005/006), this is noted via the "Downstream features affected" field rather than creating repeat entries.

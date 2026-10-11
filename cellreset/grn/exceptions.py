@@ -35,4 +35,12 @@ class CandidateScoringError(GRNError):
     pass
 
 
-__all__ = ["CellResetError", "GRNError", "GenePanelError", "CellScopeError", "NetworkInferenceError", "CandidateScoringError"]
+class PruningError(GRNError):
+    """Raised when network edge pruning cannot proceed (malformed input, invalid parameters)."""
+    pass
+
+
+__all__ = [
+    "CellResetError", "GRNError", "GenePanelError", "CellScopeError", "NetworkInferenceError",
+    "CandidateScoringError", "PruningError",
+]
