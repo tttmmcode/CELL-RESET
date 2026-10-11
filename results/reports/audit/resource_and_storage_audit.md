@@ -1,15 +1,23 @@
 # Resource & Storage Audit — CELL-RESET v8.0
 
-Audit date: 2026-10-10. All figures below were measured directly this session (`df -h`, PowerShell `Get-ChildItem -Recurse` size rollups, direct file listings) — not carried over from a prior report.
+Audit date: 2026-10-10. All figures below were measured directly this session (`df -h`, PowerShell `Get-ChildItem -Recurse` size rollups, direct file listings) — not carried over from a prior report. **Updated same day** after the REPRO-001/REPRO-009 fix commit (`a13cc95`) with a post-commit re-measurement.
 
 ## Disk space
 
 ```
-Filesystem      Size  Used Avail Use%
-C:              237G  227G   10G  96%
+Pre-fix-commit:   C: 237G total, 227G used, 10G free, 96% used
+Post-fix-commit:  C: 237G total, 227G used, 11G free, 96% used
 ```
 
-**10GB free, 96% used.** The prior audit (≈2 months earlier, per the project's own `storage_audit.md`) measured ~18-19GB free. This project's own on-disk footprint has not grown correspondingly (see below) — the decline is attributable to something else on the machine, not to CELL-RESET's own operations, but it must still be treated as a hard operating constraint for this project's remaining schedule.
+**10-11GB free, 96% used.** The prior audit (≈2 months earlier, per the project's own `storage_audit.md`) measured ~18-19GB free. This project's own on-disk footprint has not grown correspondingly (see below) — the decline is attributable to something else on the machine, not to CELL-RESET's own operations, but it must still be treated as a hard operating constraint for this project's remaining schedule. The 10→11GB shift between the two measurements this session is within normal system noise (the fix commit itself added only ~8MB of new report content to `.git`, which cannot explain a 1GB *increase* in free space — some other process on the machine freed space independently; this reinforces that the trend is not under this project's control and should be monitored, not trusted at any single snapshot).
+
+## `.git` repository size — newly measured this session
+
+```
+.git directory: 1.8GB
+```
+
+This is **separate from and in addition to** the working-tree `data/` (21.1GB) measured below — `.git` stores git's own object database, which on this repository includes ~850MB of DepMap CSV blobs committed back in `b9a8d04` (see `defect_register.md` DEF-033) that were never previously flagged in a storage audit. This was not part of the original project footprint measurement in the prior audit cycle, and is a newly-discovered contributor to overall disk usage. It is a **sunk cost** — already present before this session's fix commit, confirmed unchanged in size by that commit (the case-only renames and the 38 new report files added negligible new blob content; see DEF-033 for the exact verification). Removing it would require a history rewrite, which is out of scope for this session (requires separate authorization — see REPRO-010).
 
 ## Project footprint breakdown
 
@@ -101,6 +109,12 @@ Total flagged-for-review reclaimable space: roughly **1-1.3 GB** — not enough 
 2. If free space drops below 5GB during a run, stop the run (do not let it continue to a disk-full crash, which risks leaving a corrupted/partial output file in place of a good one).
 3. For the GRN reruns specifically: write new outputs to a distinctly-named path (e.g., `grn_network_edges_rerun2.csv`) rather than overwriting the existing verified one, until the comparison confirms the rerun is valid.
 4. For PREP-005 (full reproduction): do not overwrite `integrated.h5ad`/`annotated.h5ad` in place; write to a temporary location, compare shapes/key-statistics, and only then decide whether to keep or discard.
+
+## Fix-session addendum (2026-10-10, post-commit `a13cc95`)
+
+- **REPRO-001/REPRO-009 completed**: `.gitignore` narrowed to track `results/reports/` (40 files, ~7.9MB) while `results/figures/` (6.8MB, 46 PNGs) and `results/logs/` (119K) remain ignored for now (a deliberate, documented scope decision, not an oversight — see `next_session_handoff.md`). The 5 capitalized top-level directories (`Data/`, `Results/`, `Figures/`, `Notebooks/`, `Scripts/`) were renamed to lowercase via case-only `git mv`, verified to add zero new blob storage.
+- **Storage impact of this fix**: negligible (~8MB added to `.git` for the new report files; renames are free in git's object model). Confirmed via direct blob-hash comparison before/after for the two largest renamed files (`CCLE_expression.csv`, `CRISPRGeneEffect.csv` — hashes identical).
+- **New finding**: `.git` itself is 1.8GB, dominated by ~850MB of DepMap CSVs committed in `b9a8d04` and never since removed from history (DEF-033). This was not part of the prior audit cycle's storage picture and should be factored into any future "is there enough disk" calculation — the 10-11GB *free* figure already accounts for `.git`'s current size, but a decision to rewrite history (REPRO-010) and reclaim ~850MB would materially improve the margin if ever needed.
 
 ## What was not measured this audit
 

@@ -1,4 +1,55 @@
-# Audit Evidence Index — CELL-RESET v8.0 (Revised, Cycle 2)
+# Audit Evidence Index — CELL-RESET v8.0 (Revised, Cycle 2 + Fix Session)
+
+## Fix session addendum (2026-10-10, Prompt 1 of the implementation sequence)
+
+Commands executed, in order, for the "Repository Preservation, Git Tracking, and Storage Triage" phase:
+
+```
+git branch --show-current / git rev-parse HEAD / git status / git tag -l / git log --oneline -10
+  → main, eb4b6dc (pre-fix), clean, no tags — matches this audit's recorded baseline exactly
+find . -name ".gitignore" -not -path "./venv/*"
+  → only ./.gitignore and ./.pytest_cache/.gitignore (vendor-generated, irrelevant)
+cat .gitignore  → full content read before any edit
+find results/figures -type f | wc -l  → 46 PNGs; du -sh results/figures → 6.8MB; du -sh results/logs → 119K; du -sh results/reports → 7.9MB
+find results -iname "*.env" -o -iname "*secret*" -o -iname "*credential*" -o -iname "*.key" -o -iname "*.pem"  → none found
+git check-ignore -v on results/reports/, results/logs/, results/figures/, results/reports/grn/grn_network_edges.csv  → confirmed all matched by .gitignore:39:results/ before the fix
+git status --porcelain=v1 --ignored=matching  → confirmed all large data (data/processed/*.h5ad, data/interim/, data/external/) ignored via SEPARATE rules (*.h5ad, data/raw|interim|external/), not the results/ rule — proved the results/ fix could not expose large datasets
+find results/reports -iname "*.log" -o -iname "*.tsv" -o -iname "*.h5ad" -o -iname "*.parquet" ...  → none; confirmed only .csv/.json/.md live under results/reports/
+Edit .gitignore: results/ -> results/* + !results/reports/ (figures/ line left untouched)
+git check-ignore -v (re-run post-edit) on results/reports/*, results/figures/*, results/logs/*, results/.gitkeep
+  → reports no longer ignored; figures/logs/.gitkeep still ignored, exactly as intended
+git add --dry-run results/  → previewed the exact 38-file addition before staging
+git add .gitignore results/reports/  → staged
+git status  → *** DISCOVERY: new files displayed as "Results/reports/..." (capital R) despite typing lowercase ***
+git config --get core.ignorecase  → true
+git ls-files | grep -i "^results/" (and same for data/figures/notebooks/scripts)
+  → found pre-existing tracked capitalized Data/ (89 files), Results/ (1), Figures/ (1), Notebooks/ (11), Scripts/ (4)
+git show HEAD:data/processed/dataset_save_metadata.json vs head -5 of the working file  → byte-identical, confirming same physical file under case-insensitive NTFS
+git reset  → UNSTAGED everything; stopped before committing per this prompt's explicit instruction, reported the finding, used AskUserQuestion
+  → user selected: rename tracked dirs to lowercase
+git mv Figures figures / git mv Results results (direct attempt)  → FAILED ("Invalid argument", expected on a case-insensitive filesystem)
+for d in Data Results Figures Notebooks Scripts: git mv $d ${d}_tmp_rename && git mv ${d}_tmp_rename $(lowercase)
+  → succeeded for all 5, two-step case-only rename, 106 renames staged
+git cat-file -s on HEAD:Data/processed/reference/{CCLE_expression,CRISPRGeneEffect}.csv  → 428,460,827 and 419,810,043 bytes
+  → *** SECOND DISCOVERY: full-size DepMap CSVs (~850MB combined) already committed to git history ***
+du -sh .git  → 1.8GB, consistent with the above
+git log --oneline --follow -- "Data/processed/reference/CCLE_expression.csv"  → traced to commit b9a8d04 ("Complete Phase 1 ingestion pipeline")
+git rev-list --objects --all | git cat-file --batch-check=... | sort -rn | head -10  → confirmed these 2 files are the only outsized blobs in the entire history; everything else is normal code/report-sized
+git add .gitignore results/reports/  → re-staged on top of the completed renames
+git diff --cached --stat (full) and --numstat restricted to results/reports/  → 147 files changed, 237,261 insertions(+), 1 deletion(-); no unexpected binary/large-blob surprises among new files
+git rev-parse HEAD:<old path> vs git rev-parse :<new path> for CCLE_expression.csv and CRISPRGeneEffect.csv
+  → identical blob SHA1 hashes (16d2769e... and 9251f04d...) — PROVED the rename adds zero new storage before committing
+git commit -m "..."  → a13cc95
+git ls-files | sed -E 's#/.*##' | sort -u  → confirmed all-lowercase top-level tracked dirs post-commit
+git ls-files results/reports | wc -l  → 40
+df -h . (post-commit)  → 11G free (was 10G pre-commit; within normal system noise, not attributable to this commit)
+du -sh .git (post-commit)  → 1.8G, unchanged
+git diff --stat eb4b6dc a13cc95 -- cellreset/ tests/  → EMPTY, proving zero pipeline/test code changed, which justified citing the morning's 217/217 test result as still valid rather than re-running the 5.5-minute suite
+```
+
+**Outcome**: 2 critical defects resolved (DEF-014, DEF-032), 1 new high-severity defect discovered and documented but intentionally not acted on without separate authorization (DEF-033), 1 commit made (`a13cc95`), zero data deleted or overwritten, zero pipeline code touched. Full before/after verification for every claim above is reproducible from the commands listed.
+
+
 
 Audit date: 2026-10-10. This revises and extends the prior cycle's evidence index with this cycle's additional direct checks and the resulting deeper feature/defect decomposition. The prior cycle's six background-agent verification passes (Phase 1-2, Phase 3, Phase 4, Phase 5, Phase 6, Technical audit) remain the evidentiary backbone for this cycle's `master_completion_checklist.md`, `feature_registry.csv`, and `defect_register.md` — they were not re-run, since nothing in the repository changed between the two cycles (confirmed: `git log` shows no new commits since the prior cycle; working tree was clean at the start of this cycle).
 

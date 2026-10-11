@@ -16,10 +16,12 @@ Status vocabulary used throughout: `NOT_INSPECTED`, `NOT_STARTED`, `IN_PROGRESS`
 | [GRN inference](#grn-inference-grn) | GRN | B | 10 | 3 | 0 | 7 |
 | [Regulator validation](#regulator-validation-reg) | REG | B | 6 | 2 | 0 | 4 |
 | [Computational reprogramming (Goal C)](#computational-reprogramming-goal-c-pert) | PERT | C | 6 | 0 | 3 | 3 |
-| [Reproducibility & infra](#reproducibility--infra-repro) | REPRO | — | 8 | 0 | 0 | 8 |
+| [Reproducibility & infra](#reproducibility--infra-repro) | REPRO | — | 10 | 2 | 0 | 8 |
 | [Scientific reporting](#scientific-reporting-doc) | DOC | A/B/C | 6 | 1 | 0 | 5 |
 | [Packaging & delivery](#packaging--delivery-pkg) | PKG | A/B/C | 4 | 0 | 0 | 4 |
-| **Total** | | | **75** | **22** | **4** | **49** |
+| **Total** | | | **77** | **24** | **4** | **49** |
+
+*Updated 2026-10-10 (same day, post-audit fix session): REPRO-001 and the newly-discovered REPRO-009 are now `COMPLETE_VERIFIED` (commit `a13cc95`); REPRO-010 (git-history cleanup decision) was added, `BLOCKED` pending human authorization. Total feature count rose from 75 to 77.*
 
 The "Remaining" column collapses `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED_UNVERIFIED`, `BLOCKED`, and `FAILED` into one count for this index; `feature_registry.csv` carries the exact status of every individual feature — use that file, not this table, when the distinction between e.g. "FAILED" (a known, fixable defect) and "NOT_STARTED" (no work begun) matters.
 
@@ -126,9 +128,11 @@ Phase 6. Goal C — conditional. 6 features. **This subsystem does not exist as 
 
 ## Reproducibility & infra (REPRO)
 
-Cross-cutting. 8 features, including the project's single highest-priority immediate fix.
+Cross-cutting. 10 features (8 original + 2 newly discovered 2026-10-10). **REPRO-001 and REPRO-009 are now done** — both verified fixed in commit `a13cc95` on 2026-10-10, the same day as the audit.
 
-- [ ] **REPRO-001** Track `results/reports/` in git — `FAILED` (DEF-014) — **P0, do first, 2026-10-12**
+- [x] **REPRO-001** Track `results/reports/` in git — `COMPLETE_VERIFIED` (DEF-014 resolved; 40 files now tracked)
+- [x] **REPRO-009** Fix case-insensitive path drift (`Data`/`Results`/`Figures`/`Notebooks`/`Scripts` → lowercase) — `COMPLETE_VERIFIED` (DEF-032, newly discovered and fixed the same session — see `defect_register.md`; this was a more severe cross-platform reproducibility break than REPRO-001 itself)
+- [ ] **REPRO-010** Decide whether to rewrite git history to remove ~850MB of DepMap CSVs committed in `b9a8d04` — `BLOCKED` on human authorization (DEF-033, newly discovered; not required for Dec 31 completion)
 - [ ] **REPRO-002** Reconcile dependency manifests with installed packages — `FAILED` (DEF-010)
 - [ ] **REPRO-003** Consistent seed-declaration mechanism — `NOT_STARTED` (DEF-015, optional)
 - [ ] **REPRO-004** Regenerate/remove stale `project_structure.txt` — `NOT_STARTED` (DEF-016)

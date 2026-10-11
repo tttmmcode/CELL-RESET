@@ -128,13 +128,33 @@ Audit date: 2026-10-10. 31 confirmed defects. All were verified directly against
 - **Fix**: ensure all generated path strings are built from `config.paths`, not hand-assembled.
 - **Effort**: 2 hours. **Deadline**: 2026-10-26. **Blocks completion**: No.
 
-### DEF-014 — Entire `results/` directory excluded from git via `.gitignore`
+### DEF-014 — Entire `results/` directory excluded from git via `.gitignore` — **RESOLVED 2026-10-10**
 - **Category**: Reproducibility
 - **Severity**: Critical | **Confidence**: Confirmed
-- **Evidence**: `.gitignore:39: results/`; `git ls-files results/` returns zero files.
-- **Scientific consequence**: every report, log, and figure this project (and this audit) cites is unrecoverable from a fresh clone.
-- **Fix**: see `next_session_handoff.md` for the exact procedure (negate `results/reports/` from the ignore rule, or replace the blanket ignore with narrower rules for just the regenerable subdirectories).
-- **Effort**: 1 hour. **Deadline**: 2026-10-12. **Blocks completion**: Yes, in the sense that archival/reproducibility claims cannot be true until this is fixed — but it does not block any scientific analysis from proceeding in the meantime.
+- **Evidence**: `.gitignore:39: results/`; `git ls-files results/` returned zero files prior to the fix.
+- **Scientific consequence**: every report, log, and figure this project (and this audit) cites was unrecoverable from a fresh clone.
+- **Resolution**: commit `a13cc95` narrowed the ignore rule to `results/*` + `!results/reports/` (keeping `results/figures/` and `results/logs/` ignored for now, a separate, lower-priority follow-up) and committed the full 40-file `results/reports/` corpus, including all 12 audit deliverables. Verified post-commit: `git ls-files results/reports | wc -l` = 40, `git status` clean.
+- **Outcome**: `fixed`. **Verification test**: `git check-ignore -v` on a sample report path now returns no output (not ignored); `git ls-files results/reports` is non-empty.
+
+### DEF-032 — Case-insensitive path drift: git tracked capitalized `Data/`/`Results/`/`Figures/`/`Notebooks/`/`Scripts/` while all code uses lowercase — **RESOLVED 2026-10-10**
+- **Category**: Reproducibility (newly discovered this session, while fixing DEF-014)
+- **Severity**: Critical | **Confidence**: Confirmed
+- **Evidence**: `git ls-files | sed -E 's#/.*##' | sort -u` showed `Data`, `Figures`, `Notebooks`, `Results`, `Scripts` as tracked top-level entries (89, 1, 11, 1, 4 files respectively) alongside lowercase `cellreset/`, `config/`, `tests/`. `core.ignorecase=true` (confirmed via `git config --get core.ignorecase`). On this machine's case-insensitive NTFS filesystem, `Data/...` and `data/...` are the same physical file, which is why `git status` always reported clean despite the mismatch.
+- **Root cause**: the initial commit (`2e87d05`) scaffolded the repo using the README's capitalized directory-tree diagram; all subsequent pipeline code (`cellreset/config.py`, every script, every test) was written using lowercase paths, and the mismatch was invisible on Windows.
+- **Scientific/technical consequence**: a fresh clone on any case-sensitive filesystem (Linux, macOS, most CI) would check out files at `Scripts/run_grn_candidate_analysis.py`, `Data/processed/...`, etc., while the code looks for lowercase paths — **the pipeline would not run at all**. This is a more fundamental reproducibility break than DEF-014, and this audit's own prior reproducibility claims should be understood as validated only for this specific Windows machine until this fix.
+- **Resolution**: two-step case-only `git mv` (e.g. `git mv Data Data_tmp_rename && git mv Data_tmp_rename data`) for all 5 directories, verified to be pure renames with zero content change (blob SHA1 hashes identical before/after, directly compared via `git rev-parse HEAD:<old path>` vs `git rev-parse :<new path>`). Committed in `a13cc95` alongside the DEF-014 fix.
+- **Outcome**: `fixed`. **Verification test**: `git ls-files | sed -E 's#/.*##' | sort -u` now shows only lowercase top-level directories.
+- **Related**: this shares a root cause with DEF-013 (hardcoded `Data\Processed\Raw.h5ad` path found in generated metadata JSON) — both trace back to the same early capitalized-path convention.
+
+### DEF-033 — ~850MB of DepMap CCLE/CRISPR CSVs committed into git history
+- **Category**: Reproducibility / Performance and resources
+- **Severity**: High | **Confidence**: Confirmed
+- **Evidence**: `git cat-file -s` on the tracked blobs for `data/processed/reference/CCLE_expression.csv` and `CRISPRGeneEffect.csv` returned 428,460,827 and 419,810,043 bytes respectively — the full-size files, not placeholders. `git log --oneline --follow` traces their introduction to commit `b9a8d04` ("Complete Phase 1 ingestion pipeline"), the second commit in the project's history. `.git` is 1.8GB on disk, almost entirely explained by these two blobs.
+- **Root cause**: these two reference files were committed before (or without) the `*.csv`-under-`data/raw`-style exclusions that later governed most other large data; `data/processed/reference/` was never added to `.gitignore`'s large-dataset exclusions the way `data/raw/`, `data/interim/`, `data/external/` were.
+- **Scientific consequence**: none directly (the data itself is correct and unchanged) — this is a repository-hygiene and disk-usage issue, not a correctness issue.
+- **Why this was not fixed this session**: removing already-committed large blobs from git history requires rewriting history (`git filter-repo`/BFG or equivalent), which rewrites every commit hash after `b9a8d04`, is not safely reversible, and would require a force-push if this repository is ever shared via a remote. This is categorically more invasive than anything authorized for this audit/fix session (which explicitly permits git commits but not history rewrites, force-pushes, or other destructive operations), so it requires a separate, explicit decision from the project owner.
+- **Fix (proposed, not executed)**: if authorized, use `git filter-repo --path data/processed/reference/CCLE_expression.csv --path data/processed/reference/CRISPRGeneEffect.csv --invert-paths` (or BFG's equivalent) on a **fresh clone/backup copy** of the repository, verify the working tree still has the files on disk (they are not deleted, only removed from history), then replace the original repository only after confirming the rewritten history still passes the full test suite and preserves all other content.
+- **Effort**: 2-3 hours, plus verification time. **Deadline**: no hard deadline — this does not block Dec 31 completion and should only be attempted if disk pressure or a decision to make the repo shareable (e.g., pushing to GitHub for the science fair submission) makes it necessary. **Blocks completion**: No.
 
 ### DEF-015 — Inconsistent random-seed declaration mechanism across modules
 - **Category**: Reproducibility
@@ -267,10 +287,12 @@ Audit date: 2026-10-10. 31 confirmed defects. All were verified directly against
 
 ## Severity summary
 
+33 defects total (31 from the audit cycle + 2 newly discovered during the 2026-10-10 fix session: DEF-032, DEF-033). 2 are now resolved (DEF-014, DEF-032).
+
 | Severity | Count | IDs |
 |---|---|---|
-| Critical | 4 | DEF-006, DEF-014, DEF-018/019 (paired, Goal-C-scoped), DEF-028 |
-| High | 1 | DEF-001 |
+| Critical | 5 | DEF-006, DEF-014 (**resolved**), DEF-018/019 (paired, Goal-C-scoped), DEF-028, DEF-032 (**resolved**) |
+| High | 2 | DEF-001, DEF-033 |
 | Medium-High | 1 | DEF-004 |
 | Medium | 10 | DEF-002, DEF-007, DEF-010, DEF-011, DEF-012, DEF-020, DEF-022, DEF-025, DEF-031, (DEF-005 borderline Medium) |
 | Low-Medium | 4 | DEF-003, DEF-005, DEF-024, DEF-026 |
@@ -278,5 +300,7 @@ Audit date: 2026-10-10. 31 confirmed defects. All were verified directly against
 | Informational | 1 | DEF-009 (cross-listed) |
 
 **Note on DEF-018/DEF-019**: these are "critical" only relative to Goal C; they do not block Goals A or B and are expected to be formally cut rather than fixed, per the Phase 6 decision rule in `deadline_execution_plan.md`.
+
+**Resolved this session (2026-10-10, commit `a13cc95`)**: DEF-014 (results/reports/ now tracked in git) and DEF-032 (case-insensitive path drift fixed via case-only renames). Both were verified post-fix, not just assumed fixed.
 
 No duplicate defects were recorded under different IDs; where multiple features share one root cause (e.g., DEF-001 affecting ANNOT-004/005/006), this is noted via the "Downstream features affected" field rather than creating repeat entries.
