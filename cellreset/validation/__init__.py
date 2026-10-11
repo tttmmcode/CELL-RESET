@@ -17,6 +17,7 @@ on top.
 
 from __future__ import annotations
 
+from .cluster_selection import select_focal_cluster_by_malignant_resistance
 from .exceptions import ValidationError
 from .pipeline import run_validation_pipeline
 from .types import (
@@ -30,6 +31,7 @@ from .types import (
 
 __all__ = [
     "run_validation_pipeline",
+    "select_focal_cluster_by_malignant_resistance",
     "ValidationError",
     "ValidationConfig",
     "PseudobulkConfig",

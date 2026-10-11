@@ -90,3 +90,51 @@ reproducibility failure — the same root always produces the same pseudotime.
 202/202 passing. 174 tests existed before this rigor/trajectory work began; 28 were added
 across two sessions (15 validation, 7 trajectory, 4 cluster-comparison, 1 discovery.py
 regression, 1 report-summary regression) — 174 + 28 = 202.
+
+---
+
+## CORRECTION — 2026-10-10 (DEF-001 resistance-score averaging bug)
+
+**This report's "VIM removal" robustness claim above is partially superseded.** An audit on
+2026-10-10 found that `circularity.py`, `sensitivity.py`, and `validation/pipeline.py` each
+selected the "focal cluster" by averaging `resistance_score` over **all cells** in a cluster,
+not malignant cells only — the same bug `cellreset/annotation/discovery.py` had already fixed
+for its own `mean_resistance_score` statistic (commit `961b247`), but which was never
+propagated to these three sibling modules. The fix was applied to all three sites (new shared
+helper: `cellreset/validation/cluster_selection.py::select_focal_cluster_by_malignant_resistance`),
+with 10 new regression tests (227/227 total passing), and the full rigor/validation suite was
+re-run against real data; new output preserved separately at
+`results/reports/validation_postfix_2026-10-10/rigor_report.json` (this file,
+`rigor_report.json`, and `cluster5_vs_cluster7.json` are left unchanged as the historical
+pre-fix record).
+
+**What changed:**
+- **Cluster 7 remains the focal/top-ranked cluster in every module** (circularity, threshold
+  sensitivity, pseudobulk DE) — the fix did not change *which* cluster is identified as the
+  resistance-associated population. All pseudobulk DE gene counts are byte-identical
+  (635/731/107 significant genes), since the compared cell groups were unaffected. The
+  threshold-sensitivity enrichment-ratio range is also unchanged.
+- **The circularity (VIM-removal) verdict changed from `True` to `False`.** Under the
+  corrected malignant-only calculation, cluster 7's resistance-score rank is 1st under variants
+  A and B (VIM present in emt_plasticity) but drops to **3rd** under variants C and D (VIM
+  removed from emt_plasticity) — outside the top-2 cutoff this analysis uses to define
+  "survives." The all-cells (buggy) calculation had it ranking 2nd under C/D, which incorrectly
+  looked like a pass.
+
+**Corrected conclusion**: the claim above that cluster 7's resistance signal "survived every
+falsification test run against it (VIM removal, threshold perturbation, malignant-only
+restriction, leave-one-sample-out)" is **no longer accurate for the VIM-removal test
+specifically**. Malignant-only-filtered, VIM's contribution to the shared SCLC-Y/emt_plasticity
+panel overlap **does materially affect cluster 7's resistance-score ranking** once VIM is
+removed from the emt_plasticity component — this is the same underlying circularity concern the
+test was designed to catch, now correctly detected rather than masked by the averaging bug. This
+is consistent with, and reinforces, the already-known VIM-dependence of cluster 7's *subtype*
+ranking (SCLC-Y rank collapses from 1st to 10th under VIM removal, a separate finding from the
+2026-10-10 audit). Threshold-perturbation and leave-one-sample-out results are unaffected and
+remain valid as previously stated.
+
+**Practical effect on the project's claims**: cluster 7's resistance-score prioritization
+itself still holds (same cluster selected throughout), but the specific "robust to VIM removal"
+qualifier must be dropped or heavily caveated in any future report — present the corrected
+finding (fails the circularity check under C/D) explicitly rather than citing the superseded
+`True` result above.

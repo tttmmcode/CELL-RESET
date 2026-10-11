@@ -51,6 +51,7 @@ if TYPE_CHECKING:
     from anndata import AnnData
 
 from cellreset.annotation.marker_expression import score_genes_n_bins
+from .cluster_selection import select_focal_cluster_by_malignant_resistance
 from .exceptions import CircularityAnalysisError
 from .types import CircularityConfig
 
@@ -114,10 +115,19 @@ def run_circularity_analysis(
         raise CircularityAnalysisError(f"'{cluster_key}' not found in adata.obs.")
     if "resistance_score" not in adata.obs.columns:
         raise CircularityAnalysisError("adata.obs['resistance_score'] not found -- run Phase 3 annotation first.")
+    if "is_malignant" not in adata.obs.columns:
+        raise CircularityAnalysisError("adata.obs['is_malignant'] not found -- run Phase 3 annotation first.")
 
     clusters = sorted(adata.obs[cluster_key].astype(str).unique(), key=lambda c: int(c) if c.isdigit() else c)
-    focal_cluster = adata.obs.groupby(cluster_key, observed=True)["resistance_score"].mean().idxmax()
-    focal_cluster = str(focal_cluster)
+    # DEF-001 fix: focal_cluster must be the malignant-only mean (see
+    # cluster_selection.py). The per-variant per-cluster means built below
+    # (`by_cluster`) must ALSO be malignant-only for the same reason --
+    # this was the same bug, not a separate one, just with a larger
+    # surface area in this file than the single-line fix in
+    # sensitivity.py/pipeline.py, since every per-variant statistic here
+    # is derived from `by_cluster`, not independently re-computed.
+    focal_cluster = select_focal_cluster_by_malignant_resistance(adata, cluster_key)
+    is_malignant_mask = adata.obs["is_malignant"].to_numpy()
 
     per_variant: dict[str, Any] = {}
     resistance_rank_series: dict[str, pd.Series] = {}
@@ -132,7 +142,7 @@ def run_circularity_analysis(
             cluster_key: adata.obs[cluster_key].astype(str).to_numpy(),
             "resistance_score": resistance_composite,
             "sclc_y_score": sclc_y_score,
-        })
+        })[is_malignant_mask]
         by_cluster = tmp.groupby(cluster_key, observed=True)[["resistance_score", "sclc_y_score"]].mean()
 
         resistance_rank_series[variant_name] = by_cluster["resistance_score"].rank(ascending=False)

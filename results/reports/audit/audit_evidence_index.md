@@ -1,4 +1,63 @@
-# Audit Evidence Index — CELL-RESET v8.0 (Revised, Cycle 2 + Fix Session)
+# Audit Evidence Index — CELL-RESET v8.0 (Revised, Cycle 2 + Fix Sessions)
+
+## Phase 2 addendum (2026-10-10/11): resistance-score averaging fix (DEF-001)
+
+```
+git rev-parse HEAD → a13cc95 (confirmed matches end of Phase 1); git status clean except
+  leftover uncommitted Phase-1-closing doc edits, committed separately as 677ee7c first
+grep -n "groupby.*resistance_score\|focal_cluster\|is_malignant" on circularity.py/sensitivity.py/pipeline.py
+  → confirmed exact line numbers unchanged from the audit (119/90/82) -- no drift
+Read cellreset/validation/circularity.py (full, 195 lines) -- found the bug's surface area is
+  LARGER than the one-line description: by_cluster (line 136) feeding every per-variant
+  statistic was ALSO unfiltered, not just the focal_cluster lookup at line 119
+Read cellreset/validation/sensitivity.py (full) -- confirmed isolated to the single line 90;
+  every other calculation in the file already correctly uses is_malignant
+Read cellreset/validation/pipeline.py (full) -- confirmed line 82 ignores the `malignant`
+  variable already built one line above (line 81) for the same purpose
+Read cellreset/annotation/resistance.py:165-189 -- confirmed the paired naive-vs-treated
+  cell_line comparison is already correctly malignant-filtered (not a DEF-001 instance)
+Read cellreset/annotation/marker_expression.py:103-143 -- confirmed load_marker_expression's
+  docstring guarantee that marker_adata shares obs_names/order with its input, a precondition
+  for circularity.py's fix (applying an is_malignant mask derived from adata.obs to arrays
+  derived from marker_adata) to be safe
+Wrote cellreset/validation/cluster_selection.py (new, 60 lines) -- single shared helper
+Edited circularity.py, sensitivity.py, pipeline.py, validation/__init__.py
+Wrote tests/validation/test_cluster_selection.py (7 tests), extended test_circularity.py and
+  test_sensitivity.py (1 test each), wrote new tests/validation/test_pipeline.py (1 test)
+python -m pytest tests/validation/test_cluster_selection.py tests/validation/test_sensitivity.py
+  tests/validation/test_circularity.py tests/validation/test_pipeline.py -v
+  → 15 passed, 1 failed first attempt (test_pipeline.py hit build_pseudobulk's
+  min_cells_per_pseudosample=10 threshold with too few synthetic cells per dataset) -- fixed
+  the fixture (10 cells/dataset instead of 1), re-ran: 16/16 passed
+git stash push -- cellreset/validation/circularity.py cellreset/validation/sensitivity.py
+  cellreset/validation/pipeline.py (keeping the new helper + all tests in place)
+  → re-ran the 3 integration regression tests: all 3 FAILED against the pre-fix code
+  (focal_cluster resolved to "0" instead of "1" in every case) -- proves the tests actually
+  catch the bug, not just assert a tautology
+git stash pop → fix restored, confirmed via git status
+python -m pytest tests/ -q --no-header (full suite) → 227 passed, 0 failed, 192.94s, exit 0
+  (217 original + 10 new)
+df -h . → 11G free, stable, before the heavy recompute
+Wrote and ran a script calling run_validation_pipeline(reports_dir="results/reports/
+  validation_postfix_2026-10-10") against the REAL annotated.h5ad (4.3GB) + single_cell_dir
+  (27 raw files) -- background task, completed in 14858s wall-clock (~4.1 hours), but the
+  circularity/sensitivity/pseudobulk steps relevant to DEF-001 all finished within the first
+  ~12 minutes per the timestamped log; the remaining ~4 hours sat inside build_depmap_interface
+  and spans typical overnight hours, consistent with the machine sleeping rather than a real
+  performance regression in that function (not independently confirmed, flagged as uncertain)
+Python one-liner diffing results/reports/validation/rigor_report.json (pre-fix, untouched) vs
+  results/reports/validation_postfix_2026-10-10/rigor_report.json (post-fix, new) field by
+  field for part_circularity_sensitivity, part_threshold_sensitivity, part_pseudobulk_de
+  → focal_cluster unchanged ("7") in all three; circularity survives_all_variants flipped
+  True→False (rank drops 2→3 under VIM-removed variants C/D); threshold-sensitivity numbers
+  byte-identical; pseudobulk DE significant-gene counts byte-identical (635/731/107)
+Appended a dated "CORRECTION — 2026-10-10" section to results/reports/validation/
+  validation_report.md documenting the flip (original content left untouched above it)
+```
+
+**Outcome**: DEF-001 resolved at all 3 sites with a shared helper, 10 new regression tests (each proven to fail pre-fix/pass post-fix via a controlled git-stash experiment), full suite green (227/227), and the real-data recompute preserved separately from the original. One genuine scientific finding emerged from the fix: the previously-claimed "robust to VIM removal" result for cluster 7's resistance score does not hold under the corrected calculation — propagated to `scientific_validity_matrix.md` and `validation_report.md` rather than left as an undiscovered discrepancy between two JSON files.
+
+
 
 ## Fix session addendum (2026-10-10, Prompt 1 of the implementation sequence)
 

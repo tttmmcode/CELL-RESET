@@ -40,6 +40,7 @@ import numpy as np
 if TYPE_CHECKING:
     from anndata import AnnData
 
+from .cluster_selection import select_focal_cluster_by_malignant_resistance
 from .exceptions import SensitivityAnalysisError
 from .types import SensitivityConfig
 
@@ -87,7 +88,9 @@ def sweep_resistance_percentile(adata: "AnnData", config: SensitivityConfig, bas
     score = adata.obs["resistance_score"].to_numpy()
     malignant_scores = score[is_malignant]
 
-    focal_cluster = str(adata.obs.groupby(config.focal_cluster_key, observed=True)["resistance_score"].mean().idxmax())
+    # DEF-001 fix: must be the malignant-only mean, not adata.obs.groupby(...)
+    # over all cells -- see cluster_selection.py's docstring for why.
+    focal_cluster = select_focal_cluster_by_malignant_resistance(adata, config.focal_cluster_key)
     cohort_malignant_fraction = float((cluster[is_malignant] == focal_cluster).mean())
 
     results = []

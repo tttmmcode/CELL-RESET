@@ -34,6 +34,7 @@ from cellreset.constants import ANNOTATED_DIR, PROCESSED_DIR, RESULTS_DIR, SINGL
 from cellreset.annotation.marker_expression import load_marker_expression
 from cellreset.annotation.types import ALL_MARKER_GENES
 
+from .cluster_selection import select_focal_cluster_by_malignant_resistance
 from .exceptions import ValidationError
 from .types import ValidationConfig
 from .pseudobulk import build_pseudobulk, run_pseudobulk_de
@@ -79,7 +80,12 @@ def _run_pseudobulk_suite(adata: "ad.AnnData", config: ValidationConfig) -> dict
     """Runs the pseudobulk comparisons the audit specifically asked for."""
 
     malignant = _minimal_adata_for_pseudobulk(adata, adata.obs["is_malignant"].to_numpy())
-    focal_cluster = str(adata.obs.groupby("leiden", observed=True)["resistance_score"].mean().idxmax())
+    # DEF-001 fix: must be the malignant-only mean -- this focal_cluster
+    # choice drives the headline cluster{focal_cluster}_vs_other_malignant
+    # pseudobulk DE comparison below, so an all-cells-biased selection
+    # here would be the highest-impact instance of this bug. See
+    # cluster_selection.py's docstring for the full rationale.
+    focal_cluster = select_focal_cluster_by_malignant_resistance(adata, "leiden")
     root_candidate_cluster = str(adata.obs["leiden"].value_counts().idxmax())  # largest cluster, see trajectory module for root justification
 
     comparisons: dict[str, Any] = {}

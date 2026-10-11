@@ -10,8 +10,8 @@ Status vocabulary used throughout: `NOT_INSPECTED`, `NOT_STARTED`, `IN_PROGRESS`
 |---|---|---|---|---:|---:|---:|
 | [Data ingestion](#data-ingestion-data) | DATA | A | 7 | 2 | 0 | 5 |
 | [Preprocessing & integration](#preprocessing--integration-prep) | PREP | A | 5 | 4 | 0 | 1 |
-| [Cell annotation & candidate states](#cell-annotation--candidate-states-annot) | ANNOT | A | 10 | 4 | 0 | 6 |
-| [Statistical analysis / validation layer](#statistical-analysis--validation-layer-stat) | STAT | A | 7 | 2 | 0 | 5 |
+| [Cell annotation & candidate states](#cell-annotation--candidate-states-annot) | ANNOT | A | 10 | 7 | 0 | 3 |
+| [Statistical analysis / validation layer](#statistical-analysis--validation-layer-stat) | STAT | A | 7 | 4 | 0 | 3 |
 | [Trajectory analysis](#trajectory-analysis-traj) | TRAJ | A | 6 | 4 | 1 | 1 |
 | [GRN inference](#grn-inference-grn) | GRN | B | 10 | 3 | 0 | 7 |
 | [Regulator validation](#regulator-validation-reg) | REG | B | 6 | 2 | 0 | 4 |
@@ -19,9 +19,11 @@ Status vocabulary used throughout: `NOT_INSPECTED`, `NOT_STARTED`, `IN_PROGRESS`
 | [Reproducibility & infra](#reproducibility--infra-repro) | REPRO | — | 10 | 2 | 0 | 8 |
 | [Scientific reporting](#scientific-reporting-doc) | DOC | A/B/C | 6 | 1 | 0 | 5 |
 | [Packaging & delivery](#packaging--delivery-pkg) | PKG | A/B/C | 4 | 0 | 0 | 4 |
-| **Total** | | | **77** | **24** | **4** | **49** |
+| **Total** | | | **77** | **29** | **4** | **44** |
 
 *Updated 2026-10-10 (same day, post-audit fix session): REPRO-001 and the newly-discovered REPRO-009 are now `COMPLETE_VERIFIED` (commit `a13cc95`); REPRO-010 (git-history cleanup decision) was added, `BLOCKED` pending human authorization. Total feature count rose from 75 to 77.*
+
+*Updated 2026-10-10/11 (Phase 2 — resistance-score bug fix): ANNOT-004, ANNOT-005, ANNOT-006, STAT-002, STAT-003 are now `COMPLETE_VERIFIED` (DEF-001 resolved). Focal-cluster identity (cluster 7) unchanged throughout; the VIM-removal circularity verdict flipped from `True` to `False` — a real finding, documented in `defect_register.md` and appended as a dated correction to `results/reports/validation/validation_report.md`.*
 
 The "Remaining" column collapses `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED_UNVERIFIED`, `BLOCKED`, and `FAILED` into one count for this index; `feature_registry.csv` carries the exact status of every individual feature — use that file, not this table, when the distinction between e.g. "FAILED" (a known, fixable defect) and "NOT_STARTED" (no work begun) matters.
 
@@ -58,9 +60,9 @@ Phase 3. Goal A. 10 features. Core findings (clustering, malignant calling, Clus
 - [x] **ANNOT-001** Leiden clustering (10 @ res 0.8) — `COMPLETE_VERIFIED`
 - [x] **ANNOT-002** Malignant cell identification — `COMPLETE_VERIFIED`
 - [x] **ANNOT-003** Resistance score (malignant-only, bug-fixed in `discovery.py`) — `COMPLETE_VERIFIED`
-- [ ] **ANNOT-004** Propagate fix to `circularity.py` — `FAILED` (DEF-001) — **P0, critical path**
-- [ ] **ANNOT-005** Propagate fix to `sensitivity.py` — `FAILED` (DEF-001) — **P0, critical path**
-- [ ] **ANNOT-006** Propagate fix to `validation/pipeline.py` pseudobulk focal-cluster selection — `FAILED` (DEF-001, highest-impact instance) — **P0, critical path**
+- [x] **ANNOT-004** Propagate fix to `circularity.py` — `COMPLETE_VERIFIED` (DEF-001 resolved 2026-10-10; focal cluster unchanged, but the VIM-removal circularity verdict flipped True→False — a real, documented finding, not a regression)
+- [x] **ANNOT-005** Propagate fix to `sensitivity.py` — `COMPLETE_VERIFIED` (DEF-001 resolved; all numbers unchanged post-fix)
+- [x] **ANNOT-006** Propagate fix to `validation/pipeline.py` pseudobulk focal-cluster selection — `COMPLETE_VERIFIED` (DEF-001 resolved; pseudobulk DE results byte-identical post-fix)
 - [x] **ANNOT-007** Cluster 7 vs. 5 comparison — `COMPLETE_VERIFIED`
 - [ ] **ANNOT-008** Reconcile VIM-removal subtype-rank instability — `FAILED` (DEF-002)
 - [ ] **ANNOT-009** Reconcile `priority_score` vs. headline narrative — `FAILED` (DEF-004)
@@ -71,8 +73,8 @@ Phase 3. Goal A. 10 features. Core findings (clustering, malignant calling, Clus
 Cross-cutting with Phase 3. Goal A. 7 features.
 
 - [x] **STAT-001** Pseudobulk DE infrastructure (pydeseq2) — `COMPLETE_VERIFIED`
-- [ ] **STAT-002** VIM-removal circularity test — `IMPLEMENTED_UNVERIFIED`, blocked on ANNOT-004
-- [ ] **STAT-003** Threshold-perturbation sweep — `IMPLEMENTED_UNVERIFIED`, blocked on ANNOT-005
+- [x] **STAT-002** VIM-removal circularity test — `COMPLETE_VERIFIED` (re-run post-fix; verdict changed True→False, see ANNOT-004)
+- [x] **STAT-003** Threshold-perturbation sweep — `COMPLETE_VERIFIED` (re-run post-fix; numbers unchanged)
 - [x] **STAT-004** Leave-one-sample-out sensitivity — `COMPLETE_VERIFIED` (correctly malignant-filtered; reporting-language fix only, DEF-003)
 - [ ] **STAT-005** Harden silent broad except in `cluster_comparison.py` — `NOT_STARTED` (DEF-025)
 - [ ] **STAT-006** Harden silent fallback in duplicate-detection — `NOT_STARTED` (DEF-026)
