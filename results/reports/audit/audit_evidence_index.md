@@ -221,3 +221,18 @@ python -m pytest tests/ -q                                # 303 passed, 0 failed
 - Found and corrected a genuine stale claim: `phase4_candidate_evidence_table.csv`'s ASCL1 row said "not in pruned top-30," contradicted directly by Phase 4A's own `phase4_confounder_results.json::baseline_top_30` (ASCL1 at rank 7) generated the same session — corrected with a dated addendum, not a silent edit.
 - GRN-011's dominant-dataset-excluded ranking comparison (top-30 ρ=0.566, HES6 12→18, YBX1 4→13, ASCL1 7→30) was computed directly from the real refit output (`grn_network_edges_dominant_dataset_excluded.csv`), re-pruned with the same K=20 as every other comparison this project has made, not simulated or asserted.
 - Found and fixed a pre-existing checkbox/status-label mismatch in `master_completion_checklist.md` (TRAJ-006 labeled `CUT_FROM_SCOPE` but checkbox unchecked) via the same direct-recount discipline used 2026-10-11; corrected the Total row from a stale 34/40 (itself already wrong before this session) to a verified 35/4/39 (=78).
+
+## Phase 5 completion (2026-10-12): REG-004, REG-005, Phase 6 gate (PERT-001)
+
+Commands/evidence actually run this session:
+
+```
+python scripts/run_reg004_reg005_scoring.py   # real top-30, no refit (rankings rebuilt from already-saved CSVs)
+python -m pytest tests/grn/ -q                 # 121 passed (91 prior + 16 REG-004 + 14 REG-005)
+```
+
+- REG-004's discovery-tier evidence was sourced from `grn_pruning_report_2026-10-11.json`'s DEF-034-fixed rescoring, NOT the stale `candidate_analysis.json` (confirmed directly: `candidate_analysis.json`'s FOS entry still shows the pre-fix 160/160/160 DE/trajectory/n_targets pattern that DEF-034 describes; the pruning report's FOS entry shows the corrected, discriminating 15/32/126).
+- All stability/sensitivity rankings used by REG-004 (seed, cell-cycle-exclusion, dominant-dataset-exclusion) were recomputed fresh for the FULL top-30 directly from already-saved CSVs (`grn_network_edges.csv`, `_seed1.csv`, `_dominant_dataset_excluded.csv`) using the same already-tested `exclude_targets`/`prune_top_k_per_target`/`full_regulator_ranking` functions — no new model fit was run; the prior session's named-candidate-only comparisons (7-12 genes) are superseded for REG-004's purposes by this full-30 recomputation, not replaced in their own original reports.
+- REG-005's rule was applied by the script, not hand-computed; its per-clause JSON output was then independently spot-checked by hand for HES6/FOS/YBX1/ASCL1/KLF6/SOX4/ZNF706/INSM1 against the raw DepMap/stability numbers before being trusted.
+- A numeric error was caught and corrected during report drafting: an initial hand-estimate of "18 of 30 candidates composition-sensitive" was verified against the actual CSV and found to be wrong (actual: 22/30) — corrected before the final report was written, not left in.
+- PERT-001's NO-GO decision is a direct, literal application of `deadline_execution_plan.md`'s own pre-existing 5-condition rule to REG-005's actual output — not a new rule invented for this session.

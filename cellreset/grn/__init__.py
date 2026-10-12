@@ -28,6 +28,10 @@ from .depmap_subtype_check import (
 from .grn011_confounders import (
     categorical_composition_chisquare, dataset_composition, regulator_depth_correlation,
 )
+from .reg004_scoring import score_candidates_full_evidence
+from .reg005_decision_rule import (
+    DOES_NOT_MEET, INSUFFICIENT_EVIDENCE, MEETS_CRITERIA, apply_minimum_evidence_rule, apply_rule_to_candidate_list,
+)
 
 __all__ = [
     "GRNError", "GRNConfig", "PruningError", "PruningConfig", "DepMapSubtypeCheckError",
@@ -37,4 +41,7 @@ __all__ = [
     "score_cell_line_subtypes", "compare_subtype_distributions", "exact_multinomial_gof_pvalue",
     "MIN_RELIABLE_EXPECTED_COUNT",
     "categorical_composition_chisquare", "dataset_composition", "regulator_depth_correlation",
+    "score_candidates_full_evidence",
+    "apply_minimum_evidence_rule", "apply_rule_to_candidate_list",
+    "MEETS_CRITERIA", "DOES_NOT_MEET", "INSUFFICIENT_EVIDENCE",
 ]

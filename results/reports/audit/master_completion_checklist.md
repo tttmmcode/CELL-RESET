@@ -14,12 +14,12 @@ Status vocabulary used throughout: `NOT_INSPECTED`, `NOT_STARTED`, `IN_PROGRESS`
 | [Statistical analysis / validation layer](#statistical-analysis--validation-layer-stat) | STAT | A | 7 | 4 | 0 | 3 |
 | [Trajectory analysis](#trajectory-analysis-traj) | TRAJ | A | 6 | 4 | 1 | 1 |
 | [GRN inference](#grn-inference-grn) | GRN | B | 11 | 8 | 0 | 3 |
-| [Regulator validation](#regulator-validation-reg) | REG | B | 6 | 3 | 0 | 3 |
-| [Computational reprogramming (Goal C)](#computational-reprogramming-goal-c-pert) | PERT | C | 6 | 0 | 3 | 3 |
+| [Regulator validation](#regulator-validation-reg) | REG | B | 6 | 5 | 0 | 1 |
+| [Computational reprogramming (Goal C)](#computational-reprogramming-goal-c-pert) | PERT | C | 6 | 1 | 3 | 2 |
 | [Reproducibility & infra](#reproducibility--infra-repro) | REPRO | — | 10 | 2 | 0 | 8 |
 | [Scientific reporting](#scientific-reporting-doc) | DOC | A/B/C | 6 | 1 | 0 | 5 |
 | [Packaging & delivery](#packaging--delivery-pkg) | PKG | A/B/C | 4 | 0 | 0 | 4 |
-| **Total** | | | **78** | **35** | **4** | **39** |
+| **Total** | | | **78** | **38** | **4** | **36** |
 
 *Updated 2026-10-10 (same day, post-audit fix session): REPRO-001 and the newly-discovered REPRO-009 are now `COMPLETE_VERIFIED` (commit `a13cc95`); REPRO-010 (git-history cleanup decision) was added, `BLOCKED` pending human authorization. Total feature count rose from 75 to 77.*
 
@@ -33,9 +33,11 @@ Status vocabulary used throughout: `NOT_INSPECTED`, `NOT_STARTED`, `IN_PROGRESS`
 
 *Updated 2026-10-12 (GRN-011 + independent Phase 4 re-review): GRN-011 is now `COMPLETE_VERIFIED` — cell-cycle target-exclusion shows zero sensitivity, depth/complexity residual correlation flags HES6/FOS/KLF6/YBX1 (characterization only), and a genuine bounded refit excluding the GRN scope's single dominant sample (29.1% of cells) found a **major** rank-sensitivity result (top-30 Spearman rho=0.566, below the 0.7 threshold; HES6 12→18, YBX1 4→13, ASCL1 7→30). No input gap remains before REG-004/REG-005. Independent re-review of Phase 4 also caught and fixed two real issues, both corrected with dated addenda rather than silent edits: (1) REG-003's chi-square test had 3/4 expected cell counts below the standard reliability threshold — an exact Monte Carlo test was added and confirms the original finding (exact p=0.0074 vs. the original asymptotic p=0.0049); (2) `phase4_candidate_evidence_table.csv`'s ASCL1 row incorrectly stated "not in pruned top-30" when ASCL1 is actually rank 7, contradicted by Phase 4A's own same-session output — corrected. This update's direct recount (same discipline as 2026-10-11's) found one more pre-existing bookkeeping drift, independent of this session's own changes: **TRAJ-006's checkbox was `[ ]` despite its own status label reading `CUT_FROM_SCOPE`** (every other `CUT_FROM_SCOPE` line uses `[x]`) — fixed for internal consistency; this did not change the Total row's Cut-from-scope count (already correctly 4, counting by status label, not checkbox glyph) but did change the raw `[x]` grep count from 38 to 39, now matching Complete(35)+Cut(4)=39 exactly. Total Complete=35/78, Cut=4, Remaining=39 (35+4+39=78); the GRN subsystem row moves from 7/4 to 8/3 complete/remaining.*
 
+*Updated 2026-10-12 (REG-004, REG-005, PERT-001 — Phase 5 completion and Phase 6 gate): REG-004 and REG-005 implemented, tested (16+14 tests), and run against the real pruned-network top-30. **REG-005's literal, pre-committed rule finds 0/30 candidates `MEETS_DISCOVERY_STAGE_CRITERIA`** — HES6 fails on exactly one clause (the new, mandatory dominant-dataset-composition-sensitivity clause, rank 12→18); FOS/KLF6 fail on exactly one (pre-existing dissociation-stress-panel membership). See `results/reports/phase5_grn011_2026-10-12/reg004_reg005_candidate_report.md`. PERT-001 (the Phase 6 gate decision) is now also `COMPLETE_VERIFIED`: **decision is NO-GO** — the project's own literal 5-condition rule fails on two conditions (Goal B credible evidence per REG-005's result, and perturbation data/method availability, unchanged). No Phase 6 implementation was performed. Direct recount: Total Complete=38/78, Cut=4, Remaining=36 (38+4+36=78); REG moves from 3/3 to 5/1 complete/remaining; PERT moves from 0/3 to 1/2 complete/remaining.*
+
 The "Remaining" column collapses `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED_UNVERIFIED`, `BLOCKED`, and `FAILED` into one count for this index; `feature_registry.csv` carries the exact status of every individual feature — use that file, not this table, when the distinction between e.g. "FAILED" (a known, fixable defect) and "NOT_STARTED" (no work begun) matters.
 
-**Denominator note** (figures updated 2026-10-12 via direct recount; see the addendum above — the original "22/75" text here had gone stale across several completed sessions): **35/78 `COMPLETE_VERIFIED`** (45%) counts *features*, not effort or lines of code, and treats Goal-C features that are formally `CUT_FROM_SCOPE` as closed-but-not-complete (they are intentionally excluded, not finished). If the 4 `CUT_FROM_SCOPE` features (3 PERT + 1 TRAJ) and the FAILED-but-cheap cosmetic fixes are set aside, the ratio of Goal A+B features that are either complete or on a documented ≤1-week fix path is considerably higher — but that is a different, softer denominator and is reported separately in `remaining_work_estimate.md`, not conflated with this count.
+**Denominator note** (figures updated 2026-10-12 via direct recount, twice this day — see both addenda above): **38/78 `COMPLETE_VERIFIED`** (49%) counts *features*, not effort or lines of code, and treats Goal-C features that are formally `CUT_FROM_SCOPE` as closed-but-not-complete (they are intentionally excluded, not finished). If the 4 `CUT_FROM_SCOPE` features (3 PERT + 1 TRAJ) and the FAILED-but-cheap cosmetic fixes are set aside, the ratio of Goal A+B features that are either complete or on a documented ≤1-week fix path is considerably higher — but that is a different, softer denominator and is reported separately in `remaining_work_estimate.md`, not conflated with this count.
 
 ---
 
@@ -122,15 +124,15 @@ Phase 5/6a. Goal B. 6 features.
 - [x] **REG-001** DepMap SCLC line identification (77 lines, exact-match) — `COMPLETE_VERIFIED`
 - [x] **REG-002** DepMap CRISPR essentiality test (HES6/KLF6 significant, ASCL1 negative) — `COMPLETE_VERIFIED`
 - [x] **REG-003** Cross-reference DepMap subtypes vs. PDX cohort subtypes — `COMPLETE_VERIFIED` (2026-10-11). Finding: NOT representative (χ²=12.87, p=0.0049) — the 26 CRISPR-tested lines are enriched for SCLC-N/Y, under-represent the cohort's dominant SCLC-A
-- [ ] **REG-004** Non-circular candidate-vs-marker distinction, applied to pruned network — `IMPLEMENTED_UNVERIFIED`; GRN-004, GRN-007, GRN-008, and GRN-011 all now complete — no input gap remains; applying the 3-tier framework to the full candidate list is Phase 5 implementation work, not started
-- [ ] **REG-005** Minimum-evidence rule for naming a "master regulator" — `NOT_STARTED`; GRN-007, GRN-008, GRN-011, and REG-003 all now satisfied as inputs (no remaining blocker) — writing and applying the rule itself is Phase 5 implementation work, not started
+- [x] **REG-004** Non-circular candidate-vs-marker distinction, applied to pruned network — `COMPLETE_VERIFIED` (2026-10-12). `cellreset/grn/reg004_scoring.py`, 16 tests, applies the existing discovery/validation/stability 3-tier design to the full pruned-network top-30, sourced from the DEF-034-fixed rescoring (not the stale `candidate_analysis.json`). Stability kept as 3 separate named axes (seed/cell-cycle/dominant-dataset-composition), never merged
+- [x] **REG-005** Minimum-evidence rule for naming a "master regulator" — `COMPLETE_VERIFIED` (2026-10-12). `cellreset/grn/reg005_decision_rule.py`, 14 tests (incl. a direct test that seed-stability cannot override the composition-sensitivity clause). Applied to the real top-30: **0/30 `MEETS_DISCOVERY_STAGE_CRITERIA`** — HES6 fails on exactly one clause (new composition-sensitivity), FOS/KLF6 fail on exactly one (pre-existing stress-confound). See `reg004_reg005_candidate_report.md`
 - [ ] **REG-006** DepMap provenance doc (cross-link to DATA-005) — `NOT_STARTED`
 
 ## Computational reprogramming (Goal C) (PERT)
 
 Phase 6. Goal C — conditional. 6 features. **This subsystem does not exist as code today** and is the project's primary cuttable scope.
 
-- [ ] **PERT-001** Formal Phase 6 go/no-go decision — `NOT_STARTED` — **P0, decision gate, 2026-11-09**
+- [x] **PERT-001** Formal Phase 6 go/no-go decision — `COMPLETE_VERIFIED` (2026-10-12). **Decision: NO-GO.** The literal 5-condition rule (`deadline_execution_plan.md` lines 130-139) applied as written: condition 2 (Goal B credible evidence, per REG-005's own rule) is FALSE (0/30 candidates pass); condition 3 (perturbation data/method available) remains FALSE (no LINCS/CMap data, none acquired this session). See `results/reports/phase5_grn011_2026-10-12/phase6_gate_assessment.md`. No Phase 6 implementation performed
 - [ ] **PERT-002** Resistant-vs-reference signature definition — `NOT_STARTED`, contingent on PERT-001
 - [ ] **PERT-003** Computational reversal/distance score — `NOT_STARTED`, contingent on PERT-002
 - [x] **PERT-004** LINCS/CMap data acquisition — `CUT_FROM_SCOPE` (DEF-019; disk constraint + no authorization)

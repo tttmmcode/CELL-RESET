@@ -1,0 +1,4109 @@
+{
+  "executed_at_utc": "2026-10-12T16:31:04.010977+00:00",
+  "top_n": 30,
+  "discovery_source": "results/reports/grn/grn_pruning_report_2026-10-11.json::rescored_candidates_pruned_network_def034_fixed",
+  "validation_source": "results/reports/grn/candidate_analysis.json::depmap_validation.per_gene",
+  "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition.",
+  "reg004_full_evidence": [
+    {
+      "regulator": "FOS",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 126,
+          "summed_importance": 1.18852718467722,
+          "rank_by_network_centrality": 1
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 15,
+          "targets_overlapping_de_hits": [
+            "DHX57",
+            "EMP1",
+            "EMP3",
+            "H3F3C",
+            "HIST1H4E",
+            "HIST3H2A",
+            "HLA-DMA",
+            "LDLR",
+            "LGALS3",
+            "MAFF"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 32,
+          "targets_overlapping_trajectory_genes": [
+            "ATAD5",
+            "BTG3",
+            "CCDC150",
+            "CCHCR1",
+            "CHAF1A",
+            "CHEK1",
+            "COX6B1",
+            "DTL",
+            "EZH2",
+            "FEN1"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": true,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.005346599653769957,
+        "significant_after_fdr_correction": true,
+        "sclc_selectively_essential_direction": true,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 1,
+          "variant_rank": 1,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 1,
+          "variant_rank": 1,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 1,
+          "variant_rank": 2,
+          "delta": 1,
+          "material_change": false,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": -0.3067086120399029,
+            "residually_depth_associated": true
+          },
+          "complexity": {
+            "spearman_rho": 0.31654983032961287,
+            "residually_depth_associated": true
+          }
+        },
+        "flagged": true,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "JUNB",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 125,
+          "summed_importance": 1.0720589530756715,
+          "rank_by_network_centrality": 2
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 16,
+          "targets_overlapping_de_hits": [
+            "DHX57",
+            "EMP1",
+            "EMP3",
+            "H3F3C",
+            "HIST3H2A",
+            "HLA-DMA",
+            "LDLR",
+            "LGALS3",
+            "MAFF",
+            "NEK11"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 30,
+          "targets_overlapping_trajectory_genes": [
+            "BTG3",
+            "CCHCR1",
+            "CHAF1A",
+            "CHEK1",
+            "COX6B1",
+            "DTL",
+            "EZH2",
+            "FEN1",
+            "PFDN5",
+            "POLD3"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": true,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.9944309773153998,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": false,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 2,
+          "variant_rank": 2,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 2,
+          "variant_rank": 2,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 2,
+          "variant_rank": 4,
+          "delta": 2,
+          "material_change": false,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": -0.19727006586997273,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": 0.22310543344831998,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "JUN",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 125,
+          "summed_importance": 1.0382069097566806,
+          "rank_by_network_centrality": 3
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 17,
+          "targets_overlapping_de_hits": [
+            "BLVRB",
+            "DHX57",
+            "EMP3",
+            "H3F3C",
+            "HIST1H2AL",
+            "HIST3H2A",
+            "HLA-DMA",
+            "LDLR",
+            "LGALS3",
+            "MAFF"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 33,
+          "targets_overlapping_trajectory_genes": [
+            "ATAD5",
+            "BTG3",
+            "CCDC150",
+            "CCHCR1",
+            "CHAF1A",
+            "CHEK1",
+            "COX6B1",
+            "DTL",
+            "EZH2",
+            "FEN1"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": true,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.2910093994266195,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": true,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 3,
+          "variant_rank": 3,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 3,
+          "variant_rank": 3,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 3,
+          "variant_rank": 3,
+          "delta": 0,
+          "material_change": false,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": -0.08306768890818189,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": 0.1560121424555866,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "YBX1",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 133,
+          "summed_importance": 0.9307190911472516,
+          "rank_by_network_centrality": 4
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 18,
+          "targets_overlapping_de_hits": [
+            "B4GALNT4",
+            "BLVRB",
+            "EMP3",
+            "FASTKD2",
+            "HIST1H4E",
+            "HIST3H2A",
+            "HLA-DMA",
+            "IFI27",
+            "LDLR",
+            "LGALS3"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 35,
+          "targets_overlapping_trajectory_genes": [
+            "ATAD5",
+            "BRIP1",
+            "BTG3",
+            "CCDC150",
+            "CCHCR1",
+            "CHAF1A",
+            "CHEK1",
+            "COX6B1",
+            "DTL",
+            "EZH2"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.13223529155078462,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": true,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 4,
+          "variant_rank": 4,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 4,
+          "variant_rank": 4,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 4,
+          "variant_rank": 13,
+          "delta": 9,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.2926756252459338,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": -0.3178617106542294,
+            "residually_depth_associated": true
+          }
+        },
+        "flagged": true,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "SOX4",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 124,
+          "summed_importance": 0.8298418949889804,
+          "rank_by_network_centrality": 5
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 18,
+          "targets_overlapping_de_hits": [
+            "B4GALNT4",
+            "DHX57",
+            "EMP1",
+            "EMP3",
+            "H3F3C",
+            "HIST3H2A",
+            "HLA-DMA",
+            "LDLR",
+            "LGALS3",
+            "MAFF"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 32,
+          "targets_overlapping_trajectory_genes": [
+            "ATAD5",
+            "BTG3",
+            "CCDC150",
+            "CCHCR1",
+            "CHAF1A",
+            "COX6B1",
+            "DARS2",
+            "DTL",
+            "EZH2",
+            "FEN1"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.8020043353063625,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": true,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 5,
+          "variant_rank": 5,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 5,
+          "variant_rank": 5,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 5,
+          "variant_rank": 33,
+          "delta": 28,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": -0.02981917610476202,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": 0.09297611718605647,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "SOX11",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 113,
+          "summed_importance": 0.7607887468141294,
+          "rank_by_network_centrality": 6
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 9,
+          "targets_overlapping_de_hits": [
+            "EMP1",
+            "EMP3",
+            "HIST3H2A",
+            "LGALS3",
+            "MAFF",
+            "S100A4",
+            "SOCS3",
+            "TRPS1",
+            "ZNF675"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 28,
+          "targets_overlapping_trajectory_genes": [
+            "ATAD5",
+            "BTG3",
+            "CHAF1A",
+            "CHEK1",
+            "COX6B1",
+            "DTL",
+            "EZH2",
+            "FEN1",
+            "PFDN5",
+            "POLD3"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.8357894740501952,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": false,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 6,
+          "variant_rank": 6,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 6,
+          "variant_rank": 6,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 6,
+          "variant_rank": 174,
+          "delta": 168,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": -0.0926842647372827,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": 0.15101924778484652,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "ASCL1",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 112,
+          "summed_importance": 0.6888351627169311,
+          "rank_by_network_centrality": 7
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 15,
+          "targets_overlapping_de_hits": [
+            "B4GALNT4",
+            "EMP1",
+            "EMP3",
+            "H3F3C",
+            "HIST1H4E",
+            "LDLR",
+            "LGALS3",
+            "MAFF",
+            "MEF2C",
+            "NEK11"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 29,
+          "targets_overlapping_trajectory_genes": [
+            "ATAD5",
+            "BTG3",
+            "CCHCR1",
+            "CHAF1A",
+            "CHEK1",
+            "COX6B1",
+            "DARS2",
+            "DTL",
+            "EZH2",
+            "FEN1"
+          ]
+        },
+        "is_named_sclc_priority_tf": true
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.6729051260529455,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": true,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 7,
+          "variant_rank": 7,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 7,
+          "variant_rank": 7,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 7,
+          "variant_rank": 30,
+          "delta": 23,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.09657374207844467,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": -0.033124274500646214,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "HMGN3",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 101,
+          "summed_importance": 0.5882765641607995,
+          "rank_by_network_centrality": 8
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 10,
+          "targets_overlapping_de_hits": [
+            "DHX57",
+            "EMP1",
+            "EMP3",
+            "H3F3C",
+            "LGALS3",
+            "MAFF",
+            "S100A4",
+            "TRPS1",
+            "ZEB2",
+            "ZNF675"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 26,
+          "targets_overlapping_trajectory_genes": [
+            "BRCA2",
+            "BTG3",
+            "CCHCR1",
+            "COX6B1",
+            "FEN1",
+            "PFDN5",
+            "POLD3",
+            "RPL12",
+            "RPL30",
+            "RPL38"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.9571691674653301,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": false,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 8,
+          "variant_rank": 8,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 8,
+          "variant_rank": 8,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 8,
+          "variant_rank": 69,
+          "delta": 61,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.18546688715840431,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": -0.1514091553164262,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "EGR1",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 78,
+          "summed_importance": 0.5498727557974749,
+          "rank_by_network_centrality": 9
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 7,
+          "targets_overlapping_de_hits": [
+            "B4GALNT4",
+            "EMP1",
+            "LGALS3",
+            "MAFF",
+            "S100A4",
+            "SOCS3",
+            "ZEB2"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 18,
+          "targets_overlapping_trajectory_genes": [
+            "CCHCR1",
+            "COX6B1",
+            "DTL",
+            "NFATC2IP",
+            "PFDN5",
+            "RPL12",
+            "RPL30",
+            "RPL38",
+            "RPL8",
+            "RPS11"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": true,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.9944309773153998,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": false,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 9,
+          "variant_rank": 9,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 9,
+          "variant_rank": 9,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 9,
+          "variant_rank": 7,
+          "delta": -2,
+          "material_change": false,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.10996718641302063,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": -0.07924294005776311,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "ATF3",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 72,
+          "summed_importance": 0.537903797882041,
+          "rank_by_network_centrality": 10
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 8,
+          "targets_overlapping_de_hits": [
+            "B4GALNT4",
+            "DHX57",
+            "EMP3",
+            "H3F3C",
+            "LDLR",
+            "MAFF",
+            "S100A4",
+            "SNAI1"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 18,
+          "targets_overlapping_trajectory_genes": [
+            "ATAD5",
+            "CCHCR1",
+            "CHEK1",
+            "COX6B1",
+            "DTL",
+            "PFDN5",
+            "RPL30",
+            "RPL38",
+            "RPL39",
+            "RPS15"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": true,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.9944309773153998,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": false,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 10,
+          "variant_rank": 11,
+          "delta": 1,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 10,
+          "variant_rank": 10,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 10,
+          "variant_rank": 5,
+          "delta": -5,
+          "material_change": false,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.24337318652835438,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": -0.20424400608862206,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "ZNF90",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 44,
+          "summed_importance": 0.5061643526613389,
+          "rank_by_network_centrality": 11
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 12,
+          "targets_overlapping_de_hits": [
+            "BLVRB",
+            "CCL5",
+            "EMP3",
+            "H3F3C",
+            "HIST1H2AL",
+            "HIST3H2A",
+            "HLA-DMA",
+            "LGALS3",
+            "MEF2C",
+            "S100A4"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 4,
+          "targets_overlapping_trajectory_genes": [
+            "RPL6",
+            "RPS11",
+            "RPS25",
+            "RPS3A"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.9571691674653301,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": false,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 11,
+          "variant_rank": 10,
+          "delta": -1,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 11,
+          "variant_rank": 11,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 11,
+          "variant_rank": 1,
+          "delta": -10,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.18136179097131672,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": -0.2343731496660603,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "HES6",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 78,
+          "summed_importance": 0.4424927878341853,
+          "rank_by_network_centrality": 12
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 7,
+          "targets_overlapping_de_hits": [
+            "B4GALNT4",
+            "EMP1",
+            "FASTKD2",
+            "HIST3H2A",
+            "LGALS3",
+            "MAFF",
+            "S100A4"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 20,
+          "targets_overlapping_trajectory_genes": [
+            "CCHCR1",
+            "CHAF1A",
+            "COX6B1",
+            "FEN1",
+            "PFDN5",
+            "RPL12",
+            "RPL30",
+            "RPL38",
+            "RPL39",
+            "RPL6"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 1.2869967481976645e-05,
+        "significant_after_fdr_correction": true,
+        "sclc_selectively_essential_direction": true,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 12,
+          "variant_rank": 12,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 12,
+          "variant_rank": 12,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 12,
+          "variant_rank": 18,
+          "delta": 6,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.41721484056214747,
+            "residually_depth_associated": true
+          },
+          "complexity": {
+            "spearman_rho": -0.35154627517806597,
+            "residually_depth_associated": true
+          }
+        },
+        "flagged": true,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "KLF6",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 60,
+          "summed_importance": 0.4120239030610111,
+          "rank_by_network_centrality": 13
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 5,
+          "targets_overlapping_de_hits": [
+            "B4GALNT4",
+            "LDLR",
+            "MAFF",
+            "S100A4",
+            "SOCS3"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 14,
+          "targets_overlapping_trajectory_genes": [
+            "COX6B1",
+            "EZH2",
+            "RPL12",
+            "RPL30",
+            "RPL38",
+            "RPL6",
+            "RPL8",
+            "RPS11",
+            "RPS15",
+            "RPS24"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": true,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.0002923606594631721,
+        "significant_after_fdr_correction": true,
+        "sclc_selectively_essential_direction": true,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 13,
+          "variant_rank": 13,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 13,
+          "variant_rank": 13,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 13,
+          "variant_rank": 9,
+          "delta": -4,
+          "material_change": false,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.3318503902207852,
+            "residually_depth_associated": true
+          },
+          "complexity": {
+            "spearman_rho": -0.28322416469589906,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": true,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "DLX5",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 70,
+          "summed_importance": 0.3742383982771064,
+          "rank_by_network_centrality": 14
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 2,
+          "targets_overlapping_de_hits": [
+            "EMP1",
+            "HIST1H4E"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 20,
+          "targets_overlapping_trajectory_genes": [
+            "BRCA1",
+            "BRIP1",
+            "COX6B1",
+            "PFDN5",
+            "RPL12",
+            "RPL30",
+            "RPL38",
+            "RPL39",
+            "RPL6",
+            "RPL8"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.9571691674653301,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": false,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 14,
+          "variant_rank": 15,
+          "delta": 1,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 14,
+          "variant_rank": 14,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 14,
+          "variant_rank": 87,
+          "delta": 73,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": -0.01030446264365533,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": 0.009926648763016858,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "JUND",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 47,
+          "summed_importance": 0.3206173335678853,
+          "rank_by_network_centrality": 15
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 13,
+          "targets_overlapping_de_hits": [
+            "BLVRB",
+            "CCL5",
+            "EMP3",
+            "H3F3C",
+            "HIST1H2AL",
+            "HIST3H2A",
+            "LDLR",
+            "S100A4",
+            "SNAI1",
+            "SRRM4"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 7,
+          "targets_overlapping_trajectory_genes": [
+            "RPL38",
+            "RPS15",
+            "RPS19",
+            "RPS25",
+            "RPS27",
+            "SNRPD2",
+            "UQCRB"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": true,
+        "pvalue_fdr_adjusted": 0.13223529155078462,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": true,
+        "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 15,
+          "variant_rank": 16,
+          "delta": 1,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 15,
+          "variant_rank": 15,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 15,
+          "variant_rank": 6,
+          "delta": -9,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.3016126699641438,
+            "residually_depth_associated": true
+          },
+          "complexity": {
+            "spearman_rho": -0.303120689718423,
+            "residually_depth_associated": true
+          }
+        },
+        "flagged": true,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "ZNF706",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 52,
+          "summed_importance": 0.2954956662933972,
+          "rank_by_network_centrality": 16
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 1,
+          "targets_overlapping_de_hits": [
+            "LDLR"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 20,
+          "targets_overlapping_trajectory_genes": [
+            "ATAD5",
+            "BRCA2",
+            "BTG3",
+            "CHAF1A",
+            "COX6B1",
+            "PFDN5",
+            "RPL12",
+            "RPL30",
+            "RPL38",
+            "RPL6"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": false,
+        "reason": "ZNF706 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 16,
+          "variant_rank": 14,
+          "delta": -2,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 16,
+          "variant_rank": 16,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 16,
+          "variant_rank": 137,
+          "delta": 121,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.396720968443759,
+            "residually_depth_associated": true
+          },
+          "complexity": {
+            "spearman_rho": -0.3503083037733721,
+            "residually_depth_associated": true
+          }
+        },
+        "flagged": true,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "ELF3",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 51,
+          "summed_importance": 0.2633346996275886,
+          "rank_by_network_centrality": 17
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 5,
+          "targets_overlapping_de_hits": [
+            "EMP3",
+            "IFI27",
+            "MEF2C",
+            "SOCS3",
+            "SRRM4"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 16,
+          "targets_overlapping_trajectory_genes": [
+            "BTG3",
+            "DARS2",
+            "PFDN5",
+            "POLD3",
+            "RCCD1",
+            "RPL12",
+            "RPL38",
+            "RPL39",
+            "RPS15",
+            "RPS19"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": false,
+        "reason": "ELF3 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 17,
+          "variant_rank": 21,
+          "delta": 4,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 17,
+          "variant_rank": 17,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 17,
+          "variant_rank": 20,
+          "delta": 3,
+          "material_change": false,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.3853979615066387,
+            "residually_depth_associated": true
+          },
+          "complexity": {
+            "spearman_rho": -0.3075172936993295,
+            "residually_depth_associated": true
+          }
+        },
+        "flagged": true,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "FOSB",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 33,
+          "summed_importance": 0.254986171157674,
+          "rank_by_network_centrality": 18
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 3,
+          "targets_overlapping_de_hits": [
+            "EMP1",
+            "LDLR",
+            "MAFF"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 4,
+          "targets_overlapping_trajectory_genes": [
+            "BRIP1",
+            "NFATC2IP",
+            "RCCD1",
+            "RPL30"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": true,
+      "validation_evidence": {
+        "available": false,
+        "reason": "FOSB was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 18,
+          "variant_rank": 18,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 18,
+          "variant_rank": 18,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 18,
+          "variant_rank": 11,
+          "delta": -7,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.28204334763836364,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": -0.23536034676963202,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "HMGA1",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 40,
+          "summed_importance": 0.2306919544843472,
+          "rank_by_network_centrality": 19
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 1,
+          "targets_overlapping_de_hits": [
+            "FASTKD2"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 16,
+          "targets_overlapping_trajectory_genes": [
+            "BTG3",
+            "CHAF1A",
+            "EZH2",
+            "FEN1",
+            "POLD3",
+            "RPL12",
+            "RPL30",
+            "RPL38",
+            "RPL6",
+            "RPL8"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": false,
+        "reason": "HMGA1 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 19,
+          "variant_rank": 19,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 19,
+          "variant_rank": 20,
+          "delta": 1,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 19,
+          "variant_rank": 54,
+          "delta": 35,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.5659508801867663,
+            "residually_depth_associated": true
+          },
+          "complexity": {
+            "spearman_rho": -0.5331764589841904,
+            "residually_depth_associated": true
+          }
+        },
+        "flagged": true,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "KLF4",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 33,
+          "summed_importance": 0.2253636891177061,
+          "rank_by_network_centrality": 20
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 3,
+          "targets_overlapping_de_hits": [
+            "EMP1",
+            "SNAI1",
+            "ZEB2"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 0,
+          "targets_overlapping_trajectory_genes": []
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": true,
+      "validation_evidence": {
+        "available": false,
+        "reason": "KLF4 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 20,
+          "variant_rank": 20,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 20,
+          "variant_rank": 19,
+          "delta": -1,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 20,
+          "variant_rank": 10,
+          "delta": -10,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.32576995092917943,
+            "residually_depth_associated": true
+          },
+          "complexity": {
+            "spearman_rho": -0.29951543464441444,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": true,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "SPI1",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 18,
+          "summed_importance": 0.1801912495351264,
+          "rank_by_network_centrality": 21
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 10,
+          "targets_overlapping_de_hits": [
+            "BLVRB",
+            "EMP3",
+            "H3F3C",
+            "HIST3H2A",
+            "HLA-DMA",
+            "LGALS3",
+            "MEF2C",
+            "TIMP2",
+            "ZEB2",
+            "ZNF90"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 0,
+          "targets_overlapping_trajectory_genes": []
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": false,
+        "reason": "SPI1 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 21,
+          "variant_rank": 22,
+          "delta": 1,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 21,
+          "variant_rank": 21,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 21,
+          "variant_rank": 8,
+          "delta": -13,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.047840731459201695,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": -0.10779622202888865,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "ATF4",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 35,
+          "summed_importance": 0.1741560432820361,
+          "rank_by_network_centrality": 22
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 3,
+          "targets_overlapping_de_hits": [
+            "B4GALNT4",
+            "FASTKD2",
+            "S100A4"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 10,
+          "targets_overlapping_trajectory_genes": [
+            "BTG3",
+            "RPL38",
+            "RPL39",
+            "RPL8",
+            "RPS11",
+            "RPS25",
+            "RPS3A",
+            "SNRPD2",
+            "UQCRB",
+            "USP1"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": false,
+        "reason": "ATF4 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 22,
+          "variant_rank": 17,
+          "delta": -5,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 22,
+          "variant_rank": 22,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 22,
+          "variant_rank": 133,
+          "delta": 111,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.4042783986376481,
+            "residually_depth_associated": true
+          },
+          "complexity": {
+            "spearman_rho": -0.3717395261604704,
+            "residually_depth_associated": true
+          }
+        },
+        "flagged": true,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "TFDP1",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 30,
+          "summed_importance": 0.1527318681330645,
+          "rank_by_network_centrality": 23
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 1,
+          "targets_overlapping_de_hits": [
+            "B4GALNT4"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 14,
+          "targets_overlapping_trajectory_genes": [
+            "BRIP1",
+            "BTG3",
+            "CHEK1",
+            "COX6B1",
+            "EZH2",
+            "FEN1",
+            "POLD3",
+            "RPL6",
+            "RPS11",
+            "RPS27"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": false,
+        "reason": "TFDP1 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 23,
+          "variant_rank": 23,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 23,
+          "variant_rank": 24,
+          "delta": 1,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 23,
+          "variant_rank": 43,
+          "delta": 20,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.4574971714764055,
+            "residually_depth_associated": true
+          },
+          "complexity": {
+            "spearman_rho": -0.3926780911059174,
+            "residually_depth_associated": true
+          }
+        },
+        "flagged": true,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "MAFB",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 24,
+          "summed_importance": 0.1477116156069333,
+          "rank_by_network_centrality": 24
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 7,
+          "targets_overlapping_de_hits": [
+            "BLVRB",
+            "EMP3",
+            "IFI27",
+            "LDLR",
+            "LGALS3",
+            "S100A4",
+            "TIMP2"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 0,
+          "targets_overlapping_trajectory_genes": []
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": false,
+        "reason": "MAFB was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 24,
+          "variant_rank": 25,
+          "delta": 1,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 24,
+          "variant_rank": 23,
+          "delta": -1,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 24,
+          "variant_rank": 14,
+          "delta": -10,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.24585691672860716,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": -0.23249136309199656,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "HOXB2",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 26,
+          "summed_importance": 0.1371391359302039,
+          "rank_by_network_centrality": 25
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 1,
+          "targets_overlapping_de_hits": [
+            "WHAMM"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 7,
+          "targets_overlapping_trajectory_genes": [
+            "PFDN5",
+            "RPL12",
+            "RPL39",
+            "RPL6",
+            "RPS28",
+            "SNRPD2",
+            "WDR83OS"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": false,
+        "reason": "HOXB2 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 25,
+          "variant_rank": 24,
+          "delta": -1,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 25,
+          "variant_rank": 25,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 25,
+          "variant_rank": 113,
+          "delta": 88,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.44613213494618237,
+            "residually_depth_associated": true
+          },
+          "complexity": {
+            "spearman_rho": -0.39187349508544733,
+            "residually_depth_associated": true
+          }
+        },
+        "flagged": true,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "ZEB2",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 14,
+          "summed_importance": 0.1177459115458822,
+          "rank_by_network_centrality": 26
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 8,
+          "targets_overlapping_de_hits": [
+            "BLVRB",
+            "CCL5",
+            "H3F3C",
+            "HIST3H2A",
+            "HLA-DMA",
+            "LGALS3",
+            "TIMP2",
+            "ZNF90"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 0,
+          "targets_overlapping_trajectory_genes": []
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": false,
+        "reason": "ZEB2 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 26,
+          "variant_rank": 31,
+          "delta": 5,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 26,
+          "variant_rank": 26,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 26,
+          "variant_rank": 12,
+          "delta": -14,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.11673562222866096,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": -0.15117508455392784,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "IKZF1",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 12,
+          "summed_importance": 0.11750377720175441,
+          "rank_by_network_centrality": 27
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 7,
+          "targets_overlapping_de_hits": [
+            "BLVRB",
+            "EMP3",
+            "H3F3C",
+            "HIST3H2A",
+            "LGALS3",
+            "TIMP2",
+            "ZNF90"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 0,
+          "targets_overlapping_trajectory_genes": []
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": false,
+        "reason": "IKZF1 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 27,
+          "variant_rank": 27,
+          "delta": 0,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 27,
+          "variant_rank": 27,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 27,
+          "variant_rank": 16,
+          "delta": -11,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.024865166574087206,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": -0.07171025415039542,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "NR4A1",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 19,
+          "summed_importance": 0.1027648328172344,
+          "rank_by_network_centrality": 28
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 0,
+          "targets_overlapping_de_hits": []
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 1,
+          "targets_overlapping_trajectory_genes": [
+            "STIL"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": false,
+        "reason": "NR4A1 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 28,
+          "variant_rank": 47,
+          "delta": 19,
+          "material_change": true
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 28,
+          "variant_rank": 28,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 28,
+          "variant_rank": 25,
+          "delta": -3,
+          "material_change": false,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.24555562992492033,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": -0.22513769480752777,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "MEF2C",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 14,
+          "summed_importance": 0.10191291425620169,
+          "rank_by_network_centrality": 29
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 6,
+          "targets_overlapping_de_hits": [
+            "BLVRB",
+            "EMP3",
+            "HIST3H2A",
+            "LGALS3",
+            "TIMP2",
+            "ZNF90"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 2,
+          "targets_overlapping_trajectory_genes": [
+            "BRIP1",
+            "DARS2"
+          ]
+        },
+        "is_named_sclc_priority_tf": false
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": false,
+        "reason": "MEF2C was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 29,
+          "variant_rank": 33,
+          "delta": 4,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 29,
+          "variant_rank": 29,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 29,
+          "variant_rank": 15,
+          "delta": -14,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.05489518749443848,
+            "residually_depth_associated": false
+          },
+          "complexity": {
+            "spearman_rho": -0.09992125058364287,
+            "residually_depth_associated": false
+          }
+        },
+        "flagged": false,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    },
+    {
+      "regulator": "INSM1",
+      "discovery_evidence": {
+        "network_evidence": {
+          "n_targets": 17,
+          "summed_importance": 0.0998092803478645,
+          "rank_by_network_centrality": 30
+        },
+        "independent_de_evidence": {
+          "n_targets_overlapping_de_hits": 3,
+          "targets_overlapping_de_hits": [
+            "MAFF",
+            "SNAI1",
+            "SRRM4"
+          ]
+        },
+        "independent_trajectory_evidence": {
+          "n_targets_overlapping_trajectory_genes": 3,
+          "targets_overlapping_trajectory_genes": [
+            "CCDC150",
+            "RPS19",
+            "RPS27"
+          ]
+        },
+        "is_named_sclc_priority_tf": true
+      },
+      "is_dissociation_stress_gene": false,
+      "validation_evidence": {
+        "available": false,
+        "reason": "INSM1 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+      },
+      "stability_evidence": {
+        "seed_stability": {
+          "available": true,
+          "baseline_rank": 30,
+          "variant_rank": 28,
+          "delta": -2,
+          "material_change": false
+        },
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 30,
+          "variant_rank": 30,
+          "delta": 0,
+          "material_change": false
+        },
+        "dominant_dataset_composition_sensitivity": {
+          "available": true,
+          "baseline_rank": 30,
+          "variant_rank": 21,
+          "delta": -9,
+          "material_change": true,
+          "caveat": "This refit's cell count was also reduced by ~29% alongside the composition change (2,141 -> 1,519 cells); the two effects are confounded and were not separated by a composition-matched control in this analysis."
+        }
+      },
+      "technical_association_evidence": {
+        "available": true,
+        "per_covariate": {
+          "total_counts": {
+            "spearman_rho": 0.3684010483909599,
+            "residually_depth_associated": true
+          },
+          "complexity": {
+            "spearman_rho": -0.3275439037595769,
+            "residually_depth_associated": true
+          }
+        },
+        "flagged": true,
+        "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+      },
+      "ceiling_claim": "DISCOVERY-STAGE CANDIDATE ONLY -- not validated, not a master regulator. See REG-005 for the explicit decision-rule result, kept separate from this evidence record."
+    }
+  ],
+  "reg005_decisions": [
+    {
+      "regulator": "FOS",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 1 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": false,
+          "explanation": "IS a dissociation-stress-panel gene (GRN-007 panel)"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": true,
+          "explanation": "DepMap BH-FDR-significant and direction-consistent (significant=True, direction_favors_essentiality=True)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": true,
+          "explanation": "Dominant-dataset composition stability (GRN-011) stable (rank delta=+1)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 1,
+          "variant_rank": 1,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": -0.3067086120399029,
+              "residually_depth_associated": true
+            },
+            "complexity": {
+              "spearman_rho": 0.31654983032961287,
+              "residually_depth_associated": true
+            }
+          },
+          "flagged": true,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "JUNB",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 2 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": false,
+          "explanation": "IS a dissociation-stress-panel gene (GRN-007 panel)"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": true,
+          "explanation": "Dominant-dataset composition stability (GRN-011) stable (rank delta=+2)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 2,
+          "variant_rank": 2,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": -0.19727006586997273,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": 0.22310543344831998,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "JUN",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 3 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": false,
+          "explanation": "IS a dissociation-stress-panel gene (GRN-007 panel)"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=True)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": true,
+          "explanation": "Dominant-dataset composition stability (GRN-011) stable (rank delta=+0)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 3,
+          "variant_rank": 3,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": -0.08306768890818189,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": 0.1560121424555866,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "YBX1",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 4 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=True)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=+9, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 4,
+          "variant_rank": 4,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.2926756252459338,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": -0.3178617106542294,
+              "residually_depth_associated": true
+            }
+          },
+          "flagged": true,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "SOX4",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 5 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=True)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=+28, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 5,
+          "variant_rank": 5,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": -0.02981917610476202,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": 0.09297611718605647,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "SOX11",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 6 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=+168, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 6,
+          "variant_rank": 6,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": -0.0926842647372827,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": 0.15101924778484652,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "ASCL1",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 7 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=True)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=+23, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 7,
+          "variant_rank": 7,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.09657374207844467,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": -0.033124274500646214,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "HMGN3",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 8 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=+61, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 8,
+          "variant_rank": 8,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.18546688715840431,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": -0.1514091553164262,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "EGR1",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 9 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": false,
+          "explanation": "IS a dissociation-stress-panel gene (GRN-007 panel)"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": true,
+          "explanation": "Dominant-dataset composition stability (GRN-011) stable (rank delta=-2)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 9,
+          "variant_rank": 9,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.10996718641302063,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": -0.07924294005776311,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "ATF3",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 10 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": false,
+          "explanation": "IS a dissociation-stress-panel gene (GRN-007 panel)"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+1)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": true,
+          "explanation": "Dominant-dataset composition stability (GRN-011) stable (rank delta=-5)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 10,
+          "variant_rank": 10,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.24337318652835438,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": -0.20424400608862206,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "ZNF90",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 11 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=-1)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=-10, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 11,
+          "variant_rank": 11,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.18136179097131672,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": -0.2343731496660603,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "HES6",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 12 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": true,
+          "explanation": "DepMap BH-FDR-significant and direction-consistent (significant=True, direction_favors_essentiality=True)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=+6, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 12,
+          "variant_rank": 12,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.41721484056214747,
+              "residually_depth_associated": true
+            },
+            "complexity": {
+              "spearman_rho": -0.35154627517806597,
+              "residually_depth_associated": true
+            }
+          },
+          "flagged": true,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "KLF6",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 13 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": false,
+          "explanation": "IS a dissociation-stress-panel gene (GRN-007 panel)"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": true,
+          "explanation": "DepMap BH-FDR-significant and direction-consistent (significant=True, direction_favors_essentiality=True)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": true,
+          "explanation": "Dominant-dataset composition stability (GRN-011) stable (rank delta=-4)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 13,
+          "variant_rank": 13,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.3318503902207852,
+              "residually_depth_associated": true
+            },
+            "complexity": {
+              "spearman_rho": -0.28322416469589906,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": true,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "DLX5",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 14 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+1)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=+73, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 14,
+          "variant_rank": 14,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": -0.01030446264365533,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": 0.009926648763016858,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "JUND",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": true,
+          "explanation": "pruned-network rank 15 <= 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=True)"
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+1)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=-9, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 15,
+          "variant_rank": 15,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.3016126699641438,
+              "residually_depth_associated": true
+            },
+            "complexity": {
+              "spearman_rho": -0.303120689718423,
+              "residually_depth_associated": true
+            }
+          },
+          "flagged": true,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "ZNF706",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 16 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: ZNF706 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=-2)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=+121, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 16,
+          "variant_rank": 16,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.396720968443759,
+              "residually_depth_associated": true
+            },
+            "complexity": {
+              "spearman_rho": -0.3503083037733721,
+              "residually_depth_associated": true
+            }
+          },
+          "flagged": true,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "ELF3",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 17 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: ELF3 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+4)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": true,
+          "explanation": "Dominant-dataset composition stability (GRN-011) stable (rank delta=+3)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 17,
+          "variant_rank": 17,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.3853979615066387,
+              "residually_depth_associated": true
+            },
+            "complexity": {
+              "spearman_rho": -0.3075172936993295,
+              "residually_depth_associated": true
+            }
+          },
+          "flagged": true,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "FOSB",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 18 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": false,
+          "explanation": "IS a dissociation-stress-panel gene (GRN-007 panel)"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: FOSB was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=-7, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 18,
+          "variant_rank": 18,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.28204334763836364,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": -0.23536034676963202,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "HMGA1",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 19 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: HMGA1 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=+35, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 19,
+          "variant_rank": 20,
+          "delta": 1,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.5659508801867663,
+              "residually_depth_associated": true
+            },
+            "complexity": {
+              "spearman_rho": -0.5331764589841904,
+              "residually_depth_associated": true
+            }
+          },
+          "flagged": true,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "KLF4",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 20 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": false,
+          "explanation": "IS a dissociation-stress-panel gene (GRN-007 panel)"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: KLF4 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=-10, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 20,
+          "variant_rank": 19,
+          "delta": -1,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.32576995092917943,
+              "residually_depth_associated": true
+            },
+            "complexity": {
+              "spearman_rho": -0.29951543464441444,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": true,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "SPI1",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 21 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: SPI1 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+1)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=-13, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 21,
+          "variant_rank": 21,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.047840731459201695,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": -0.10779622202888865,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "ATF4",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 22 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: ATF4 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=-5)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=+111, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 22,
+          "variant_rank": 22,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.4042783986376481,
+              "residually_depth_associated": true
+            },
+            "complexity": {
+              "spearman_rho": -0.3717395261604704,
+              "residually_depth_associated": true
+            }
+          },
+          "flagged": true,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "TFDP1",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 23 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: TFDP1 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=+20, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 23,
+          "variant_rank": 24,
+          "delta": 1,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.4574971714764055,
+              "residually_depth_associated": true
+            },
+            "complexity": {
+              "spearman_rho": -0.3926780911059174,
+              "residually_depth_associated": true
+            }
+          },
+          "flagged": true,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "MAFB",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 24 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: MAFB was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+1)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=-10, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 24,
+          "variant_rank": 23,
+          "delta": -1,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.24585691672860716,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": -0.23249136309199656,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "HOXB2",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 25 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: HOXB2 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=-1)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=+88, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 25,
+          "variant_rank": 25,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.44613213494618237,
+              "residually_depth_associated": true
+            },
+            "complexity": {
+              "spearman_rho": -0.39187349508544733,
+              "residually_depth_associated": true
+            }
+          },
+          "flagged": true,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "ZEB2",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 26 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: ZEB2 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+5)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=-14, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 26,
+          "variant_rank": 26,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.11673562222866096,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": -0.15117508455392784,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "IKZF1",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 27 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: IKZF1 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+0)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=-11, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 27,
+          "variant_rank": 27,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.024865166574087206,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": -0.07171025415039542,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "NR4A1",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 28 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: NR4A1 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": false,
+          "explanation": "Seed stability (GRN-008) MATERIALLY SENSITIVE (rank delta=+19, exceeds the +/-5-position threshold)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": true,
+          "explanation": "Dominant-dataset composition stability (GRN-011) stable (rank delta=-3)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 28,
+          "variant_rank": 28,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.24555562992492033,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": -0.22513769480752777,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "MEF2C",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 29 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: MEF2C was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=+4)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=-14, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 29,
+          "variant_rank": 29,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.05489518749443848,
+              "residually_depth_associated": false
+            },
+            "complexity": {
+              "spearman_rho": -0.09992125058364287,
+              "residually_depth_associated": false
+            }
+          },
+          "flagged": false,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    },
+    {
+      "regulator": "INSM1",
+      "status": "DOES_NOT_MEET_CRITERIA",
+      "clauses": [
+        {
+          "clause": "network_centrality_top15",
+          "result": false,
+          "explanation": "pruned-network rank 30 > 15"
+        },
+        {
+          "clause": "not_dissociation_stress_gene",
+          "result": true,
+          "explanation": "not a dissociation-stress-panel gene"
+        },
+        {
+          "clause": "depmap_validation",
+          "result": null,
+          "explanation": "DepMap evidence unavailable: INSM1 was not among REG-002's DepMap-tested candidates (coverage was limited to the pruned-network top-15; this candidate's rank falls outside that set)."
+        },
+        {
+          "clause": "seed_stability",
+          "result": true,
+          "explanation": "Seed stability (GRN-008) stable (rank delta=-2)"
+        },
+        {
+          "clause": "dominant_dataset_composition_stability",
+          "result": false,
+          "explanation": "Dominant-dataset composition stability (GRN-011) MATERIALLY SENSITIVE (rank delta=-9, exceeds the +/-5-position threshold)"
+        }
+      ],
+      "non_gating_evidence_reported_only": {
+        "cell_cycle_sensitivity": {
+          "available": true,
+          "baseline_rank": 30,
+          "variant_rank": 30,
+          "delta": 0,
+          "material_change": false
+        },
+        "technical_association_evidence": {
+          "available": true,
+          "per_covariate": {
+            "total_counts": {
+              "spearman_rho": 0.3684010483909599,
+              "residually_depth_associated": true
+            },
+            "complexity": {
+              "spearman_rho": -0.3275439037595769,
+              "residually_depth_associated": true
+            }
+          },
+          "flagged": true,
+          "interpretation_note": "Technical association with sequencing depth/library complexity; characterization only, not proof of rank bias. Not used as a gating criterion."
+        }
+      },
+      "ceiling_disclaimer": "A MEETS_DISCOVERY_STAGE_CRITERIA result is a computationally prioritized hypothesis, not a validated regulator, master regulator, or causal/experimentally-confirmed finding."
+    }
+  ],
+  "reg005_status_counts": {
+    "DOES_NOT_MEET_CRITERIA": 30
+  },
+  "rule_definition_reference": "results/reports/phase5_grn011_2026-10-12/reg005_decision_rule_definition.md"
+}
