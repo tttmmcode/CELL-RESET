@@ -185,3 +185,39 @@ python scripts/run_grn_refit_stability_check.py      # seed=1 full refit (backgr
 - DEF-034 (evidence-wiring circularity) was found by direct inspection of `results/reports/grn/candidate_analysis.json`: HES6's entry shows `independent_de_evidence.n_targets_overlapping_de_hits=161`, `independent_trajectory_evidence.n_targets_overlapping_trajectory_genes=161`, and `network_evidence.n_targets=161` — all three identical, traced to `scripts/run_grn_candidate_analysis.py`'s pre-fix lines passing `de_evidence_genes=set(priority_genes)` and `trajectory_evidence_genes=set(priority_genes)` (the same merged set for both arguments). Verified the defect is structural (guaranteed by the invocation, not a coincidence of HES6's specific data) by checking several other candidates in the same file showing the identical pattern.
 - Sensitivity sweep (K=10/15/20/30) and the cross-method (percentile-per-target) robustness check were both computed directly against the real, unmodified `grn_network_edges.csv` this session — not simulated or asserted. Exact figures (edges retained, HES6 rank, top-30 overlap, Spearman ρ) are in `grn_pruning_report_2026-10-11.json` and summarized in `phase3_grn_pruning_report_2026-10-11.md` §2-4.
 - Model-fit stability check (seed=1 full refit, `run_grn_refit_stability_check.py`): launched as a background job; see `next_session_handoff.md` for whether it completed within this session and, if so, its result.
+
+## Phase 4 (2026-10-11): GRN dissociation-stress confounder analysis, stability resource-blocking
+
+Commands/evidence actually run this phase:
+
+```
+powershell Get-CimInstance Win32_OperatingSystem | Select FreePhysicalMemory   # 525MB at phase start, 1.78GB mid-phase
+python -c "..." # confirmed 8/19 broad-set and 6/8 narrow-set stress genes are actual regulators (TFs) in grn_network_edges.csv;
+                # all 19 broad-set genes are targets (161-gene panel)
+python scripts/run_grn_confounder_analysis.py   # 3 variants, post-hoc on the saved edge CSV, <1 minute runtime
+python -m pytest tests/grn/ -q                   # 55 passed (29 pre-existing + 26 new)
+python -m pytest tests/ -q                       # 267 passed, 0 failed, 229.67s (0:03:49), exit code 0
+```
+
+- Confirmed directly (not assumed) which stress-panel genes are actually regulators vs. targets in the real network before designing the exclusion variants: 8 of 19 broad-set genes are TFs (ATF3, EGR1, FOS, FOSB, JUN, JUNB, KLF4, KLF6); all 19 are targets. This determined that "regulator exclusion" on the narrow set would only remove 6 genes (HSPA1A/HSPA1B are never TFs in this network) — stated explicitly in the confounder report rather than silently assumed to match the requested set size.
+- HES6 rank-change figures (12→6/6/10) and FOS/JUN/JUNB importance-loss figures (27-32% vs. 12-15%) were read directly from `phase4_confounder_results.json`, not asserted from memory.
+- The "every top-30 dropout under regulator exclusion is itself an excluded gene" claim was verified by direct set comparison (`top_n_dropped_from_a_to_b` lists cross-checked against the excluded-gene lists), not assumed from the mechanism alone.
+- GRN-008's BLOCKED determination rests on three independent measurements across two sessions (Phase 3: 1.2GB, 3.1GB free, both failed; Phase 4: 525MB, 1.78GB free, neither attempted) — not a single data point.
+
+## Phase 5 (2026-10-12): GRN-011, GRN-008 completed, REG-003 exact-test addendum, Phase 4 commit review
+
+Commands/evidence actually run this session:
+
+```
+powershell Get-CimInstance Win32_OperatingSystem | Select FreePhysicalMemory   # 10+ readings, 423MB-2.56GB, volatile on a <1-minute timescale (new observation)
+python scripts/run_grn011_confounder_analysis.py        # sections 1/2/3-step1/4, <1 minute runtime, no refit
+python scripts/run_grn011_dominant_dataset_refit.py      # genuine refit, 1,519 cells, n_jobs=1, 1319.3s, exit 0, no MemoryError
+python -m pytest tests/grn/ -q                            # 91 passed
+python -m pytest tests/ -q                                # 303 passed, 0 failed, 237.43s, exit code 0
+```
+
+- Independently re-verified (not trusted from the prior session's own report text) GRN-008's Pearson r=0.981, Spearman ρ=0.9994/0.895, and HES6 rank 12→12 directly against `grn008_stability_results.json`'s raw numbers — all exact.
+- Independently re-verified REG-003's χ²=12.87, p=0.0049 directly against `reg003_depmap_subtype_representativeness.json` — exact. Then checked the chi-square test's own assumption (expected cell counts ≥5, Cochran's rule) and found 3/4 expected counts below 5 — a real validity gap, not previously checked. Added `exact_multinomial_gof_pvalue` (Monte Carlo, 500,000 simulations, `random_state=0`) and confirmed the finding holds (exact p=0.0074).
+- Found and corrected a genuine stale claim: `phase4_candidate_evidence_table.csv`'s ASCL1 row said "not in pruned top-30," contradicted directly by Phase 4A's own `phase4_confounder_results.json::baseline_top_30` (ASCL1 at rank 7) generated the same session — corrected with a dated addendum, not a silent edit.
+- GRN-011's dominant-dataset-excluded ranking comparison (top-30 ρ=0.566, HES6 12→18, YBX1 4→13, ASCL1 7→30) was computed directly from the real refit output (`grn_network_edges_dominant_dataset_excluded.csv`), re-pruned with the same K=20 as every other comparison this project has made, not simulated or asserted.
+- Found and fixed a pre-existing checkbox/status-label mismatch in `master_completion_checklist.md` (TRAJ-006 labeled `CUT_FROM_SCOPE` but checkbox unchecked) via the same direct-recount discipline used 2026-10-11; corrected the Total row from a stale 34/40 (itself already wrong before this session) to a verified 35/4/39 (=78).

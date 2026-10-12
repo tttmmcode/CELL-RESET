@@ -1,0 +1,444 @@
+{
+  "excluded_dataset": "GSM4104147_SC39.LB17019.matrix",
+  "n_cells_before_exclusion": 2141,
+  "n_cells_excluded": 622,
+  "n_cells_after_exclusion": 1519,
+  "cell_scope_stats": {
+    "n_available_cells": 113382,
+    "n_selected_cells": 2141,
+    "subsampled": true,
+    "target_n_cells": 2000,
+    "random_state": 0,
+    "n_strata": 239,
+    "min_cells_per_stratum_to_keep_whole": 10,
+    "cells_per_cluster_selected": {
+      "9": 601,
+      "2": 372,
+      "0": 307,
+      "4": 195,
+      "8": 177,
+      "5": 171,
+      "6": 147,
+      "7": 78,
+      "3": 56,
+      "1": 37
+    },
+    "n_distinct_datasets_selected": 24,
+    "cluster_7_cells_selected": 78,
+    "cluster_5_cells_selected": 171,
+    "cluster_9_cells_selected": 601
+  },
+  "gate_b_gene_panel": {
+    "n_target_genes_total": 1512,
+    "n_genes_from_integrated": 812,
+    "n_genes_recovered_from_raw": 700,
+    "n_tfs_total_in_final_matrix": 1378,
+    "n_tfs_from_integrated": 678,
+    "n_tfs_recovered_from_raw": 700,
+    "n_tfs_requested_but_dropped": 12,
+    "tf_panel_size": 1390,
+    "normalization": "log1p(median(total_counts)/total_counts-scaled raw counts) -- fresh from layers['counts'], NOT Phase 2's scaled/clipped .X",
+    "recovery_stats": {
+      "n_markers_requested": 712,
+      "n_markers_kept": 700,
+      "markers_dropped": [
+        "BORCS8-MEF2B",
+        "FOXI3",
+        "MTERF1",
+        "NANOGP8",
+        "NR2E3",
+        "SCX",
+        "SEBOX",
+        "THAP12",
+        "ZNF316",
+        "ZNF735",
+        "ZNF761",
+        "ZSCAN26"
+      ],
+      "n_cells_gene_imputed": 754,
+      "per_dataset": {
+        "GSM4104144_SC16.LB17028.matrix": {
+          "n_cells": 114,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104145_SC16.LB17029.matrix": {
+          "n_cells": 77,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104146_SC39.LB17018.matrix": {
+          "n_cells": 51,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104148_SC39.LB17020.matrix": {
+          "n_cells": 21,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104149_SC49.LB17023.matrix": {
+          "n_cells": 36,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104150_SC49.LB17024.matrix": {
+          "n_cells": 28,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104151_SC49.LB17025.matrix": {
+          "n_cells": 35,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104152_SC4.LB17009.matrix": {
+          "n_cells": 101,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104153_SC4.LB17013.matrix": {
+          "n_cells": 103,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104154_SC4.LB17014.matrix": {
+          "n_cells": 65,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104157_SC55-3.LB17026.matrix": {
+          "n_cells": 12,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104158_SC4_LY2606368.LB17003.matrix": {
+          "n_cells": 76,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104159_SC4_LY2606368.LB17016.matrix": {
+          "n_cells": 77,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104160_SC4_Talazoparib.LB17004.matrix": {
+          "n_cells": 63,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104161_SC4_Talazoparib.LB17011.matrix": {
+          "n_cells": 107,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104162_SC4_Talazoparib.LB17015.matrix": {
+          "n_cells": 38,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104163_SC55.LB19001.matrix": {
+          "n_cells": 86,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104164_SC68_cr.LB19003.matrix": {
+          "n_cells": 38,
+          "genes_present": 710,
+          "genes_absent": [
+            "THAP12",
+            "ZSCAN5C"
+          ]
+        },
+        "GSM4104165_SC68_veh.LB19002.matrix": {
+          "n_cells": 73,
+          "genes_present": 700,
+          "genes_absent": [
+            "BORCS8-MEF2B",
+            "FOXI3",
+            "MTERF1",
+            "NANOGP8",
+            "NR2E3",
+            "SCX",
+            "SEBOX",
+            "THAP12",
+            "ZNF316",
+            "ZNF735",
+            "ZNF761",
+            "ZSCAN26"
+          ]
+        },
+        "GSM4104166_SC75.LB19004.matrix": {
+          "n_cells": 81,
+          "genes_present": 710,
+          "genes_absent": [
+            "THAP12",
+            "ZSCAN5C"
+          ]
+        },
+        "GSM4851437_SC53cis.matrix": {
+          "n_cells": 38,
+          "genes_present": 710,
+          "genes_absent": [
+            "THAP12",
+            "ZSCAN5C"
+          ]
+        },
+        "GSM4851438_SC53.matrix": {
+          "n_cells": 104,
+          "genes_present": 709,
+          "genes_absent": [
+            "T",
+            "ZNF788",
+            "ZZZ3"
+          ]
+        },
+        "GSM4998196_SCLC2_filtered_feature_bc_matrix": {
+          "n_cells": 95,
+          "genes_present": 709,
+          "genes_absent": [
+            "T",
+            "ZNF788",
+            "ZZZ3"
+          ]
+        }
+      }
+    }
+  },
+  "gate_d_network": {
+    "method": "GENIE3-equivalent (ExtraTreesRegressor, scikit-learn)",
+    "n_cells": 1519,
+    "n_genes_available": 1512,
+    "n_tfs": 1378,
+    "n_target_genes_fit": 192,
+    "n_edges": 221831,
+    "runtime_seconds": 1264.00670003891,
+    "random_state": 0
+  },
+  "network_config": {
+    "random_state": 0,
+    "n_jobs": 1
+  },
+  "wall_clock_runtime_seconds": 1319.3252625465393
+}

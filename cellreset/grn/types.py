@@ -66,6 +66,21 @@ class NetworkConfig:
     # is the actual check on whether this is enough trees for stable
     # importances, not an assumption.
     n_estimators: int = 250
+    # Degree of joblib parallelism across target-gene regressions.
+    # Default -1 (all cores) is unchanged from every prior run in this
+    # project's history -- this field is purely an execution-strategy
+    # knob (process count), not a statistical-method parameter: it
+    # does not change n_estimators, max_features, random_state, or any
+    # fitted value. Added 2026-10-11 (Phase 5/GRN-008) because joblib's
+    # loky backend spawns one OS PROCESS per worker, each paying its
+    # own Python/numpy/sklearn import overhead (roughly 100-300MB) --
+    # at n_jobs=-1 on an 8-core machine that is ~1-2GB of baseline
+    # process overhead before any tree is grown, which is the leading
+    # hypothesis for why two prior full-scale refits failed with
+    # MemoryError at 1.2GB and 3.1GB free (see defect_register.md's
+    # DEF-028 addendum). Lowering n_jobs trades wall-clock time for
+    # peak memory; it does not change what is being measured.
+    n_jobs: int = -1
 
 
 @dataclass(slots=True)

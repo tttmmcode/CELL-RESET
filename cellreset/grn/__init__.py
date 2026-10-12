@@ -15,11 +15,26 @@ tested infrastructure (marker_expression.py, tf_panel.py) directly.
 
 from __future__ import annotations
 
-from .exceptions import GRNError, PruningError
+from .exceptions import GRNError, PruningError, DepMapSubtypeCheckError
 from .types import GRNConfig, PruningConfig
 from .pruning import prune_top_k_per_target, prune_percentile_per_target
+from .ranking_comparison import full_regulator_ranking, compare_rankings, regulator_detail
+from .confounder_analysis import (
+    STRESS_GENE_SET_BROAD, STRESS_GENE_SET_NARROW, exclude_regulators, exclude_targets,
+)
+from .depmap_subtype_check import (
+    MIN_RELIABLE_EXPECTED_COUNT, score_cell_line_subtypes, compare_subtype_distributions, exact_multinomial_gof_pvalue,
+)
+from .grn011_confounders import (
+    categorical_composition_chisquare, dataset_composition, regulator_depth_correlation,
+)
 
 __all__ = [
-    "GRNError", "GRNConfig", "PruningError", "PruningConfig",
+    "GRNError", "GRNConfig", "PruningError", "PruningConfig", "DepMapSubtypeCheckError",
     "prune_top_k_per_target", "prune_percentile_per_target",
+    "full_regulator_ranking", "compare_rankings", "regulator_detail",
+    "STRESS_GENE_SET_BROAD", "STRESS_GENE_SET_NARROW", "exclude_regulators", "exclude_targets",
+    "score_cell_line_subtypes", "compare_subtype_distributions", "exact_multinomial_gof_pvalue",
+    "MIN_RELIABLE_EXPECTED_COUNT",
+    "categorical_composition_chisquare", "dataset_composition", "regulator_depth_correlation",
 ]

@@ -2,6 +2,8 @@
 
 Audit date: 2026-10-10. Feature IDs reference `feature_registry.csv`.
 
+**Status update (2026-10-12, Phases 3/4 closeout + GRN-011)**: GRN-004, GRN-007, GRN-008, GRN-011, and REG-003 are all now `COMPLETE_VERIFIED` (the diagram and table below are left as originally drawn for historical continuity, but the edges from these five nodes should be read as satisfied, not outstanding). GRN-008 was initially marked `BLOCKED` on resource grounds, then found to have been blocked by a real scope bug rather than true infeasibility; corrected and re-attempted successfully (edge-level Pearson r=0.981, full-ranking Spearman ρ=0.9994 dense/0.895 pruned) — see `results/reports/phase4_grn_robustness_2026-10-11/grn008_decision.md`. GRN-011 (cell cycle/depth/batch/PDX source) completed 2026-10-12: cell-cycle and depth/complexity axes show no/only-characterization-level sensitivity, but a bounded genuine refit excluding the GRN scope's single dominant sample (29.1% of cells) found a **major** rank-sensitivity result (top-30 Spearman ρ=0.566, below the 0.7 threshold; HES6 +6, YBX1 +9, ASCL1 +23 ranks) — a new, distinct caveat on HES6 not detected by GRN-008's seed-only stability test. See `results/reports/phase5_grn011_2026-10-12/grn011_results_report.md`. **No input gap now remains before REG-005** — writing and applying REG-005's minimum-evidence rule (and REG-004's full 3-tier scoring) is Phase 5 implementation work, not started this session (see `results/reports/phase5_grn011_2026-10-12/phase5_execution_plan.md`).
+
 ## Readable dependency map
 
 ```
@@ -94,4 +96,4 @@ Critical-path active-hour sum (GO branch): ~81 hours. (CUT branch, skipping PERT
 
 ## Percentage of required features verified complete
 
-Of the 75 total registered features, 22 are `COMPLETE_VERIFIED` (29%, by feature count — not by effort, since the complete features are disproportionately the "already finished and heavily front-loaded" Phase 1-5 core work, while most remaining effort is concentrated in a smaller number of harder features like GRN-004/007/008 and DOC-005). Of the 71 features that are **required** (i.e., excluding the 4 `CUT_FROM_SCOPE` Goal-C items), 22/71 = 31% are complete.
+**Recomputed directly from `feature_registry.csv` on 2026-10-12** (the "22/75" figure below had gone stale across several completed sessions and is superseded, not merely restated): of the 78 total registered features, **35 are `COMPLETE_VERIFIED`** (45% by feature count — not by effort; the complete features are disproportionately the Phase 1-5 core work plus this session's GRN-008/REG-003/GRN-011 resolutions, while remaining effort is concentrated in a smaller number of harder features like DOC-005). Of the 74 features that are **required** (excluding the 4 `CUT_FROM_SCOPE` Goal-C items), 35/74 = 47% are complete.

@@ -125,6 +125,8 @@ A full Gate A–D refit with `network.random_state=1` (cell-scope seed unchanged
 
 **Conclusion: this specific robustness check (model-fit stability under a different random seed) could not be completed within this session**, and — per this project's standing instruction not to force a failing check by weakening it (e.g. reducing `n_estimators`, cell count, or target-gene count, which would silently change what is being tested) — it was not attempted a third time. This is reported as an honest, unresolved limitation, not hidden or silently worked around. The cross-method robustness check in §4 (percentile-vs-top-K pruning, which required no new model fit) stands as this phase's primary stability evidence instead. Re-attempting the seed-stability check is recommended for a future session, ideally after confirming several GB of free system memory are available and stable immediately beforehand, and run with nothing else active on the machine.
 
+**Correction appended 2026-10-11 (post-Phase-4 closeout)**: the two attempts described above both omitted an explicit `cell_scope.target_n_cells` override, so they actually requested `CellScopeConfig`'s default (25,000 cells) rather than the 2,000-cell target (2,141 actual cells) the original Gate D run used — a ~12x larger, never-before-attempted scope, not a true apples-to-apples reproduction attempt. The 1.2GB/3.1GB free-memory readings are accurate; what they describe is a bigger job than stated above. See `defect_register.md`'s DEF-028 entry for the full correction and the corrected attempt's outcome.
+
 ---
 
 ## 5. Re-scored candidates on the pruned network (DEF-034 fix applied)

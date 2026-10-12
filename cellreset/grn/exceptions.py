@@ -40,7 +40,12 @@ class PruningError(GRNError):
     pass
 
 
+class DepMapSubtypeCheckError(GRNError):
+    """Raised when the DepMap-vs-PDX subtype representativeness check cannot proceed."""
+    pass
+
+
 __all__ = [
     "CellResetError", "GRNError", "GenePanelError", "CellScopeError", "NetworkInferenceError",
-    "CandidateScoringError", "PruningError",
+    "CandidateScoringError", "PruningError", "DepMapSubtypeCheckError",
 ]

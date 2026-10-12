@@ -118,7 +118,7 @@ def _run_genie3(
     seed = config.random_state if config.random_state is not None else 0
 
     try:
-        results = Parallel(n_jobs=-1)(
+        results = Parallel(n_jobs=config.n_jobs)(
             delayed(_infer_one_target)(
                 target_gene, expression_df[target_gene].to_numpy(), tf_matrix, tf_names_present, seed, config.n_estimators,
             )

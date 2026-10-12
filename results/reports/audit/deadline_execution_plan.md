@@ -4,6 +4,10 @@ Audit date: **2026-10-10**. Hard deadline: **2026-12-31, 23:59 America/Chicago**
 
 **Assumption carried over from the prior cycle, still unconfirmed**: this plan assumes a part-time student schedule (~10-15 hrs/week). If actual availability differs, every date between now and Dec 10 should be rescaled proportionally; the milestones themselves (not just the dates) are the thing to preserve.
 
+**Status update (2026-10-11)**: GRN-004, GRN-007 (re-scoped to the dissociation-stress-specific check; the "beyond dissociation-stress" remainder is now tracked as `GRN-011`), and REG-003 are all `COMPLETE_VERIFIED` — ahead of their **2026-11-07** target date. REG-003's finding matches the contingency this plan already anticipated at line 112: the DepMap line set is **not** representative of the PDX cohort (χ²=12.87, p=0.0049) — per that line's own pre-written instruction, the DepMap result is qualified more heavily, not discarded. GRN-008 remains in progress/pending a corrected resource-appropriate attempt; see `results/reports/phase4_grn_robustness_2026-10-11/grn008_decision.md`.
+
+**Status update (2026-10-12)**: GRN-008 completed successfully (see above link, now resolved not pending) and GRN-011 is now also `COMPLETE_VERIFIED`, both ahead of schedule (GRN-008 had no formal date; GRN-011's target was 2026-11-07). GRN-011 found a new, material finding — HES6/YBX1/ASCL1 are rank-sensitive to removal of the GRN scope's single dominant sample — that must be carried into REG-005's rule design. No input gap now remains before REG-004/REG-005; both remain `NOT_STARTED`/`IMPLEMENTED_UNVERIFIED` as **Phase 5 implementation work**, not performed this session. See `results/reports/phase5_grn011_2026-10-12/`.
+
 ## Milestone anchors (as supplied, used as given)
 
 | Date | Milestone | Features closing this milestone |

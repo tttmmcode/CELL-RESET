@@ -13,13 +13,13 @@ Status vocabulary used throughout: `NOT_INSPECTED`, `NOT_STARTED`, `IN_PROGRESS`
 | [Cell annotation & candidate states](#cell-annotation--candidate-states-annot) | ANNOT | A | 10 | 7 | 0 | 3 |
 | [Statistical analysis / validation layer](#statistical-analysis--validation-layer-stat) | STAT | A | 7 | 4 | 0 | 3 |
 | [Trajectory analysis](#trajectory-analysis-traj) | TRAJ | A | 6 | 4 | 1 | 1 |
-| [GRN inference](#grn-inference-grn) | GRN | B | 10 | 4 | 0 | 6 |
-| [Regulator validation](#regulator-validation-reg) | REG | B | 6 | 2 | 0 | 4 |
+| [GRN inference](#grn-inference-grn) | GRN | B | 11 | 8 | 0 | 3 |
+| [Regulator validation](#regulator-validation-reg) | REG | B | 6 | 3 | 0 | 3 |
 | [Computational reprogramming (Goal C)](#computational-reprogramming-goal-c-pert) | PERT | C | 6 | 0 | 3 | 3 |
 | [Reproducibility & infra](#reproducibility--infra-repro) | REPRO | — | 10 | 2 | 0 | 8 |
 | [Scientific reporting](#scientific-reporting-doc) | DOC | A/B/C | 6 | 1 | 0 | 5 |
 | [Packaging & delivery](#packaging--delivery-pkg) | PKG | A/B/C | 4 | 0 | 0 | 4 |
-| **Total** | | | **77** | **30** | **4** | **43** |
+| **Total** | | | **78** | **35** | **4** | **39** |
 
 *Updated 2026-10-10 (same day, post-audit fix session): REPRO-001 and the newly-discovered REPRO-009 are now `COMPLETE_VERIFIED` (commit `a13cc95`); REPRO-010 (git-history cleanup decision) was added, `BLOCKED` pending human authorization. Total feature count rose from 75 to 77.*
 
@@ -27,9 +27,15 @@ Status vocabulary used throughout: `NOT_INSPECTED`, `NOT_STARTED`, `IN_PROGRESS`
 
 *Updated 2026-10-11 (Phase 3 — GRN pruning): GRN-004 is now `COMPLETE_VERIFIED` (DEF-006 resolved: top-K-per-target pruning implemented, K=20, 13 new tests). A new defect, DEF-034 (DE/trajectory evidence-wiring circularity in `run_grn_candidate_analysis.py`), was discovered and resolved in the same session. GRN-007/GRN-008/REG-004/REG-005 remain not started — pruning does not by itself validate any candidate or clear the already-documented dissociation-stress confound. See `results/reports/grn/phase3_grn_pruning_report_2026-10-11.md`.*
 
+*Updated 2026-10-11 (Phase 4 — GRN confounder/stability): GRN-007 re-scoped (the registry's original definition conflated the already-completed cluster-level dissociation-stress check with an actually-never-done GRN-ranking-level one) and now `COMPLETE_VERIFIED` for the ranking-level sensitivity analysis specifically; the original "cell cycle/depth/batch/PDX source" scope is split out as new feature `GRN-011` (`NOT_STARTED`). GRN-008 formally `BLOCKED` with current-session resource evidence (525MB-1.78GB free RAM, below the 3.1GB that already failed a refit). See `results/reports/phase4_grn_robustness_2026-10-11/`. **Incidental correction**: this update's direct recount of every checkbox in this document found the Total row had been undercounting `COMPLETE_VERIFIED` by 1 even before this phase's own change (a pre-existing bookkeeping drift, not something this phase caused) — the Total row's Complete/Remaining figures below are now a direct checkbox count, not a carried-forward delta.*
+
+*Updated 2026-10-11 (same-day closeout session — Phase 4 closeout, GRN-008 decision, REG-003): REG-003 is now `COMPLETE_VERIFIED` — the 26 DepMap CRISPR-tested SCLC lines are NOT subtype-representative of the PDX cohort (χ²=12.87, p=0.0049), qualifying (not discarding) every DepMap-based candidate claim. GRN-008, marked `BLOCKED` just above, was then found to have been blocked by a real scope bug (the refit script never overrode `target_n_cells`, so both "failures" actually ran a ~12x-larger unintended scope) rather than true infeasibility; fixed (a tested `n_jobs` config option) and re-attempted correctly — succeeded (edge-level Pearson r=0.981, full-ranking Spearman rho=0.9994 dense/0.895 pruned, HES6 rank 12→12 identical at the pruned level). GRN-008 is now `COMPLETE_VERIFIED`. See `results/reports/phase4_grn_robustness_2026-10-11/grn008_decision.md` and `results/reports/reg003_depmap_subtype_representativeness_2026-10-11/`.*
+
+*Updated 2026-10-12 (GRN-011 + independent Phase 4 re-review): GRN-011 is now `COMPLETE_VERIFIED` — cell-cycle target-exclusion shows zero sensitivity, depth/complexity residual correlation flags HES6/FOS/KLF6/YBX1 (characterization only), and a genuine bounded refit excluding the GRN scope's single dominant sample (29.1% of cells) found a **major** rank-sensitivity result (top-30 Spearman rho=0.566, below the 0.7 threshold; HES6 12→18, YBX1 4→13, ASCL1 7→30). No input gap remains before REG-004/REG-005. Independent re-review of Phase 4 also caught and fixed two real issues, both corrected with dated addenda rather than silent edits: (1) REG-003's chi-square test had 3/4 expected cell counts below the standard reliability threshold — an exact Monte Carlo test was added and confirms the original finding (exact p=0.0074 vs. the original asymptotic p=0.0049); (2) `phase4_candidate_evidence_table.csv`'s ASCL1 row incorrectly stated "not in pruned top-30" when ASCL1 is actually rank 7, contradicted by Phase 4A's own same-session output — corrected. This update's direct recount (same discipline as 2026-10-11's) found one more pre-existing bookkeeping drift, independent of this session's own changes: **TRAJ-006's checkbox was `[ ]` despite its own status label reading `CUT_FROM_SCOPE`** (every other `CUT_FROM_SCOPE` line uses `[x]`) — fixed for internal consistency; this did not change the Total row's Cut-from-scope count (already correctly 4, counting by status label, not checkbox glyph) but did change the raw `[x]` grep count from 38 to 39, now matching Complete(35)+Cut(4)=39 exactly. Total Complete=35/78, Cut=4, Remaining=39 (35+4+39=78); the GRN subsystem row moves from 7/4 to 8/3 complete/remaining.*
+
 The "Remaining" column collapses `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED_UNVERIFIED`, `BLOCKED`, and `FAILED` into one count for this index; `feature_registry.csv` carries the exact status of every individual feature — use that file, not this table, when the distinction between e.g. "FAILED" (a known, fixable defect) and "NOT_STARTED" (no work begun) matters.
 
-**Denominator note**: "22/75 COMPLETE_VERIFIED" (29%) counts *features*, not effort or lines of code, and treats Goal-C features that are formally `CUT_FROM_SCOPE` as closed-but-not-complete (they are intentionally excluded, not finished). If the 3 `CUT_FROM_SCOPE` Goal-C features and the FAILED-but-cheap cosmetic fixes are set aside, the ratio of Goal A+B features that are either complete or on a documented ≤1-week fix path is considerably higher — but that is a different, softer denominator and is reported separately in `remaining_work_estimate.md`, not conflated with this count.
+**Denominator note** (figures updated 2026-10-12 via direct recount; see the addendum above — the original "22/75" text here had gone stale across several completed sessions): **35/78 `COMPLETE_VERIFIED`** (45%) counts *features*, not effort or lines of code, and treats Goal-C features that are formally `CUT_FROM_SCOPE` as closed-but-not-complete (they are intentionally excluded, not finished). If the 4 `CUT_FROM_SCOPE` features (3 PERT + 1 TRAJ) and the FAILED-but-cheap cosmetic fixes are set aside, the ratio of Goal A+B features that are either complete or on a documented ≤1-week fix path is considerably higher — but that is a different, softer denominator and is reported separately in `remaining_work_estimate.md`, not conflated with this count.
 
 ---
 
@@ -91,7 +97,7 @@ Phase 4. Goal A. 6 features. Mechanically sound, honestly reports a negative res
 - [x] **TRAJ-003** PAGA connectivity (negative result preserved) — `COMPLETE_VERIFIED`
 - [x] **TRAJ-004** Late-pseudotime DDR/HR genes (pseudobulk resolution) — `COMPLETE_VERIFIED`
 - [ ] **TRAJ-005** Automate `phase4_final_report` generation — `FAILED` (DEF-022, currently hand-assembled)
-- [ ] **TRAJ-006** Add a 3rd/4th pseudotime root — `CUT_FROM_SCOPE` by default (DEF-024, optional strengthening only)
+- [x] **TRAJ-006** Add a 3rd/4th pseudotime root — `CUT_FROM_SCOPE` by default (DEF-024, optional strengthening only)
 
 ## GRN inference (GRN)
 
@@ -103,10 +109,11 @@ Phase 5. Goal B. 10 features. Real, executed, heavily cross-checked — and the 
 - [x] **GRN-004** Top-K-per-target network pruning — `COMPLETE_VERIFIED` (DEF-006 resolved 2026-10-11; K=20, 13 new tests, dense_network_warning False post-fix)
 - [ ] **GRN-005** Second reproducibility rerun at pilot scale — `NOT_STARTED` (DEF-007), unblocked (GRN-004 complete) but not yet attempted + disk check
 - [x] **GRN-006** Candidate ranking by summed importance (not raw degree) — `COMPLETE_VERIFIED`
-- [ ] **GRN-007** Confounder testing beyond dissociation-stress — `NOT_STARTED`, unblocked (GRN-004 complete), not yet attempted. FOS/JUN/JUNB remain top-3 pruned-network regulators — confound not cleared by pruning.
-- [ ] **GRN-008** Stability/bootstrap resampling — `NOT_STARTED`, unblocked (GRN-004 complete), not yet attempted
+- [x] **GRN-007** Dissociation-stress confounder sensitivity of the pruned-network ranking — `COMPLETE_VERIFIED` (2026-10-11, Phase 4A). Quantified via post-hoc regulator/target exclusion (no refit): HES6 rank 12→6/6/10 across variants (never collapses); FOS/JUN/JUNB lose 27-32% summed importance under stress-target exclusion vs. 12-15% for non-stress comparators — the confound is real but partial, not total. Re-scoped from the registry's original (broader) definition; see `GRN-011` for the remaining cell-cycle/depth/batch/PDX-source confounders this did not cover.
+- [x] **GRN-008** Stability/bootstrap resampling (independent model-fit reproducibility) — `COMPLETE_VERIFIED` (2026-10-11, closeout session). A scope bug in the refit script (never overrode `target_n_cells`, so both earlier "failures" ran a ~12x-larger unintended scope) was found and fixed; a tested `n_jobs=1` config option fixed the actual memory bottleneck. Corrected refit succeeded: edge-level Pearson r=0.981, full-ranking Spearman rho=0.9994 (dense)/0.895 (pruned K=20), HES6 rank 12→12 identical at the pruned level. See `grn008_decision.md`/`grn008_stability_results.json`.
 - [ ] **GRN-009** Fix `depmap_validation.py` field-name mismatch — `FAILED` (DEF-008)
 - [ ] **GRN-010** Fix stale exceptions docstring — `FAILED` (DEF-009, cosmetic)
+- [x] **GRN-011** Confounder testing beyond dissociation-stress (cell cycle, depth, batch, PDX source) — `COMPLETE_VERIFIED` (2026-10-12). Cell-cycle target-exclusion: zero sensitivity. Depth/complexity: HES6/FOS/KLF6/YBX1 flagged as residually associated (characterization, no rank change). **Dominant-sample genuine refit (major finding)**: excluding the GRN scope's single largest sample (29.1% of cells) drops top-30 Spearman rho to 0.566 (below the 0.7 threshold) — HES6 12→18, YBX1 4→13, ASCL1 7→30. `cell_line` composition differs from the pool by sampling design (disclosed, not a defect); `source_hint` is well-preserved. See `results/reports/phase5_grn011_2026-10-12/grn011_results_report.md`.
 
 ## Regulator validation (REG)
 
@@ -114,9 +121,9 @@ Phase 5/6a. Goal B. 6 features.
 
 - [x] **REG-001** DepMap SCLC line identification (77 lines, exact-match) — `COMPLETE_VERIFIED`
 - [x] **REG-002** DepMap CRISPR essentiality test (HES6/KLF6 significant, ASCL1 negative) — `COMPLETE_VERIFIED`
-- [ ] **REG-003** Cross-reference DepMap subtypes vs. PDX cohort subtypes — `NOT_STARTED`
-- [ ] **REG-004** Non-circular candidate-vs-marker distinction, applied to pruned network — `IMPLEMENTED_UNVERIFIED`; GRN-004 unblocked, discovery score now computed on pruned network (DEF-034 evidence-wiring fix applied); validation/stability tiers still blocked on GRN-007/GRN-008
-- [ ] **REG-005** Minimum-evidence rule for naming a "master regulator" — `NOT_STARTED`, blocked on REG-003/GRN-007/GRN-008
+- [x] **REG-003** Cross-reference DepMap subtypes vs. PDX cohort subtypes — `COMPLETE_VERIFIED` (2026-10-11). Finding: NOT representative (χ²=12.87, p=0.0049) — the 26 CRISPR-tested lines are enriched for SCLC-N/Y, under-represent the cohort's dominant SCLC-A
+- [ ] **REG-004** Non-circular candidate-vs-marker distinction, applied to pruned network — `IMPLEMENTED_UNVERIFIED`; GRN-004, GRN-007, GRN-008, and GRN-011 all now complete — no input gap remains; applying the 3-tier framework to the full candidate list is Phase 5 implementation work, not started
+- [ ] **REG-005** Minimum-evidence rule for naming a "master regulator" — `NOT_STARTED`; GRN-007, GRN-008, GRN-011, and REG-003 all now satisfied as inputs (no remaining blocker) — writing and applying the rule itself is Phase 5 implementation work, not started
 - [ ] **REG-006** DepMap provenance doc (cross-link to DATA-005) — `NOT_STARTED`
 
 ## Computational reprogramming (Goal C) (PERT)

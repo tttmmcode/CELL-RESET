@@ -1,0 +1,480 @@
+{
+  "executed_at_utc": "2026-10-12T03:09:27.241434+00:00",
+  "marker_panels_used": {
+    "SCLC-A": [
+      "ASCL1",
+      "DLL3",
+      "SOX2"
+    ],
+    "SCLC-N": [
+      "NEUROD1",
+      "MYC"
+    ],
+    "SCLC-P": [
+      "POU2F3",
+      "ASCL2",
+      "AVIL",
+      "GNAT3",
+      "TRPM5"
+    ],
+    "SCLC-Y": [
+      "YAP1",
+      "WWTR1",
+      "VIM"
+    ]
+  },
+  "depmap_native_subtype_column_availability_for_sclc_lines": {
+    "lineage_subtype": 77,
+    "lineage_sub_subtype": 0,
+    "lineage_molecular_subtype": 0
+  },
+  "scoring_results": {
+    "all_77_sclc_lines": {
+      "n_lines_requested": 77,
+      "n_lines_with_ccle_expression_data": 50,
+      "dominant_subtype_counts": {
+        "SCLC-A": 26,
+        "SCLC-N": 11,
+        "SCLC-Y": 9,
+        "SCLC-P": 4
+      },
+      "per_line_calls": [
+        {
+          "DepMap_ID": "ACH-000800",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000729",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000179",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000871",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000749",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000358",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000594",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000530",
+          "dominant_subtype": "SCLC-Y"
+        },
+        {
+          "DepMap_ID": "ACH-000866",
+          "dominant_subtype": "SCLC-Y"
+        },
+        {
+          "DepMap_ID": "ACH-000586",
+          "dominant_subtype": "SCLC-Y"
+        },
+        {
+          "DepMap_ID": "ACH-000394",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000816",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000523",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000890",
+          "dominant_subtype": "SCLC-Y"
+        },
+        {
+          "DepMap_ID": "ACH-000399",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000187",
+          "dominant_subtype": "SCLC-P"
+        },
+        {
+          "DepMap_ID": "ACH-000639",
+          "dominant_subtype": "SCLC-P"
+        },
+        {
+          "DepMap_ID": "ACH-000670",
+          "dominant_subtype": "SCLC-Y"
+        },
+        {
+          "DepMap_ID": "ACH-000525",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000506",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-001386",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000129",
+          "dominant_subtype": "SCLC-Y"
+        },
+        {
+          "DepMap_ID": "ACH-000514",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000803",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-001549",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000297",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000912",
+          "dominant_subtype": "SCLC-Y"
+        },
+        {
+          "DepMap_ID": "ACH-000508",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000698",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000780",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000790",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000870",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000290",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000767",
+          "dominant_subtype": "SCLC-P"
+        },
+        {
+          "DepMap_ID": "ACH-000292",
+          "dominant_subtype": "SCLC-Y"
+        },
+        {
+          "DepMap_ID": "ACH-000355",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000610",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000752",
+          "dominant_subtype": "SCLC-Y"
+        },
+        {
+          "DepMap_ID": "ACH-000515",
+          "dominant_subtype": "SCLC-P"
+        },
+        {
+          "DepMap_ID": "ACH-000743",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000257",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000431",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000703",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000298",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000659",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000559",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000844",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000382",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000695",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000830",
+          "dominant_subtype": "SCLC-A"
+        }
+      ]
+    },
+    "26_sclc_lines_with_crispr_data": {
+      "n_lines_requested": 26,
+      "n_lines_with_ccle_expression_data": 23,
+      "dominant_subtype_counts": {
+        "SCLC-N": 8,
+        "SCLC-A": 8,
+        "SCLC-Y": 4,
+        "SCLC-P": 3
+      },
+      "per_line_calls": [
+        {
+          "DepMap_ID": "ACH-000800",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000871",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000749",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000866",
+          "dominant_subtype": "SCLC-Y"
+        },
+        {
+          "DepMap_ID": "ACH-000890",
+          "dominant_subtype": "SCLC-Y"
+        },
+        {
+          "DepMap_ID": "ACH-000187",
+          "dominant_subtype": "SCLC-P"
+        },
+        {
+          "DepMap_ID": "ACH-000639",
+          "dominant_subtype": "SCLC-P"
+        },
+        {
+          "DepMap_ID": "ACH-000525",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-001386",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000514",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-001549",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000912",
+          "dominant_subtype": "SCLC-Y"
+        },
+        {
+          "DepMap_ID": "ACH-000698",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000790",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000290",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000767",
+          "dominant_subtype": "SCLC-P"
+        },
+        {
+          "DepMap_ID": "ACH-000292",
+          "dominant_subtype": "SCLC-Y"
+        },
+        {
+          "DepMap_ID": "ACH-000355",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000515",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000257",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000431",
+          "dominant_subtype": "SCLC-N"
+        },
+        {
+          "DepMap_ID": "ACH-000559",
+          "dominant_subtype": "SCLC-A"
+        },
+        {
+          "DepMap_ID": "ACH-000695",
+          "dominant_subtype": "SCLC-A"
+        }
+      ]
+    }
+  },
+  "pdx_cohort_subtype_counts_malignant_only_source": "results/reports/annotation/annotation_report.json:part7_sclc_subtype_annotation.subtype_counts_malignant_only",
+  "pdx_cohort_subtype_counts_malignant_only": {
+    "NE_indeterminate": 20191,
+    "SCLC-A": 33960,
+    "SCLC-N": 6713,
+    "SCLC-P": 6078,
+    "SCLC-Y": 5587,
+    "ambiguous_non_NE": 39314,
+    "hybrid_SCLC-A_SCLC-N": 154,
+    "hybrid_SCLC-A_SCLC-P": 314,
+    "hybrid_SCLC-A_SCLC-Y": 141,
+    "hybrid_SCLC-N_SCLC-A": 118,
+    "hybrid_SCLC-N_SCLC-P": 42,
+    "hybrid_SCLC-N_SCLC-Y": 201,
+    "hybrid_SCLC-P_SCLC-A": 235,
+    "hybrid_SCLC-P_SCLC-N": 39,
+    "hybrid_SCLC-P_SCLC-Y": 33,
+    "hybrid_SCLC-Y_SCLC-A": 112,
+    "hybrid_SCLC-Y_SCLC-N": 132,
+    "hybrid_SCLC-Y_SCLC-P": 18
+  },
+  "comparisons_vs_pdx_cohort": {
+    "all_77_sclc_lines": {
+      "categories_compared": [
+        "SCLC-A",
+        "SCLC-N",
+        "SCLC-P",
+        "SCLC-Y"
+      ],
+      "depmap_observed_counts": {
+        "SCLC-A": 26,
+        "SCLC-N": 11,
+        "SCLC-P": 4,
+        "SCLC-Y": 9
+      },
+      "depmap_observed_proportions": {
+        "SCLC-A": 0.52,
+        "SCLC-N": 0.22,
+        "SCLC-P": 0.08,
+        "SCLC-Y": 0.18
+      },
+      "pdx_reference_counts": {
+        "SCLC-A": 33960,
+        "SCLC-N": 6713,
+        "SCLC-P": 6078,
+        "SCLC-Y": 5587
+      },
+      "pdx_reference_proportions": {
+        "SCLC-A": 0.6488593373839275,
+        "SCLC-N": 0.12826244793457908,
+        "SCLC-P": 0.11612977186747679,
+        "SCLC-Y": 0.10674844281401659
+      },
+      "n_depmap_lines_in_compared_categories": 50,
+      "n_depmap_lines_excluded_other_label": 0,
+      "n_pdx_cells_in_compared_categories": 52338,
+      "n_pdx_cells_excluded_other_label": 61044,
+      "chi2_statistic": 7.635533206004148,
+      "chi2_pvalue": 0.05417640457606899
+    },
+    "26_sclc_lines_with_crispr_data": {
+      "categories_compared": [
+        "SCLC-A",
+        "SCLC-N",
+        "SCLC-P",
+        "SCLC-Y"
+      ],
+      "depmap_observed_counts": {
+        "SCLC-A": 8,
+        "SCLC-N": 8,
+        "SCLC-P": 3,
+        "SCLC-Y": 4
+      },
+      "depmap_observed_proportions": {
+        "SCLC-A": 0.34782608695652173,
+        "SCLC-N": 0.34782608695652173,
+        "SCLC-P": 0.13043478260869565,
+        "SCLC-Y": 0.17391304347826086
+      },
+      "pdx_reference_counts": {
+        "SCLC-A": 33960,
+        "SCLC-N": 6713,
+        "SCLC-P": 6078,
+        "SCLC-Y": 5587
+      },
+      "pdx_reference_proportions": {
+        "SCLC-A": 0.6488593373839275,
+        "SCLC-N": 0.12826244793457908,
+        "SCLC-P": 0.11612977186747679,
+        "SCLC-Y": 0.10674844281401659
+      },
+      "n_depmap_lines_in_compared_categories": 23,
+      "n_depmap_lines_excluded_other_label": 0,
+      "n_pdx_cells_in_compared_categories": 52338,
+      "n_pdx_cells_excluded_other_label": 61044,
+      "chi2_statistic": 12.869397228368227,
+      "chi2_pvalue": 0.004927724919814302,
+      "expected_counts": {
+        "SCLC-A": 14.923764759830334,
+        "SCLC-N": 2.950036302495319,
+        "SCLC-P": 2.6709847529519664,
+        "SCLC-Y": 2.4552141847223816
+      },
+      "min_expected_count": 2.4552141847223816,
+      "chi2_approximation_reliable": false,
+      "exact_multinomial_gof_addendum_2026_10_12": {
+        "categories": [
+          "SCLC-A",
+          "SCLC-N",
+          "SCLC-P",
+          "SCLC-Y"
+        ],
+        "observed_counts": {
+          "SCLC-A": 8,
+          "SCLC-N": 8,
+          "SCLC-P": 3,
+          "SCLC-Y": 4
+        },
+        "expected_counts": {
+          "SCLC-A": 14.923764759830334,
+          "SCLC-N": 2.950036302495319,
+          "SCLC-P": 2.6709847529519664,
+          "SCLC-Y": 2.4552141847223816
+        },
+        "observed_chi2_statistic": 12.869397228368227,
+        "n_simulations": 500000,
+        "random_state": 0,
+        "exact_pvalue": 0.007368
+      }
+    }
+  }
+}

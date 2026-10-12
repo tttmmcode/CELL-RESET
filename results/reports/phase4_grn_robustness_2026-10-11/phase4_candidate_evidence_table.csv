@@ -1,0 +1,8 @@
+candidate,baseline_rank_pruned_k20,rank_regulator_excl_broad,rank_regulator_excl_narrow,rank_target_excl_broad,depmap_padj_fdr,depmap_direction_sclc_selectively_essential,depmap_line_set_representative_of_pdx_cohort,is_dissociation_stress_gene,resistance_specific_evidence,independent_of_discovery_signal,rank_cell_cycle_target_excl,depth_or_complexity_residually_associated,rank_dominant_dataset_excluded,status
+HES6,12,6,6,10,1.3e-05,True,False_p0.0049_2026-10-11,False,None,True,12,True_total_counts_rho0.417_complexity_rho-0.352,18_2026-10-12,discovery_stage_candidate_batch_composition_sensitive
+KLF6,13,,,16,0.00029,True,False_p0.0049_2026-10-11,True,None,True_but_confounded,13,True_total_counts_rho0.332,9_2026-10-12,confound_flagged
+FOS,1,,,2,0.0053,True,False_p0.0049_2026-10-11,True,None,True_but_confounded,1,True_total_counts_rho-0.307_complexity_rho0.317,2_2026-10-12,deprioritized_as_resistance_candidate
+JUN,3,,,4,0.29,True,False_p0.0049_2026-10-11,True,None,False_not_significant,3,False,3_2026-10-12,deprioritized
+JUNB,2,,,3,0.99,False,False_p0.0049_2026-10-11,True,None,False_not_significant,2,False,4_2026-10-12,deprioritized
+ASCL1,7,not_retested,not_retested,not_retested,0.67,True,False_p0.0049_2026-10-11,False,None,False_not_significant,7,False,30_2026-10-12,indeterminate_negative_finding_preserved_batch_composition_sensitive
+YBX1,4,not_tested,not_tested,1,0.13,True,False_p0.0049_2026-10-11,False,None,False_not_significant,4,True_complexity_rho-0.318,13_2026-10-12,exploratory_batch_composition_sensitive
