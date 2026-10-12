@@ -236,3 +236,22 @@ python -m pytest tests/grn/ -q                 # 121 passed (91 prior + 16 REG-0
 - REG-005's rule was applied by the script, not hand-computed; its per-clause JSON output was then independently spot-checked by hand for HES6/FOS/YBX1/ASCL1/KLF6/SOX4/ZNF706/INSM1 against the raw DepMap/stability numbers before being trusted.
 - A numeric error was caught and corrected during report drafting: an initial hand-estimate of "18 of 30 candidates composition-sensitive" was verified against the actual CSV and found to be wrong (actual: 22/30) — corrected before the final report was written, not left in.
 - PERT-001's NO-GO decision is a direct, literal application of `deadline_execution_plan.md`'s own pre-existing 5-condition rule to REG-005's actual output — not a new rule invented for this session.
+
+## Final scientific results audit and report preparation (2026-10-12)
+
+No code changes, no model refits, no registry-status changes. Purely a re-verification pass against existing artifacts plus two new report files. Commands actually run this session:
+
+```
+git log -1 --oneline; git status --short; git diff --stat   # confirmed HEAD 9c6bd65, only notebooks/results/ untracked, empty diff, matching expected state
+```
+
+- Every quantitative value cited in `phase5_final_audit_2026-10-12/claim_to_evidence_ledger.md` was re-read directly from its raw CSV/JSON source this session (not recalled from a prior session's narrative report): `reg004_reg005_candidate_table.csv` (all 30 rows), `grn008_stability_results.json`, `grn011_confounder_results.json`, `grn011_dominant_dataset_ranking_comparison.json`, `reg003_depmap_subtype_representativeness.json`.
+- Independently recounted the "22 of 30 candidates composition-sensitive" figure directly from `reg004_reg005_candidate_table.csv`'s `composition_sensitivity_material_change` column (22 True values) — matches the prior session's own corrected count exactly.
+- Independently re-derived the "12 of 15 DepMap-tested candidates not significant" and "3 significant (FOS, HES6, KLF6)" breakdown directly from the same CSV's `depmap_significant` column for ranks 1-15 — not previously stated this explicitly anywhere, now documented.
+- Checked `phase6_gate_assessment.md`'s prerequisite table against `deadline_execution_plan.md` lines 130-139's literal rule text verbatim — condition wording matches exactly, no paraphrase drift found.
+- Checked three literature citations used in source code (van den Brink et al. 2017 *Nat Methods*; Huynh-Thu et al. 2010 *PLoS ONE*; Lambert et al. 2018 *Cell* 172(4):650-665) against established bibliographic knowledge — all three check out (correct journal, year, title); none altered.
+- Searched the full repository for any claim about SCLC relapse rates — none found anywhere in code, reports, or README. Flagged in the ledger (CLM-20) as a gap to fill carefully (with a specific cohort citation), not an error to fix now.
+- Flagged (CLM-21) that the README's four-subtype SCLC terminology (ASCL1/NEUROD1/POU2F3/YAP1) lacks an attached citation in the README itself — standard field terminology, not fabricated by this project, but not yet traceable to a specific reference from the README text alone.
+- No defect requiring a code or threshold change was found this session — unlike the two prior sessions, which each found and fixed at least one genuine error (ASCL1's stale rank claim; the REG-005 test bug). This absence is reported directly rather than manufacturing a finding.
+- Did not re-run the test suite: no source code was modified this session, so the prior session's fresh result at this same commit (`9c6bd65`, 333 passed, 0 failed, 244.65s) remains current and was not stale-cited without noting its origin.
+- Produced `results/reports/phase5_final_audit_2026-10-12/claim_to_evidence_ledger.md` (22 claims, each traced to source) and `.../final_report_results_draft.md` (an 8-section judge-readable results narrative, explicitly labeled DRAFT and not a completion of DOC-005, which remains `NOT_STARTED` pending DOC-002/003/004).
