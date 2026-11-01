@@ -40,7 +40,6 @@ def _parse_gene_symbol(column_name: str) -> str:
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    sample_info = pd.read_csv(REFERENCE_DIR / "sample_info.csv")
     sclc_lines = load_sclc_cell_lines(REFERENCE_DIR)
     sclc_ids = set(sclc_lines["DepMap_ID"])
     logger.info("Loaded %d SCLC lines (Subtype == 'Small Cell Lung Cancer (SCLC)')", len(sclc_ids))

@@ -49,7 +49,7 @@ if TYPE_CHECKING:
 
 from cellreset.annotation.marker_expression import load_marker_expression
 from cellreset.constants import PROCESSED_DIR, SINGLE_CELL_SUBDIR
-from cellreset.validation.tf_panel import load_tf_panel, run_tf_coverage_report
+from cellreset.validation.tf_panel import load_tf_panel
 
 from .exceptions import GenePanelError
 from .types import GenePanelConfig
@@ -108,7 +108,6 @@ def build_grn_input_matrix(
     config = config or GenePanelConfig()
 
     tf_panel = load_tf_panel()
-    tf_coverage = run_tf_coverage_report(list(adata.var_names), single_cell_dir)
 
     if restrict_targets_to is not None:
         restrict_set = set(restrict_targets_to) | set(tf_panel)  # TFs always kept as candidate targets too

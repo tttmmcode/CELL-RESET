@@ -82,7 +82,6 @@ def score_cell_line_subtypes(
 
     expr = ccle_expression.set_index(id_column)
     scores = pd.DataFrame(index=expr.index)
-    n_panels_with_no_data = pd.Series(0, index=expr.index)
 
     for subtype, genes in marker_panels.items():
         available = [g for g in genes if g in expr.columns]
@@ -95,6 +94,7 @@ def score_cell_line_subtypes(
         scores[f"score_{subtype}"] = z.mean(axis=1)
 
     score_cols = [f"score_{s}" for s in sorted(marker_panels)]
+    scores["n_panels_with_no_data"] = scores[score_cols].isna().sum(axis=1).astype(int)
     valid_mask = scores[score_cols].notna().any(axis=1)
 
     def _argmax_row(row: pd.Series) -> Any:

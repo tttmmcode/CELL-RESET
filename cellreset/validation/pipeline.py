@@ -28,7 +28,6 @@ import time
 import numpy as np
 import scipy.sparse as sp
 import anndata as ad
-import pandas as pd
 
 from cellreset.constants import ANNOTATED_DIR, PROCESSED_DIR, RESULTS_DIR, SINGLE_CELL_SUBDIR
 from cellreset.annotation.marker_expression import load_marker_expression

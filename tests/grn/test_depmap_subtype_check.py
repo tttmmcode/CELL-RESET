@@ -41,6 +41,18 @@ def test_score_cell_line_subtypes_marks_no_data_when_all_panels_missing():
     result = score_cell_line_subtypes(df, _PANELS)
 
     assert result["dominant_subtype"].iloc[0] == "no_data"
+    # Both panels (SCLC-A, SCLC-N) have zero available marker genes for this input.
+    assert result["n_panels_with_no_data"].iloc[0] == 2
+
+
+def test_score_cell_line_subtypes_reports_n_panels_with_no_data_per_row():
+    # DLL3/NEUROD1 absent entirely -> SCLC-N has zero available genes for every row.
+    df = pd.DataFrame({"DepMap_ID": ["L1", "L2"], "ASCL1": [5.0, 1.0]})
+
+    result = score_cell_line_subtypes(df, _PANELS)
+
+    assert "n_panels_with_no_data" in result.columns
+    assert list(result["n_panels_with_no_data"]) == [1, 1]
 
 
 def test_score_cell_line_subtypes_rejects_missing_id_column():

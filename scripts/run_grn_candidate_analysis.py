@@ -12,7 +12,6 @@ Usage: python scripts/run_grn_candidate_analysis.py
 
 from __future__ import annotations
 
-import json
 import logging
 
 import pandas as pd
@@ -22,8 +21,6 @@ from cellreset.grn.network_qc import summarize_network
 from cellreset.grn.candidate_scoring import score_candidates
 from cellreset.grn.depmap_validation import validate_candidates_against_depmap
 from cellreset.grn.priority_targets import build_priority_target_genes
-from cellreset.grn.types import GenePanelConfig
-from cellreset.validation.tf_panel import run_tf_coverage_report
 from cellreset.ingestion.save import save_json
 
 logging.basicConfig(level=logging.INFO, format="[%(levelname)s] %(message)s")

@@ -33,7 +33,6 @@ from pathlib import Path
 from typing import Any
 import logging
 
-import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu
 from statsmodels.stats.multitest import multipletests

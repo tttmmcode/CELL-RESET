@@ -2,7 +2,7 @@
 CELL-RESET v8.0
 ================
 
-Main entry point for the CELL-RESET project.
+Main entry point for Phase 1 (data ingestion) of the CELL-RESET project.
 
 Responsibilities
 ----------------
@@ -10,7 +10,10 @@ Responsibilities
 - Run the ingestion pipeline.
 - Report fatal pipeline errors.
 
-This is the ONLY file that should be run manually.
+This runs Phase 1 only. Later phases (preprocessing, annotation,
+trajectory, GRN, and all downstream analyses) are each run via their
+own script under scripts/ or the corresponding notebook under
+notebooks/ -- there is not yet one script that runs every phase.
 
 Usage
 -----
@@ -22,7 +25,6 @@ from __future__ import annotations
 import logging
 import sys
 from datetime import datetime
-from pathlib import Path
 
 from cellreset.constants import (
     PROJECT_NAME,

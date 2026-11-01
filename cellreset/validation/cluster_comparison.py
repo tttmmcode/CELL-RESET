@@ -131,8 +131,6 @@ def compare_two_clusters(
     else:
         cc_genes = list(CELL_CYCLE_MARKERS)
 
-    extra_cols = tuple(c for c in ("score_dissociation_stress", "score_hr_repair", "score_cell_cycle") if c in adata.obs.columns)
-
     per_cluster: dict[str, Any] = {}
     for cl in (cluster_a, cluster_b):
         sub = adata.obs[cluster_key_vals == cl]

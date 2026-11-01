@@ -200,9 +200,16 @@ All analyses are fully modular and reproducible.
 To run the pipeline:
 
 ```bash
-python scripts/run_pipeline.py
+python main.py
+```
 
-Each stage can also be executed independently via notebooks.
+`main.py` runs Phase 1 (data ingestion) end-to-end; it is currently the
+only single-command entry point. Phases 2 onward (preprocessing,
+annotation, trajectory, GRN, and all later analyses) are each run via
+their own script under `scripts/` or the corresponding notebook under
+`notebooks/` — there is not yet one script that runs every phase
+back-to-back. Each stage can also be executed independently via
+notebooks.
 
 👤 Author
 

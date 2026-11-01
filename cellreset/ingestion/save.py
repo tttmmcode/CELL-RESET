@@ -246,7 +246,7 @@ def save_validation_report(
 
     except Exception as exc:
         raise SaveError(
-            f"Unable to save validation report."
+            f"Unable to save validation report: {output_path}"
         ) from exc
 
     return output_path

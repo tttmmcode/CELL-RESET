@@ -78,7 +78,31 @@ def main() -> None:
 
     baseline_dense = pd.read_csv(GRN_DIR / "grn_network_edges.csv")
     baseline_pruned = pd.read_csv(GRN_DIR / "grn_network_edges_pruned_top20.csv")
+
+    # Baseline reproduction check (same discipline as GRN-007's "baseline
+    # reproduction" section): the discovery-tier ranks stored in
+    # grn_pruning_report_2026-10-11.json must still match a fresh
+    # re-derivation from the pruned-network CSV it was itself scored
+    # from -- confirmed, not assumed, before those stored ranks are used
+    # as every candidate's `baseline_rank` for every stability axis below.
     baseline_ranking = full_regulator_ranking(baseline_pruned)
+    baseline_rank_lookup = dict(zip(baseline_ranking["TF"], baseline_ranking["rank"]))
+    rank_mismatches = [
+        (entry["regulator"], entry["network_evidence"]["rank_by_network_centrality"], baseline_rank_lookup.get(entry["regulator"]))
+        for entry in discovery_candidates[:TOP_N]
+        if baseline_rank_lookup.get(entry["regulator"]) != entry["network_evidence"]["rank_by_network_centrality"]
+    ]
+    if rank_mismatches:
+        raise ValueError(
+            f"Baseline rank mismatch between grn_pruning_report_2026-10-11.json and a fresh "
+            f"re-derivation from grn_network_edges_pruned_top20.csv for {len(rank_mismatches)} "
+            f"candidate(s) (regulator, stored_rank, recomputed_rank): {rank_mismatches}. "
+            "The discovery-tier evidence source may be stale relative to the baseline network file."
+        )
+    logger.info(
+        "Baseline reproduction check passed: all %d candidates' stored ranks match a fresh re-derivation "
+        "from grn_network_edges_pruned_top20.csv.", min(TOP_N, len(discovery_candidates)),
+    )
 
     seed1_dense = pd.read_csv(SEED1_DIR / "grn_network_edges_seed1.csv")
     seed1_pruned, _ = prune_top_k_per_target(seed1_dense, PruningConfig(top_k_per_target=K))

@@ -60,7 +60,6 @@ def sweep_malignant_threshold(adata: "AnnData", config: SensitivityConfig, basel
 
     malignant_score = adata.obs["score_malignant_ne"].to_numpy()
     ptprc = adata.obs["ptprc_expression"].to_numpy()
-    cluster = adata.obs[config.focal_cluster_key].astype(str).to_numpy()
     baseline_is_malignant = adata.obs["is_malignant"].to_numpy()
 
     results = []
