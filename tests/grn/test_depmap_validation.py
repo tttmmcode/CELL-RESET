@@ -45,7 +45,7 @@ def test_validate_candidates_detects_selective_essentiality(tmp_path):
     assert result["n_statistical_tests_run"] == 2
 
     essential = result["per_gene"]["GENE_ESSENTIAL"]
-    assert essential["sclc_more_essential_than_pan_cancer_direction"] is True
+    assert essential["sclc_selectively_essential_direction"] is True
     assert essential["sclc_mean_is_essential_by_absolute_threshold"] is True  # mean ~-1.5, well past the -0.5 threshold
     assert essential["significant_after_fdr_correction"] is True
 

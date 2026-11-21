@@ -1,6 +1,8 @@
 # CELL-RESET v8.0 — Final Report Results Section (DRAFT)
 
-Date: 2026-10-12. **Status: DRAFT contribution toward DOC-005** (`feature_registry.csv`: "Final manuscript/technical report + abstract + reference list," currently `NOT_STARTED`, depends on DOC-002/DOC-003/DOC-004 — none of which exist yet). This document is not DOC-005 itself and the project/reporting phase is not being marked complete by writing it. It is a judge-readable results narrative built directly from verified artifacts, intended as the results section once DOC-002–004 close the remaining gaps (an abstract, regenerated headline figures, and a formal limitations section are still outstanding).
+Date: 2026-10-12, updated 2026-11-21. **Status: DRAFT contribution toward DOC-005** (`feature_registry.csv`: "Final manuscript/technical report + abstract + reference list"). DOC-002 (`statistics_appendix.md`, same folder) and DOC-004 (Section 8 below) are now complete; DOC-003 (regenerated figures) remains outstanding. This document is not DOC-005 itself.
+
+Every effect size/sensitivity-test number cited in Sections 3–6 below is a summary of the full table in `statistics_appendix.md` (DOC-002) — consult that file for uncertainty ranges and exact source references, not just the single headline value repeated here.
 
 Every number below is traced in `claim_to_evidence_ledger.md`. Evidence-type tags: **[data]** = directly observed, **[stat]** = a statistical test result, **[model]** = a computational model's output (a rank or fitted importance), **[lit]** = literature background, not a CELL-RESET result.
 
@@ -15,6 +17,12 @@ CELL-RESET integrates single-cell RNA-seq from three GEO series (GSE281740, GSE1
 ## 2. Cellular-state findings
 
 This report does not add new cell-state findings beyond what the project's Phase 1–4 work already established (summarized in `scientific_validity_matrix.md`'s Goal A rows, not re-verified here since no new cell-state analysis was run this session). For completeness, the state-level result most relevant to interpreting GRN candidates is: Cluster 5's top marker genes substantially overlap the dissociation-induced stress panel (van den Brink et al. 2017) **[lit]** and are flagged as likely-artifact, not drug-exposure-associated biology **[data]** — the same gene category (FOS/JUN/JUNB/FOSB/EGR1/ATF3) recurs as a confound at the GRN level in Section 5 below. No cell-state claim in this section was generated or re-tested by this audit.
+
+Two internal contradictions in cluster 7's own headline characterization, previously tracked only in the audit corpus, are carried forward here explicitly rather than left for a reader to discover by comparing documents (ANNOT-008, ANNOT-009):
+
+- **Cluster 7's subtype-identity rank is not robust to VIM removal, even though its resistance-score rank is.** Under the circularity test that removes VIM from the EMT/plasticity score, cluster 7's *resistance*-score rank drops from 2nd to 3rd (a real, disclosed sensitivity, already noted above) — but its *subtype-identity* (SCLC-Y) rank collapses far further, from 1st to 10th, under the identical perturbation. These are two different rankings responding very differently to the same marker removal, and both numbers are reported together deliberately: cluster 7's resistance-score elevation and its SCLC-Y subtype call should be treated as separately-supported claims, not a single robust finding.
+- **Cluster 7's "dominant SCLC-Y subtype" label is driven by a separate marker-gene-set scoring pass, not by the cluster's own top differential genes** (DEF-005): its SCLC-Y gene-set score is elevated relative to other clusters, but the cluster's own top-30 differentially expressed genes are predominantly ribosomal/ubiquitin-pathway genes, not SCLC-Y markers. Both findings are reported together deliberately — "SCLC-Y score elevated" and "subtype identity confirmed by the cluster's own defining genes" are different claims, and only the first is currently supported.
+- **The pipeline's own automated `priority_ranking` does not rank cluster 7 first — it ranks cluster 5 first**, the same cluster flagged above as a likely dissociation-stress artifact. This is a genuine disagreement between the pipeline's composite `priority_score` formula (which does not down-weight artifact-flagged clusters) and this report's own headline framing of cluster 7. The override is not made silently: cluster 7, not cluster 5, is used throughout this report because cluster 5's elevated priority score is itself explained by the stress-artifact flag above, while cluster 7's resistance-score elevation (0.315 SD, malignant-only) survives three of its four robustness checks and is not artifact-flagged on the same dissociation-stress test. The `priority_score` formula itself was not revised to reflect this judgment, so a reader consulting `annotation_report.json` directly will see cluster 5 ranked first and should understand why this report does not follow that ranking.
 
 ## 3. Gene-regulatory-network results
 
@@ -74,15 +82,41 @@ The project's own pre-existing, literal five-condition decision rule for authori
 
 The rule requires all five conditions; two are false. **Decision: NO-GO for Phase 6.** This is a rule-driven outcome, not an independent judgment call made by this report — condition 2 is the direct output of REG-005's own pre-committed rule, and condition 3 was already false before this analysis existed. No perturbation analysis, drug-reversal scoring, or new data acquisition has been performed or is implied as forthcoming.
 
-## 8. Limitations and future work, in priority order
+## 8. Limitations and future work (DOC-004)
 
-1. **Composition sensitivity is untested beyond the single dominant sample.** An exhaustive 24-way leave-one-dataset-out sweep would clarify whether HES6's (and YBX1's, ASCL1's) sensitivity is specific to this one sample or a general property of the network. Not run (resource-bounded; estimated ≈17 hours of serial compute).
-2. **The composition effect is confounded with a 29% cell-count reduction.** A composition-matched random subsample of equal size would separate these two effects. Not run.
-3. **No external, cross-dataset GRN replication exists.** Every result in this report comes from one PDX cohort's single-cell data; DepMap is the only independent validation source used, and its own representativeness has now been shown to be imperfect (Section 6).
-4. **DepMap evidence covers only 15 of the 30 top candidates** (the ranks REG-002 happened to test); the remaining 15 are `INSUFFICIENT_EVIDENCE` on that axis specifically, never defaulted to a pass or fail.
-5. **No perturbation, reversal, or functional validation of any kind exists for any candidate** — every claim in this report is correlative/associative or model-predicted, never causal or experimentally confirmed.
-6. **The 1,390-gene TF panel and 192-gene curated target panel are not genome-wide** — a candidate absent from either panel could not have been detected regardless of its true biological importance.
-7. **A formal limitations section (DOC-004), regenerated headline figures (DOC-003), and an abstract/reference list (DOC-002) remain outstanding** before this draft can be promoted to DOC-005 itself.
+Every item below is cross-checked against `scientific_risk_register.md` as of 2026-11-21; items that register marks `Closed`/`Mostly closed` are not repeated here as open limitations, only as context where relevant.
+
+### 8.1 Cohort and data-scope limitations
+
+1. **Single PDX cohort throughout.** Every finding in this report — cell states, trajectory, the GRN, all candidate evidence — comes from one integrated single-cell cohort (GSE281740, GSE138267, GSE164404). No independent patient or model-system cohort has been analyzed.
+2. **No IC50/viability or other measured drug-response phenotype exists anywhere in the data.** "Resistance score" is a computed, marker-based composite, not a measured functional outcome; this distinction is maintained throughout but is itself a ceiling on what any finding here can claim.
+3. **Treatment/drug-exposure is encoded only implicitly**, via `dataset_name` string matching, not an explicit structured column (R13) — a real risk of silent miscoding if a future dataset's naming convention doesn't match the existing heuristic.
+4. **Treatment, cell type, and dataset-of-origin may be confounded** (R14): a given treatment condition may exist in only one source dataset, which could inflate apparent treatment effects that are actually batch effects. Not formally decomposed.
+5. **Only 2 independently-derived pseudotime roots were tested** (R8); the "root-sensitive" conclusion (ρ=−0.26 in overall cluster ordering) generalizes from n=2, not a systematic root sweep.
+6. **Pseudobulk sample sizes (7–24 replicates per comparison group)** are adequate to run DESeq2 correctly but not to claim population-level generalizability beyond this cohort (R11).
+6b. **A same-cell-line naive-vs-treated resistance-score comparison exists** (`resistance.py`, malignant-cells-only, paired by `cell_line` across different `treatment_class` samples; saved in `annotation_report.json`, visualized in `results/figures/annotation/paired_treatment_comparison.png`) — this is the closest available approximation to a matched pre/post comparison, but it is cross-sectional (different samples/timepoints from the same PDX line under different conditions), not longitudinal single-tumor pre/post-relapse tracking.
+7. **DepMap is the only independent validation source used anywhere in this project**, and its own cohort-representativeness relative to this PDX cohort has been checked and found imperfect (Section 6; R15, closed as "checked," not as "resolved favorably").
+
+### 8.2 GRN and candidate-evidence limitations
+
+8. **Composition sensitivity is untested beyond the single dominant sample.** An exhaustive 24-way leave-one-dataset-out sweep would clarify whether HES6's (and YBX1's, ASCL1's) sensitivity is specific to this one sample or a general property of the network. Not run this cycle (resource-bounded; estimated ≈17 hours of serial compute).
+9. **The composition effect is confounded with a 29% cell-count reduction.** A composition-matched random subsample of equal size would separate these two effects. Not run this cycle.
+10. **DepMap evidence covers only 15 of the 30 top candidates** (the ranks REG-002 happened to test); the remaining 15 are `INSUFFICIENT_EVIDENCE` on that axis specifically, never defaulted to a pass or fail.
+11. **No perturbation, reversal, or functional validation of any kind exists for any candidate** — every claim in this report is correlative/associative or model-predicted, never causal or experimentally confirmed.
+12. **The 1,390-gene TF panel and 192-gene curated target panel are not genome-wide** — a candidate absent from either panel could not have been detected regardless of its true biological importance.
+13. **The native ExtraTrees (GENIE3-equivalent) substitution for GRNBoost2/arboreto is this project's own methodological judgment**, not an independently peer-reviewed equivalence claim for this specific use (R16).
+14. **Multiple-testing correction (BH-FDR) was applied across exactly the 15 candidates REG-002 tested together** — it has not been re-derived for any future, larger candidate set (R9).
+
+### 8.3 Technical and reproducibility limitations (disclosed, not fixed, as of the Nov 28 freeze)
+
+15. **The ingestion run that actually produced the current `data/processed/single_cell/*` files has no matching complete log** (R21/DATA-003) — every downstream number has been independently verified against the data itself, not against a log, so this does not put any reported figure in doubt, but the ingestion *process* is not fully log-auditable. Formally accepted, not fixed, for this deadline (`defect_register.md` DEF-011).
+16. ~~The `results/` directory is entirely untracked in git~~ — **corrected 2026-11-21**: `results/reports/` (all report JSON/MD this project's findings live in) has in fact been git-tracked since commit `a13cc95`, confirmed empirically (74 tracked files); this item was stale, carried over from an earlier audit that was never re-checked. Only `results/figures/` and `results/logs/` remain untracked, by design (R17, re-closed).
+17. One zero-byte legacy shadow module (`cellreset/perturbation.py`) remains alongside the real subpackages that superseded the project's original design (R22) — the other three (`preprocessing.py`, `optimization.py`, `visualization.py`) were confirmed unreachable and removed 2026-11-21 (REPRO-005). `perturbation.py` is left in place pending a disposition decision, not unilaterally deleted despite PERT-001's NO-GO.
+18. ~800MB duplicated between `data/raw/{CCLE_expression,CRISPRGeneEffect}.csv` and their `data/processed/reference/` copies, and a 217MB superseded `Raw.h5ad` (R23/R24) — disk-hygiene items awaiting an explicit keep/delete decision from the project owner, not made unilaterally.
+
+### 8.4 Explicitly out of scope, by decision rather than omission
+
+19. **Phase 6 (perturbation/reprogramming modeling) remains NO-GO**, per the project's own pre-committed five-condition decision rule (Section 7). This is a decision already made, not a gap to close before the deadline, and nothing in this plan revisits it.
 
 ---
 

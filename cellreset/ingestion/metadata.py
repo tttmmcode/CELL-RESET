@@ -61,7 +61,12 @@ def extract_metadata(
 
     metadata = Metadata(
         dataset_name=dataset.name,
-        source_path=str(dataset.path),
+        # .resolve() normalizes drive-letter/path-segment casing to the OS's
+        # canonical form (DEF-013/REPRO-007) -- without it, source_path's
+        # exact string varies depending on how the pipeline was invoked
+        # (e.g. "c:\..." vs "C:\...", confirmed identical after resolution),
+        # a spurious inconsistency with no scientific meaning.
+        source_path=str(dataset.path.resolve()),
         file_type=dataset.file_type.value,
         file_size=dataset.size_bytes,
         cells=n_rows,

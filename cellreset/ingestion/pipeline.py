@@ -217,7 +217,9 @@ def run_pipeline(
             results["outputs"].append({
                 "dataset": ds.name,
                 "category": ds.category.value,
-                "files": {key: str(path) for key, path in outputs.items()},
+                # .resolve() for the same drive-letter/casing-normalization
+                # reason as metadata.py's source_path (DEF-013/REPRO-007).
+                "files": {key: str(path.resolve()) for key, path in outputs.items()},
             })
 
         # ====================================================

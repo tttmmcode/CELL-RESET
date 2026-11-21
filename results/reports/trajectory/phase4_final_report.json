@@ -1,4 +1,5 @@
 {
+    "_provenance_note": "Hand-assembled (2026-11-21, TRAJ-005/DEF-022) from trajectory_report.json and cluster5_vs_cluster7.json -- no script in this repository auto-generates this file; every value below was copied from those two source files, not recomputed.",
     "cluster_5_vs_7_topology_cross_reference": {
         "mean_pseudotime_by_cluster_per_root": {
             "evidence": "COMPUTED (already-run Phase 4 DPT, not recomputed)",

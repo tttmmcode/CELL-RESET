@@ -26,7 +26,7 @@ class CellScopeError(GRNError):
 
 
 class NetworkInferenceError(GRNError):
-    """Raised when GRNBoost2/arboreto network inference fails."""
+    """Raised when GRN network inference (ExtraTreesRegressor, the GENIE3-equivalent GRNBoost2/arboreto was replaced with) fails."""
     pass
 
 

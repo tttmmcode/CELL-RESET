@@ -42,7 +42,7 @@ if TYPE_CHECKING:
     from anndata import AnnData
 
 from cellreset.annotation.marker_expression import score_genes_n_bins
-from .exceptions import ValidationError
+from .exceptions import PseudobulkError, ValidationError
 from .pseudobulk import build_pseudobulk, run_pseudobulk_de
 from .types import PseudobulkConfig
 
@@ -242,9 +242,15 @@ def compare_two_clusters(
                 profile_rho, "COMPUTED (whole-transcriptome pseudobulk profile similarity, malignant cells only)",
             ),
         }
-    except Exception as exc:
+    except (PseudobulkError, KeyError) as exc:
+        # Narrowed from a bare `except Exception` (DEF-025/STAT-005): these are
+        # the two EXPECTED failure modes (a documented pseudobulk-construction
+        # problem, e.g. too few replicates; or a missing obs column/layer for
+        # this specific cluster pair) -- anything else (AttributeError,
+        # TypeError, etc.) is a real bug and must propagate, not be silently
+        # reported as if this comparison were merely "skipped."
         logger.warning("Pseudobulk comparison between %s and %s failed/skipped: %s", cluster_a, cluster_b, exc)
-        pseudobulk_result = {"error": str(exc)}
+        pseudobulk_result = {"error": str(exc), "error_type": type(exc).__name__}
 
     result: dict[str, Any] = {
         "cluster_a": cluster_a,

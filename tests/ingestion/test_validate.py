@@ -97,6 +97,41 @@ def test_validate_duplicates_detects_duplicate_genes():
     assert dup_genes == 1
 
 
+def test_validate_duplicates_logs_and_returns_zero_on_expected_failure(monkeypatch, caplog):
+    """STAT-006/DEF-026: a documented, expected np.unique failure (e.g. a
+    dtype/shape issue) must still return 0 (unchanged contract) but log an
+    explicit warning distinguishing it from a genuine zero-duplicates result."""
+    import cellreset.ingestion.validate as validate_module
+
+    def _raise_value_error(*args, **kwargs):
+        raise ValueError("simulated np.unique failure")
+
+    monkeypatch.setattr(validate_module.np, "unique", _raise_value_error)
+    matrix = np.array([[1.0, 2.0], [3.0, 4.0]])
+
+    with caplog.at_level("WARNING"):
+        result = validate_duplicates(matrix, axis=0)
+
+    assert result == 0
+    assert any("could not run" in rec.message for rec in caplog.records)
+
+
+def test_validate_duplicates_unexpected_bug_propagates_not_silently_caught(monkeypatch):
+    """STAT-006/DEF-026 regression: narrowing from a bare `except Exception`
+    means a genuine bug (not an expected np.unique failure mode) must raise,
+    not be silently reported as a zero-duplicates result."""
+    import cellreset.ingestion.validate as validate_module
+
+    def _raise_unexpected_bug(*args, **kwargs):
+        raise AttributeError("simulated unrelated programming bug")
+
+    monkeypatch.setattr(validate_module.np, "unique", _raise_unexpected_bug)
+    matrix = np.array([[1.0, 2.0], [3.0, 4.0]])
+
+    with pytest.raises(AttributeError, match="simulated unrelated programming bug"):
+        validate_duplicates(matrix, axis=0)
+
+
 def test_validate_dataset_reports_duplicate_names():
     matrix = np.array([[1.0, 2.0], [3.0, 4.0]])
 

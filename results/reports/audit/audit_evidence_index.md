@@ -255,3 +255,24 @@ git log -1 --oneline; git status --short; git diff --stat   # confirmed HEAD 9c6
 - No defect requiring a code or threshold change was found this session — unlike the two prior sessions, which each found and fixed at least one genuine error (ASCL1's stale rank claim; the REG-005 test bug). This absence is reported directly rather than manufacturing a finding.
 - Did not re-run the test suite: no source code was modified this session, so the prior session's fresh result at this same commit (`9c6bd65`, 333 passed, 0 failed, 244.65s) remains current and was not stale-cited without noting its origin.
 - Produced `results/reports/phase5_final_audit_2026-10-12/claim_to_evidence_ledger.md` (22 claims, each traced to source) and `.../final_report_results_draft.md` (an 8-section judge-readable results narrative, explicitly labeled DRAFT and not a completion of DOC-005, which remains `NOT_STARTED` pending DOC-002/003/004).
+
+## Deadline sprint toward 2026-11-28 (2026-11-21)
+
+Commands/evidence actually run this session:
+
+```
+python -m pytest tests/ -q                                            # 334 passed (baseline, before this session's fixes)
+python -m pytest tests/grn tests/ingestion tests/validation -q        # 211 passed (targeted, after GRN-009/010/REPRO-002 fixes)
+python scripts/run_grn_candidate_analysis.py                           # re-run after GRN-009 rename; diffed old vs new candidate_analysis.json byte-for-byte except the new sclc_mean_is_essential_by_absolute_threshold field
+python scripts/run_reg004_reg005_scoring.py                            # re-run twice this session (once after the baseline-reproduction check was added, once after GRN-009's fix); both times byte-identical to prior output except timestamp
+python -m pytest tests/validation/test_cluster_comparison.py -q       # 6 passed (4 original + 2 new STAT-005 regression tests)
+python -m pytest tests/ingestion/test_validate.py -q                   # 16 passed (14 original + 2 new STAT-006 regression tests)
+python -m pytest tests/ingestion/ -q                                   # 61 passed (after REPRO-007's path-normalization fix)
+scripts/run_grn_determinism_check.py (GRN-005)                         # launched in background, same-seed re-run; two memory readings (948MB, 1.59GB) taken before launch, both within the band GRN-008's successful serial refit already survived
+```
+
+- Independently verified, by direct code read, that GRN-009's field-name mismatch was a **live latent bug**, not cosmetic: `depmap_validation.py`'s current code wrote `sclc_more_essential_than_pan_cancer_direction`, while `reg004_scoring.py`/`reg005_decision_rule.py` read `sclc_selectively_essential_direction` from the same dict — confirmed this would raise `KeyError` on any fresh re-run, by checking it actually was the saved JSON's key (already correct, from an older code version) that let the pipeline work at all until now.
+- Confirmed via direct Python import test (`cellreset.preprocessing.__file__` resolving to the real subpackage's `__init__.py`) that the flat `cellreset/preprocessing.py` zero-byte file was unreachable/fully shadowed before deleting it — not assumed from the registry's prior claim alone.
+- Confirmed via direct code read (`resistance.py:158-162`) that `treatment_class` genuinely is constructed by string-parsing `dataset_name` — DATA-004 marked `FAILED` (not falsely `COMPLETE_VERIFIED`) with this specific evidence, consistent with R13's standing concern.
+- Two citations verified via a real two-stage web-fetch agent search (first attempt hit Nature.com login walls on both candidate DOIs; second attempt via PubMed succeeded): Rudin et al. 2019 (PMID 30926931, confirmed) and SCLC-specific 5-year survival (~9%, SEER via ACS, confirmed, distinct from the all-lung-cancer 29.5% figure that must not be substituted for it). The abstract's "relapse within 2 years" remains unconfirmed after two genuine search attempts — flagged, not fabricated, as this session's single most important open item.
+- `project_structure.txt` regenerated as a curated, hand-written, dated overview rather than a raw `tree` dump (which would have required including `data/`/`results/`/`venv/`'s thousands of files to be a literal "regeneration," judged not worth doing for a documentation-only file).

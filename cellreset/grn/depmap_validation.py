@@ -111,7 +111,7 @@ def validate_candidates_against_depmap(
             # Direction only -- SCLC mean numerically lower than
             # pan-cancer mean. Does NOT by itself mean "essential": two
             # near-zero (non-essential) means can still satisfy this.
-            "sclc_more_essential_than_pan_cancer_direction": None,
+            "sclc_selectively_essential_direction": None,
             "pvalue_raw": None,
         }
 
@@ -120,7 +120,7 @@ def validate_candidates_against_depmap(
             # are significantly LOWER (more essential) than pan-cancer.
             stat, pval = mannwhitneyu(sclc_scores, other_scores, alternative="less")
             entry["pvalue_raw"] = float(pval)
-            entry["sclc_more_essential_than_pan_cancer_direction"] = bool(sclc_scores.mean() < other_scores.mean())
+            entry["sclc_selectively_essential_direction"] = bool(sclc_scores.mean() < other_scores.mean())
             pvals.append(pval)
             gene_order.append(gene)
         else:

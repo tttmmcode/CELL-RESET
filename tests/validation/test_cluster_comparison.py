@@ -1,7 +1,8 @@
 import pytest
 
+import cellreset.validation.cluster_comparison as cluster_comparison
 from cellreset.validation.cluster_comparison import compare_two_clusters, leave_one_sample_out_sensitivity
-from cellreset.validation.exceptions import ValidationError
+from cellreset.validation.exceptions import PseudobulkError, ValidationError
 
 from .conftest import annotated_fixture  # noqa: F401
 
@@ -37,6 +38,39 @@ def test_compare_two_clusters_raises_on_unknown_cluster(annotated_fixture):
     adata = annotated_fixture["adata"]
     with pytest.raises(ValidationError):
         compare_two_clusters(adata, "does_not_exist", "0")
+
+
+def test_compare_two_clusters_pseudobulk_error_is_caught_and_reported(annotated_fixture, monkeypatch):
+    """STAT-005/DEF-025: a documented, expected PseudobulkError must still be
+    caught and reported as pseudobulk_comparison['error'], not propagate."""
+    adata = annotated_fixture["adata"]
+    a, b = _two_real_clusters(adata)
+
+    def _raise_pseudobulk_error(*args, **kwargs):
+        raise PseudobulkError("too few replicates for this cluster pair")
+
+    monkeypatch.setattr(cluster_comparison, "build_pseudobulk", _raise_pseudobulk_error)
+
+    result = compare_two_clusters(adata, a, b)
+
+    assert result["pseudobulk_comparison"]["error_type"] == "PseudobulkError"
+    assert "too few replicates" in result["pseudobulk_comparison"]["error"]
+
+
+def test_compare_two_clusters_unexpected_bug_propagates_not_silently_caught(annotated_fixture, monkeypatch):
+    """STAT-005/DEF-025 regression: narrowing from a bare `except Exception`
+    means a genuine bug (not a documented pseudobulk failure mode) must raise,
+    not be silently reported as if the comparison were merely skipped."""
+    adata = annotated_fixture["adata"]
+    a, b = _two_real_clusters(adata)
+
+    def _raise_unexpected_bug(*args, **kwargs):
+        raise AttributeError("simulated unrelated programming bug, not a pseudobulk-specific failure")
+
+    monkeypatch.setattr(cluster_comparison, "build_pseudobulk", _raise_unexpected_bug)
+
+    with pytest.raises(AttributeError, match="simulated unrelated programming bug"):
+        compare_two_clusters(adata, a, b)
 
 
 def test_leave_one_sample_out_sensitivity_structure(annotated_fixture):

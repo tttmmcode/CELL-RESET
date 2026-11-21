@@ -149,7 +149,18 @@ def validate_duplicates(matrix, axis: int = 0) -> int:
     try:
         _, counts = np.unique(matrix, axis=axis, return_counts=True)
         return int(np.sum(counts > 1))
-    except Exception:
+    except (TypeError, ValueError, MemoryError) as exc:
+        # Narrowed from a bare `except Exception` (DEF-026/STAT-006): these
+        # are the expected ways np.unique can fail on a real matrix (dtype
+        # incompatibility, degenerate shape, out-of-memory on the dense
+        # array). Logged explicitly so "0" here is legible as "check could
+        # not run," never confused with a genuine zero-duplicates result.
+        # Anything else (e.g. AttributeError from a real bug) propagates.
+        logger.warning(
+            "Duplicate check on a %sx%s matrix (axis=%d) could not run (%s: %s) -- "
+            "returning 0, which means 'not verified,' not 'confirmed zero duplicates.'",
+            matrix.shape[0], matrix.shape[1], axis, type(exc).__name__, exc,
+        )
         return 0
 
 

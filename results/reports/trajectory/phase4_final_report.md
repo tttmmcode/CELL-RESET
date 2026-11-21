@@ -1,8 +1,12 @@
 # Phase 4 Final Report — Trajectory Analysis Closure
 
-**CELL-RESET v8.0.** Generated from `results/reports/trajectory/trajectory_report.json` and
+**CELL-RESET v8.0.** Hand-assembled (2026-11-21 provenance note, TRAJ-005/DEF-022) from
+`results/reports/trajectory/trajectory_report.json` and
 `results/reports/cluster_comparison/cluster5_vs_cluster7.json` (both produced by real runs
-against `data/processed/annotated/annotated.h5ad`, 121,227 cells / 113,382 malignant).
+against `data/processed/annotated/annotated.h5ad`, 121,227 cells / 113,382 malignant) — no
+script in this repository auto-generates this specific `.md`/`.json` pair; every number
+below was copied from those two source files, not recomputed, and can be spot-checked
+against them directly.
 
 ## Headline statement
 

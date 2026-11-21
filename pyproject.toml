@@ -62,6 +62,12 @@ network = [
 ]
 grn = [
     "arboreto>=0.1.6",
+    # arboreto's own transitive dependencies, declared explicitly so
+    # pip freeze matches this manifest exactly (REPRO-002/DEF-010).
+    "dask>=2026.7.1",
+    "distributed>=2026.7.1",
+    "bokeh>=3.9.2",
+    "pyarrow>=25.0.1",
     "pyscenic>=0.12.1",
 ]
 trajectory = [

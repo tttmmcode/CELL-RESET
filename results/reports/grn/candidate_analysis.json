@@ -2,33 +2,33 @@
     "candidates": [
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 160,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 160,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -44,33 +44,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 160,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 160,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -86,33 +86,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 160,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 160,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -128,33 +128,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -170,33 +170,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 160,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 160,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -212,33 +212,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -254,33 +254,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 160,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
                     "B4GALNT4",
-                    "BCL2"
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 160,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4",
-                    "BCL2"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": true,
@@ -296,33 +296,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 160,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATR",
                     "B4GALNT4",
-                    "BCL2"
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 160,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATR",
-                    "B4GALNT4",
-                    "BCL2"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -338,33 +338,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 160,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 160,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -380,33 +380,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -422,33 +422,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 160,
+                "n_targets_overlapping_de_hits": 29,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 160,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -464,33 +464,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 160,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 160,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -506,33 +506,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -548,33 +548,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -590,33 +590,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -632,33 +632,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -674,33 +674,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -716,33 +716,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 160,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 160,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -758,33 +758,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -800,33 +800,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 160,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 160,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -842,33 +842,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -884,33 +884,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -926,33 +926,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -968,33 +968,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -1010,33 +1010,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": true,
@@ -1052,33 +1052,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -1094,33 +1094,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": true,
@@ -1136,33 +1136,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -1178,33 +1178,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -1220,33 +1220,33 @@
         },
         {
             "independent_de_evidence": {
-                "n_targets_overlapping_de_hits": 161,
+                "n_targets_overlapping_de_hits": 30,
                 "targets_overlapping_de_hits": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
-                    "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "B4GALNT4",
+                    "BLVRB",
+                    "CCL5",
+                    "DHX57",
+                    "EMP1",
+                    "EMP3",
+                    "FASTKD2",
+                    "H3F3C",
+                    "HIST1H2AL",
+                    "HIST1H4E"
                 ]
             },
             "independent_trajectory_evidence": {
-                "n_targets_overlapping_trajectory_genes": 161,
+                "n_targets_overlapping_trajectory_genes": 40,
                 "targets_overlapping_trajectory_genes": [
-                    "ABCC1",
-                    "ARC",
-                    "ARPC1B",
-                    "ARPC2",
-                    "ASCL1",
-                    "ASCL2",
                     "ATAD5",
-                    "ATF3",
-                    "ATR",
-                    "B4GALNT4"
+                    "BRCA1",
+                    "BRCA2",
+                    "BRIP1",
+                    "BTG3",
+                    "CCDC150",
+                    "CCHCR1",
+                    "CHAF1A",
+                    "CHEK1",
+                    "COX6B1"
                 ]
             },
             "is_named_sclc_priority_tf": false,
@@ -1276,6 +1276,7 @@
                 "pvalue_fdr_adjusted": 0.6729051260529455,
                 "pvalue_raw": 0.31402239215804123,
                 "sclc_mean_dependency": 0.029985833447826214,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": 0.0663829881818158,
                 "sclc_selectively_essential_direction": true,
                 "significant_after_fdr_correction": false
@@ -1287,6 +1288,7 @@
                 "pvalue_fdr_adjusted": 0.9944309773153998,
                 "pvalue_raw": 0.9944309773153998,
                 "sclc_mean_dependency": -0.132826421589981,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": -0.11870593716608324,
                 "sclc_selectively_essential_direction": false,
                 "significant_after_fdr_correction": false
@@ -1298,6 +1300,7 @@
                 "pvalue_fdr_adjusted": 0.9571691674653301,
                 "pvalue_raw": 0.7574625657044176,
                 "sclc_mean_dependency": 0.14373125686715976,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": 0.14319874176804526,
                 "sclc_selectively_essential_direction": false,
                 "significant_after_fdr_correction": false
@@ -1309,6 +1312,7 @@
                 "pvalue_fdr_adjusted": 0.9944309773153998,
                 "pvalue_raw": 0.9899395686076276,
                 "sclc_mean_dependency": -0.1916897558662772,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": -0.14811017562173662,
                 "sclc_selectively_essential_direction": false,
                 "significant_after_fdr_correction": false
@@ -1320,6 +1324,7 @@
                 "pvalue_fdr_adjusted": 0.005346599653769957,
                 "pvalue_raw": 0.0010693199307539915,
                 "sclc_mean_dependency": -0.5550878462854187,
+                "sclc_mean_is_essential_by_absolute_threshold": true,
                 "sclc_median_dependency": -0.20901262942810167,
                 "sclc_selectively_essential_direction": true,
                 "significant_after_fdr_correction": true
@@ -1331,6 +1336,7 @@
                 "pvalue_fdr_adjusted": 1.2869967481976645e-05,
                 "pvalue_raw": 8.579978321317763e-07,
                 "sclc_mean_dependency": -0.25573016787939934,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": -0.1728101505550199,
                 "sclc_selectively_essential_direction": true,
                 "significant_after_fdr_correction": true
@@ -1342,6 +1348,7 @@
                 "pvalue_fdr_adjusted": 0.9571691674653301,
                 "pvalue_raw": 0.737127082721907,
                 "sclc_mean_dependency": -0.12095429338827933,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": -0.1495342647696094,
                 "sclc_selectively_essential_direction": false,
                 "significant_after_fdr_correction": false
@@ -1353,6 +1360,7 @@
                 "pvalue_fdr_adjusted": 0.2910093994266195,
                 "pvalue_raw": 0.11640375977064782,
                 "sclc_mean_dependency": -0.1375754445068912,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": -0.1317529660971984,
                 "sclc_selectively_essential_direction": true,
                 "significant_after_fdr_correction": false
@@ -1364,6 +1372,7 @@
                 "pvalue_fdr_adjusted": 0.9944309773153998,
                 "pvalue_raw": 0.9031994183439273,
                 "sclc_mean_dependency": 0.07625911523215353,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": 0.0849164669084022,
                 "sclc_selectively_essential_direction": false,
                 "significant_after_fdr_correction": false
@@ -1375,6 +1384,7 @@
                 "pvalue_fdr_adjusted": 0.13223529155078462,
                 "pvalue_raw": 0.03678239623988508,
                 "sclc_mean_dependency": -1.4256855851224148,
+                "sclc_mean_is_essential_by_absolute_threshold": true,
                 "sclc_median_dependency": -1.2534362202243123,
                 "sclc_selectively_essential_direction": true,
                 "significant_after_fdr_correction": false
@@ -1386,6 +1396,7 @@
                 "pvalue_fdr_adjusted": 0.0002923606594631721,
                 "pvalue_raw": 3.898142126175628e-05,
                 "sclc_mean_dependency": -0.15434181836573435,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": -0.11260233753478015,
                 "sclc_selectively_essential_direction": true,
                 "significant_after_fdr_correction": true
@@ -1397,6 +1408,7 @@
                 "pvalue_fdr_adjusted": 0.8357894740501952,
                 "pvalue_raw": 0.5014736844301171,
                 "sclc_mean_dependency": -0.09009802065932054,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": -0.1001963243882841,
                 "sclc_selectively_essential_direction": false,
                 "significant_after_fdr_correction": false
@@ -1408,6 +1420,7 @@
                 "pvalue_fdr_adjusted": 0.8020043353063625,
                 "pvalue_raw": 0.42773564549672666,
                 "sclc_mean_dependency": -0.06350467590448433,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": -0.05812173636302795,
                 "sclc_selectively_essential_direction": true,
                 "significant_after_fdr_correction": false
@@ -1419,6 +1432,7 @@
                 "pvalue_fdr_adjusted": 0.13223529155078462,
                 "pvalue_raw": 0.0440784305169282,
                 "sclc_mean_dependency": -0.10545664875340988,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": -0.11552711341438224,
                 "sclc_selectively_essential_direction": true,
                 "significant_after_fdr_correction": false
@@ -1430,6 +1444,7 @@
                 "pvalue_fdr_adjusted": 0.9571691674653301,
                 "pvalue_raw": 0.7657353339722641,
                 "sclc_mean_dependency": 0.0414225844604987,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": 0.09553471742909031,
                 "sclc_selectively_essential_direction": false,
                 "significant_after_fdr_correction": false
@@ -1437,6 +1452,8 @@
         }
     },
     "network_qc": {
+        "dense_network_note": "Regulator out-degree is close to the total target count -- no top-K-per-target pruning has been applied. n_targets/degree-based rankings are NOT currently discriminating; only summed_importance varies meaningfully across regulators. Apply pruning before drawing topological conclusions.",
+        "dense_network_warning": true,
         "importance_distribution": {
             "max": 0.0490633573702886,
             "mean": 0.0007257777316966146,

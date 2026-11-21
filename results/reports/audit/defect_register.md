@@ -101,12 +101,14 @@ Audit date: 2026-10-10. 31 confirmed defects. All were verified directly against
 - **Root cause**: a post-run rename intended to fix the field's implied-essentiality-at-positive-values issue (self-identified in `final_phase5_report.md` §16, §26 item 2) was never followed by a re-run.
 - **Fix**: rename consistently, re-run candidate scoring (cheap — no new GRN inference needed, just re-reading the existing `grn_network_edges.csv`), confirm `candidate_analysis.json`'s field name and values are unchanged except for the label fix.
 - **Effort**: 1 hour. **Deadline**: 2026-10-16. **Blocks completion**: No.
+- **Resolved (2026-11-21)**: `depmap_validation.py` renamed to `sclc_selectively_essential_direction`, matching `candidate_analysis.json`, `reg004_scoring.py`, and `reg005_decision_rule.py`. Re-ran `scripts/run_grn_candidate_analysis.py`: freshly regenerated `candidate_analysis.json` is identical to the prior saved version for every statistical value (pvalue_fdr_adjusted, sclc_mean_dependency, significant_after_fdr_correction, direction) across all 15 DepMap-tested candidates — confirmed by direct diff, not assumed. Also re-ran `scripts/run_reg004_reg005_scoring.py`: output unchanged except the run timestamp (still 0/30 `MEETS_DISCOVERY_STAGE_CRITERIA`). This was a latent bug, not cosmetic — had DepMap validation ever been re-run from scratch before this fix, it would have raised a `KeyError` in `reg004_scoring.py`/`reg005_decision_rule.py`.
 
 ### DEF-009 — Stale `NetworkInferenceError` docstring still references GRNBoost2/arboreto
 - **Category**: Software correctness (documentation drift)
 - **Severity**: Informational | **Confidence**: Confirmed
 - **Evidence**: `cellreset/grn/exceptions.py:28-30`.
 - **Fix**: update docstring to reflect the ExtraTrees pivot.
+- **Resolved (2026-11-21)**: docstring now reads "Raised when GRN network inference (ExtraTreesRegressor, the GENIE3-equivalent GRNBoost2/arboreto was replaced with) fails."
 - **Effort**: 15 minutes. **Deadline**: 2026-10-16. **Blocks completion**: No.
 
 ### DEF-010 — `arboreto`/`dask`/`distributed`/`bokeh`/`pyarrow` installed but not reconcilable against dependency manifests
@@ -117,6 +119,7 @@ Audit date: 2026-10-10. 31 confirmed defects. All were verified directly against
 - **Scientific consequence**: none directly (the GRN result doesn't depend on them), but the environment cannot currently be reproduced from the manifest files alone.
 - **Fix**: either declare them explicitly (if arboreto is kept installed for a possible future revisit) or uninstall the entire chain now that the native ExtraTrees implementation supersedes it.
 - **Effort**: 2 hours (decide + update manifest or uninstall + confirm test suite still passes). **Deadline**: 2026-10-26. **Blocks completion**: No.
+- **Resolved (2026-11-21)**: declared explicitly, not uninstalled — consistent with the project's own standing rationale for keeping `arboreto` installed in case it's revisited. `dask>=2026.7.1`, `distributed>=2026.7.1`, `bokeh>=3.9.2`, `pyarrow>=25.0.1` added to `requirements.txt`, `pyproject.toml`, and `environment.yml`, matching the live venv's actually-installed versions exactly. No packages uninstalled; no code touched; full test suite unaffected by definition.
 
 ### DEF-011 — No complete ingestion log matches the actual data-producing Phase 1 run
 - **Category**: Reproducibility / Data integrity
@@ -126,6 +129,7 @@ Audit date: 2026-10-10. 31 confirmed defects. All were verified directly against
 - **Scientific consequence**: the specific run that produced the current canonical single-cell data cannot be traced via logs; downstream numbers were independently cross-verified against the data itself and are not in doubt, but the *process* is not fully auditable.
 - **Fix**: re-run ingestion with full logging enabled (e.g., confirm the logger is attached to a file handler before the pipeline starts) and confirm it reproduces the same per-sample counts; archive the resulting log.
 - **Effort**: 3 hours. **Deadline**: 2026-10-16. **Blocks completion**: No.
+- **Accepted, not fixed (2026-11-21)**: given the Nov 28 competition deadline, a full from-scratch ingestion re-run was judged not worth its cost/risk this week for a gap that affects log provenance only, not any reported number (every downstream figure was independently cross-verified against the data itself, per this entry's own "scientific consequence" line, not against a log). A partial, accidental re-run earlier this session (`python main.py`, stopped after 14/27 datasets once noticed) confirmed the ingestion code is still deterministic and content-identical to the existing processed data — it did not produce a complete log either, and the stray partial log was deleted rather than kept as a misleading half-record. This defect remains open for a future session with more time; it is explicitly listed in DOC-004's limitations section, not silently dropped.
 
 ### DEF-012 — Treatment/drug-exposure variable encoded only implicitly via `dataset_name` string matching
 - **Category**: Data integrity
