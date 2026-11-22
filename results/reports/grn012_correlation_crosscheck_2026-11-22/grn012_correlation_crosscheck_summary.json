@@ -1,0 +1,35 @@
+{
+  "method": "Spearman rank correlation (orthogonal cross-check of the GENIE3-equivalent tree-ensemble network, NOT a replacement for it)",
+  "gate_b_cell_scope": {
+    "n_available_cells": 113382,
+    "n_selected_cells": 2141,
+    "subsampled": true,
+    "target_n_cells": 2000,
+    "random_state": 0,
+    "n_strata": 239,
+    "min_cells_per_stratum_to_keep_whole": 10,
+    "cells_per_cluster_selected": {
+      "9": 601,
+      "2": 372,
+      "0": 307,
+      "4": 195,
+      "8": 177,
+      "5": 171,
+      "6": 147,
+      "7": 78,
+      "3": 56,
+      "1": 37
+    },
+    "n_distinct_datasets_selected": 24,
+    "cluster_7_cells_selected": 78,
+    "cluster_5_cells_selected": 171,
+    "cluster_9_cells_selected": 601
+  },
+  "n_cells": 2141,
+  "n_tfs": 1378,
+  "n_target_genes": 161,
+  "n_edges_computed": 205087,
+  "n_tfs_with_zero_variance_excluded": 104,
+  "runtime_seconds": 37.45078897476196,
+  "note": "Does not modify, re-run, or supersede REG-004/REG-005's tree-ensemble-based decision-rule result (0/30 pass). This is a second, independent ranking for the composite-evidence scoring step (REG-007), not a new Phase 6 gate input."
+}
