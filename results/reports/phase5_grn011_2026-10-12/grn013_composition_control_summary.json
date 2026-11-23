@@ -1,0 +1,229 @@
+{
+  "method": "GRN-013: random cell-count-matched control (NOT a re-run of REG-005 clause 5, NOT retroactively changing it)",
+  "random_subsample_seed": 0,
+  "n_cells_full_scope": 2141,
+  "n_cells_random_subsample": 1519,
+  "n_cells_dominant_exclusion_scope_for_comparison": 1519,
+  "runtime_seconds": 79362.34942960739,
+  "network_stats": {
+    "method": "GENIE3-equivalent (ExtraTreesRegressor, scikit-learn)",
+    "n_cells": 1519,
+    "n_genes_available": 1512,
+    "n_tfs": 1378,
+    "n_target_genes_fit": 192,
+    "n_edges": 221831,
+    "runtime_seconds": 79332.39621448517,
+    "random_state": 0
+  },
+  "top30_spearman_rho_vs_full_scope": 0.7671633932791219,
+  "top30_spearman_pvalue": 4.1704005335422758e-109,
+  "top30_overlap_count": 29,
+  "top30_overlap_fraction": 0.9666666666666667,
+  "comparison_gate_b_cell_scope": {
+    "n_available_cells": 113382,
+    "n_selected_cells": 2141,
+    "subsampled": true,
+    "target_n_cells": 2000,
+    "random_state": 0,
+    "n_strata": 239,
+    "min_cells_per_stratum_to_keep_whole": 10,
+    "cells_per_cluster_selected": {
+      "9": 601,
+      "2": 372,
+      "0": 307,
+      "4": 195,
+      "8": 177,
+      "5": 171,
+      "6": 147,
+      "7": 78,
+      "3": 56,
+      "1": 37
+    },
+    "n_distinct_datasets_selected": 24,
+    "cluster_7_cells_selected": 78,
+    "cluster_5_cells_selected": 171,
+    "cluster_9_cells_selected": 601
+  },
+  "candidate_detail": {
+    "ASCL1": {
+      "baseline_rank": 7,
+      "random_subsample_control_rank": 7,
+      "delta": 0,
+      "material_change": false
+    },
+    "ATF3": {
+      "baseline_rank": 10,
+      "random_subsample_control_rank": 10,
+      "delta": 0,
+      "material_change": false
+    },
+    "ATF4": {
+      "baseline_rank": 22,
+      "random_subsample_control_rank": 26,
+      "delta": 4,
+      "material_change": false
+    },
+    "DLX5": {
+      "baseline_rank": 14,
+      "random_subsample_control_rank": 14,
+      "delta": 0,
+      "material_change": false
+    },
+    "EGR1": {
+      "baseline_rank": 9,
+      "random_subsample_control_rank": 9,
+      "delta": 0,
+      "material_change": false
+    },
+    "ELF3": {
+      "baseline_rank": 17,
+      "random_subsample_control_rank": 16,
+      "delta": -1,
+      "material_change": false
+    },
+    "FOS": {
+      "baseline_rank": 1,
+      "random_subsample_control_rank": 1,
+      "delta": 0,
+      "material_change": false
+    },
+    "FOSB": {
+      "baseline_rank": 18,
+      "random_subsample_control_rank": 17,
+      "delta": -1,
+      "material_change": false
+    },
+    "HES6": {
+      "baseline_rank": 12,
+      "random_subsample_control_rank": 13,
+      "delta": 1,
+      "material_change": false
+    },
+    "HMGA1": {
+      "baseline_rank": 19,
+      "random_subsample_control_rank": 20,
+      "delta": 1,
+      "material_change": false
+    },
+    "HMGN3": {
+      "baseline_rank": 8,
+      "random_subsample_control_rank": 11,
+      "delta": 3,
+      "material_change": false
+    },
+    "HOXB2": {
+      "baseline_rank": 25,
+      "random_subsample_control_rank": 22,
+      "delta": -3,
+      "material_change": false
+    },
+    "IKZF1": {
+      "baseline_rank": 27,
+      "random_subsample_control_rank": 23,
+      "delta": -4,
+      "material_change": false
+    },
+    "INSM1": {
+      "baseline_rank": 30,
+      "random_subsample_control_rank": 30,
+      "delta": 0,
+      "material_change": false
+    },
+    "JUN": {
+      "baseline_rank": 3,
+      "random_subsample_control_rank": 3,
+      "delta": 0,
+      "material_change": false
+    },
+    "JUNB": {
+      "baseline_rank": 2,
+      "random_subsample_control_rank": 2,
+      "delta": 0,
+      "material_change": false
+    },
+    "JUND": {
+      "baseline_rank": 15,
+      "random_subsample_control_rank": 18,
+      "delta": 3,
+      "material_change": false
+    },
+    "KLF4": {
+      "baseline_rank": 20,
+      "random_subsample_control_rank": 19,
+      "delta": -1,
+      "material_change": false
+    },
+    "KLF6": {
+      "baseline_rank": 13,
+      "random_subsample_control_rank": 12,
+      "delta": -1,
+      "material_change": false
+    },
+    "MAFB": {
+      "baseline_rank": 24,
+      "random_subsample_control_rank": 25,
+      "delta": 1,
+      "material_change": false
+    },
+    "MEF2C": {
+      "baseline_rank": 29,
+      "random_subsample_control_rank": 27,
+      "delta": -2,
+      "material_change": false
+    },
+    "NR4A1": {
+      "baseline_rank": 28,
+      "random_subsample_control_rank": 29,
+      "delta": 1,
+      "material_change": false
+    },
+    "SOX11": {
+      "baseline_rank": 6,
+      "random_subsample_control_rank": 6,
+      "delta": 0,
+      "material_change": false
+    },
+    "SOX4": {
+      "baseline_rank": 5,
+      "random_subsample_control_rank": 5,
+      "delta": 0,
+      "material_change": false
+    },
+    "SPI1": {
+      "baseline_rank": 21,
+      "random_subsample_control_rank": 21,
+      "delta": 0,
+      "material_change": false
+    },
+    "TFDP1": {
+      "baseline_rank": 23,
+      "random_subsample_control_rank": 24,
+      "delta": 1,
+      "material_change": false
+    },
+    "YBX1": {
+      "baseline_rank": 4,
+      "random_subsample_control_rank": 4,
+      "delta": 0,
+      "material_change": false
+    },
+    "ZEB2": {
+      "baseline_rank": 26,
+      "random_subsample_control_rank": 32,
+      "delta": 6,
+      "material_change": true
+    },
+    "ZNF706": {
+      "baseline_rank": 16,
+      "random_subsample_control_rank": 15,
+      "delta": -1,
+      "material_change": false
+    },
+    "ZNF90": {
+      "baseline_rank": 11,
+      "random_subsample_control_rank": 8,
+      "delta": -3,
+      "material_change": false
+    }
+  }
+}
