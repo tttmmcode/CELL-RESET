@@ -2,6 +2,8 @@
 
 Date: 2026-11-21. Checks every claim in `DOC-005_final_report.md` against `phase_status_matrix.md` and `scientific_validity_matrix.md` (both updated today to reflect this session's fixes before this audit was run, so the comparison is against current, not stale, ground truth).
 
+**ADDENDUM 2026-11-24 — this audit's "Pass" on Section 4 is superseded.** A critical defect (DEF-035, `defect_register.md`) was found after this audit was signed off: `depmap_validation.py` mislabeled which gene's real CRISPR data was attached to which gene name. The Section 4 claims this audit passed (HES6's four passing clauses including DepMap, FOS/KLF6's single stress-gene failure, ASCL1's DepMap non-significance) were internally consistent with `reg004_reg005_candidate_evidence.json` *as it stood at the time* — this audit correctly verified traceability, but the source JSON itself was downstream of the bug. This is disclosed as a limit of claims-traceability auditing generally: checking that a report matches its cited artifact does not catch a defect inside the artifact's own generation. Section 4 has been re-audited against the corrected (2026-11-24) `reg004_reg005_candidate_evidence.json`, `reg007_composite_ranked_candidates.csv`, and `reg008_depmap_full30_table.csv`, and DOC-005/the results draft have been rewritten to match. The re-audited claims pass against the corrected sources.
+
 ## Method
 
 Read `DOC-005_final_report.md` section by section; for each factual claim, located its supporting row in `phase_status_matrix.md` or `scientific_validity_matrix.md`, or its exact source number in `claim_to_evidence_ledger.md`/`statistics_appendix.md`. Flagged anything not traceable.
