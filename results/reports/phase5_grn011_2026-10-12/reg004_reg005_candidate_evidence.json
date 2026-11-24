@@ -1,5 +1,5 @@
 {
-  "executed_at_utc": "2026-11-21T14:49:40.159816+00:00",
+  "executed_at_utc": "2026-11-24T16:04:17.275407+00:00",
   "top_n": 30,
   "discovery_source": "results/reports/grn/grn_pruning_report_2026-10-11.json::rescored_candidates_pruned_network_def034_fixed",
   "validation_source": "results/reports/grn/candidate_analysis.json::depmap_validation.per_gene",
@@ -48,8 +48,8 @@
       "is_dissociation_stress_gene": true,
       "validation_evidence": {
         "available": true,
-        "pvalue_fdr_adjusted": 0.005346599653769957,
-        "significant_after_fdr_correction": true,
+        "pvalue_fdr_adjusted": 0.8020043353063625,
+        "significant_after_fdr_correction": false,
         "sclc_selectively_essential_direction": true,
         "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
       },
@@ -226,9 +226,9 @@
       "is_dissociation_stress_gene": true,
       "validation_evidence": {
         "available": true,
-        "pvalue_fdr_adjusted": 0.2910093994266195,
+        "pvalue_fdr_adjusted": 0.9944309773153998,
         "significant_after_fdr_correction": false,
-        "sclc_selectively_essential_direction": true,
+        "sclc_selectively_essential_direction": false,
         "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
       },
       "stability_evidence": {
@@ -404,8 +404,8 @@
       "is_dissociation_stress_gene": false,
       "validation_evidence": {
         "available": true,
-        "pvalue_fdr_adjusted": 0.8020043353063625,
-        "significant_after_fdr_correction": false,
+        "pvalue_fdr_adjusted": 1.2869967481976645e-05,
+        "significant_after_fdr_correction": true,
         "sclc_selectively_essential_direction": true,
         "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
       },
@@ -492,9 +492,9 @@
       "is_dissociation_stress_gene": false,
       "validation_evidence": {
         "available": true,
-        "pvalue_fdr_adjusted": 0.8357894740501952,
-        "significant_after_fdr_correction": false,
-        "sclc_selectively_essential_direction": false,
+        "pvalue_fdr_adjusted": 0.0002923606594631721,
+        "significant_after_fdr_correction": true,
+        "sclc_selectively_essential_direction": true,
         "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
       },
       "stability_evidence": {
@@ -581,8 +581,8 @@
       "is_dissociation_stress_gene": false,
       "validation_evidence": {
         "available": true,
-        "pvalue_fdr_adjusted": 0.6729051260529455,
-        "significant_after_fdr_correction": false,
+        "pvalue_fdr_adjusted": 0.005346599653769957,
+        "significant_after_fdr_correction": true,
         "sclc_selectively_essential_direction": true,
         "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
       },
@@ -670,9 +670,9 @@
       "is_dissociation_stress_gene": false,
       "validation_evidence": {
         "available": true,
-        "pvalue_fdr_adjusted": 0.9571691674653301,
+        "pvalue_fdr_adjusted": 0.6729051260529455,
         "significant_after_fdr_correction": false,
-        "sclc_selectively_essential_direction": false,
+        "sclc_selectively_essential_direction": true,
         "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
       },
       "stability_evidence": {
@@ -756,9 +756,9 @@
       "is_dissociation_stress_gene": true,
       "validation_evidence": {
         "available": true,
-        "pvalue_fdr_adjusted": 0.9944309773153998,
+        "pvalue_fdr_adjusted": 0.13223529155078462,
         "significant_after_fdr_correction": false,
-        "sclc_selectively_essential_direction": false,
+        "sclc_selectively_essential_direction": true,
         "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
       },
       "stability_evidence": {
@@ -1012,9 +1012,9 @@
       "is_dissociation_stress_gene": false,
       "validation_evidence": {
         "available": true,
-        "pvalue_fdr_adjusted": 1.2869967481976645e-05,
-        "significant_after_fdr_correction": true,
-        "sclc_selectively_essential_direction": true,
+        "pvalue_fdr_adjusted": 0.8357894740501952,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": false,
         "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
       },
       "stability_evidence": {
@@ -1096,9 +1096,9 @@
       "is_dissociation_stress_gene": true,
       "validation_evidence": {
         "available": true,
-        "pvalue_fdr_adjusted": 0.0002923606594631721,
-        "significant_after_fdr_correction": true,
-        "sclc_selectively_essential_direction": true,
+        "pvalue_fdr_adjusted": 0.9571691674653301,
+        "significant_after_fdr_correction": false,
+        "sclc_selectively_essential_direction": false,
         "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
       },
       "stability_evidence": {
@@ -1177,9 +1177,9 @@
       "is_dissociation_stress_gene": false,
       "validation_evidence": {
         "available": true,
-        "pvalue_fdr_adjusted": 0.9571691674653301,
+        "pvalue_fdr_adjusted": 0.2910093994266195,
         "significant_after_fdr_correction": false,
-        "sclc_selectively_essential_direction": false,
+        "sclc_selectively_essential_direction": true,
         "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
       },
       "stability_evidence": {
@@ -1263,9 +1263,9 @@
       "is_dissociation_stress_gene": false,
       "validation_evidence": {
         "available": true,
-        "pvalue_fdr_adjusted": 0.13223529155078462,
+        "pvalue_fdr_adjusted": 0.9571691674653301,
         "significant_after_fdr_correction": false,
-        "sclc_selectively_essential_direction": true,
+        "sclc_selectively_essential_direction": false,
         "representativeness_caveat": "The 26-line DepMap CRISPR-tested population is NOT subtype-representative of the PDX cohort (chi2=12.87, p=0.0049; exact Monte Carlo p=0.0074) -- DepMap significance for this candidate is real for the lines tested but should not be read as representative of this project's own cohort's subtype composition."
       },
       "stability_evidence": {
@@ -2437,8 +2437,8 @@
         },
         {
           "clause": "depmap_validation",
-          "result": true,
-          "explanation": "DepMap BH-FDR-significant and direction-consistent (significant=True, direction_favors_essentiality=True)"
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=True)"
         },
         {
           "clause": "seed_stability",
@@ -2550,7 +2550,7 @@
         {
           "clause": "depmap_validation",
           "result": false,
-          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=True)"
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
         },
         {
           "clause": "seed_stability",
@@ -2661,8 +2661,8 @@
         },
         {
           "clause": "depmap_validation",
-          "result": false,
-          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=True)"
+          "result": true,
+          "explanation": "DepMap BH-FDR-significant and direction-consistent (significant=True, direction_favors_essentiality=True)"
         },
         {
           "clause": "seed_stability",
@@ -2717,8 +2717,8 @@
         },
         {
           "clause": "depmap_validation",
-          "result": false,
-          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
+          "result": true,
+          "explanation": "DepMap BH-FDR-significant and direction-consistent (significant=True, direction_favors_essentiality=True)"
         },
         {
           "clause": "seed_stability",
@@ -2773,8 +2773,8 @@
         },
         {
           "clause": "depmap_validation",
-          "result": false,
-          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=True)"
+          "result": true,
+          "explanation": "DepMap BH-FDR-significant and direction-consistent (significant=True, direction_favors_essentiality=True)"
         },
         {
           "clause": "seed_stability",
@@ -2830,7 +2830,7 @@
         {
           "clause": "depmap_validation",
           "result": false,
-          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=True)"
         },
         {
           "clause": "seed_stability",
@@ -2886,7 +2886,7 @@
         {
           "clause": "depmap_validation",
           "result": false,
-          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=True)"
         },
         {
           "clause": "seed_stability",
@@ -3053,8 +3053,8 @@
         },
         {
           "clause": "depmap_validation",
-          "result": true,
-          "explanation": "DepMap BH-FDR-significant and direction-consistent (significant=True, direction_favors_essentiality=True)"
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
         },
         {
           "clause": "seed_stability",
@@ -3109,8 +3109,8 @@
         },
         {
           "clause": "depmap_validation",
-          "result": true,
-          "explanation": "DepMap BH-FDR-significant and direction-consistent (significant=True, direction_favors_essentiality=True)"
+          "result": false,
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
         },
         {
           "clause": "seed_stability",
@@ -3166,7 +3166,7 @@
         {
           "clause": "depmap_validation",
           "result": false,
-          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=True)"
         },
         {
           "clause": "seed_stability",
@@ -3222,7 +3222,7 @@
         {
           "clause": "depmap_validation",
           "result": false,
-          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=True)"
+          "explanation": "DepMap evidence does not meet the bar (significant=False, direction_favors_essentiality=False)"
         },
         {
           "clause": "seed_stability",

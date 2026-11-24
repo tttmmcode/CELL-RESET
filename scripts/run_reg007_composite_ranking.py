@@ -38,6 +38,11 @@ from cellreset.constants import RESULTS_DIR
 
 CANDIDATE_TABLE = RESULTS_DIR / "reports" / "phase5_grn011_2026-10-12" / "reg004_reg005_candidate_table.csv"
 CORRELATION_RANKING = RESULTS_DIR / "reports" / "grn012_correlation_crosscheck_2026-11-22" / "grn012_correlation_tf_ranking.csv"
+# REG-008 (2026-11-24) extended DepMap testing to all 30 candidates (REG-004's
+# own table only ever covered ranks 1-15, REG-002's original scope) -- this
+# table is the correct, complete DepMap source for all 30 and takes
+# precedence over CANDIDATE_TABLE's depmap_* columns for ranks 16-30.
+DEPMAP_FULL30 = RESULTS_DIR / "reports" / "phase5_grn011_2026-10-12" / "reg008_depmap_full30_table.csv"
 OUT_DIR = RESULTS_DIR / "reports" / "phase5_grn011_2026-10-12"
 
 
@@ -54,6 +59,17 @@ def depmap_status(row: pd.Series) -> str:
 def main() -> None:
     cand = pd.read_csv(CANDIDATE_TABLE)
     corr = pd.read_csv(CORRELATION_RANKING)
+    depmap30 = pd.read_csv(DEPMAP_FULL30).set_index("candidate")
+
+    # Overwrite depmap_* columns from the complete REG-008 30-candidate
+    # source (same BH-FDR correction scope for every candidate; CANDIDATE_TABLE's
+    # own depmap_* columns only ever covered ranks 1-15 and are superseded here).
+    cand = cand.set_index("candidate")
+    cand["depmap_available"] = depmap30["depmap_available"]
+    cand["depmap_padj"] = depmap30["pvalue_fdr_adjusted"]
+    cand["depmap_significant"] = depmap30["significant_after_fdr_correction"]
+    cand["depmap_direction_favors_essentiality"] = depmap30["sclc_selectively_essential_direction"]
+    cand = cand.reset_index()
 
     n = len(cand)
     merged = cand.merge(corr[["TF", "correlation_rank", "summed_abs_spearman_r"]], left_on="candidate", right_on="TF", how="left")

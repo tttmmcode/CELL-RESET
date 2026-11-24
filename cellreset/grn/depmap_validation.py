@@ -81,7 +81,13 @@ def validate_candidates_against_depmap(
 
     usecols = ["Unnamed: 0"] + [crispr_gene_to_col[g] for g in genes_with_crispr_data]
     crispr = pd.read_csv(crispr_path, usecols=usecols).set_index("Unnamed: 0")
-    crispr.columns = genes_with_crispr_data
+    # pandas.read_csv(usecols=...) returns columns in FILE order, not the
+    # order given in `usecols` -- assigning `genes_with_crispr_data` directly
+    # as the new column labels (the previous code here) silently mislabels
+    # every column whose file position differs from its request position.
+    # Parse each column's ACTUAL returned name instead of assuming order
+    # (DEF-035, found 2026-11-24 while extending REG-002 to all 30 candidates).
+    crispr.columns = [_parse_gene_symbol(c) for c in crispr.columns]
 
     is_sclc = crispr.index.isin(sclc_ids)
     n_sclc_with_data = int(is_sclc.sum())

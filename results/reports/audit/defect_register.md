@@ -310,14 +310,38 @@ Audit date: 2026-10-10. 31 confirmed defects. All were verified directly against
 
 ---
 
+### DEF-035 — `depmap_validation.py` mislabeled CRISPR-dependency columns by assuming `read_csv(usecols=...)` preserves request order — **RESOLVED 2026-11-24**
+- **Category**: Software correctness (data pipeline) / Scientific correctness (this is the project's single most consequential defect — it corrupted the headline candidate's primary piece of independent evidence)
+- **Severity**: Critical | **Confidence**: Confirmed (reproduced directly, fix verified against a new regression test)
+- **Evidence**: `cellreset/grn/depmap_validation.py` (pre-fix) read `usecols = ["Unnamed: 0"] + [crispr_gene_to_col[g] for g in genes_with_crispr_data]` then did `crispr.columns = genes_with_crispr_data` — assigning the REQUESTED gene order as column labels. `pandas.read_csv(usecols=...)` returns columns in FILE order, not request order (confirmed directly: for the original 15-candidate request, file order was `['ASCL1','ATF3','DLX5','EGR1','FOS','HES6','HMGN3','JUN','JUNB','JUND','KLF6','SOX11','SOX4','YBX1','ZNF90']` against a requested order of `['FOS','JUNB','JUN','YBX1','SOX4','SOX11','ASCL1','HMGN3','EGR1','ATF3','ZNF90','HES6','KLF6','DLX5','JUND']` — every column was silently mislabeled with a different gene's real data).
+- **Reproduction**: `pd.read_csv(path, usecols=[...])` then compare `df.columns` to the `usecols` list passed in — they differ whenever the file's native column order differs from the request order, which it does here (the file is alphabetically sorted; the request list was not).
+- **Expected behavior**: each column's label should reflect the gene whose data it actually contains.
+- **Actual behavior**: under the original 15-gene request, the column labeled "HES6" in every downstream artifact actually contained **SOX4's** real CRISPR dependency data; the column labeled "FOS" actually contained **ASCL1's** real data. This was discovered only because extending the test to all 30 candidates (a different request-list composition) produced a *different* wrong mapping, surfacing an inconsistency that a same-size, same-order re-run would never have revealed.
+- **Root cause**: a well-known pandas gotcha (`usecols` does not reorder; it subsets in file order) combined with code that assumed otherwise.
+- **Scientific consequence (severe)**: every DepMap CRISPR-essentiality result this project has reported for any of the top-30 candidates was computed from mislabeled data. HES6's headline evidence (padj=1.3×10⁻⁵, cited throughout DOC-005, the claim ledger, the final report draft, and both published plain-language reports as its strongest independent support) was **not HES6's own data — it was SOX4's**. The true, correctly-labeled result: HES6 is **not** DepMap-significant (padj=0.836/0.940 depending on correction scope); the true significant candidates (BH-FDR across all 30 together) are **SOX4, SOX11, ASCL1, ZNF706, TFDP1, INSM1**. REG-007's composite ranking, recomputed with the fix, now places **SOX4 first** (composite score 0.864), not HES6 (which drops to 9th, 0.707).
+- **Why existing tests didn't catch this**: `tests/grn/test_depmap_validation.py`'s synthetic test data happened to list its 2 genes in the same order in both the file and the request — the exact condition under which this bug is invisible.
+- **Fix**: `crispr.columns = [_parse_gene_symbol(c) for c in crispr.columns]` — parse each column's actual returned name instead of assuming order. One-line fix; the surrounding logic (per-gene Mann-Whitney U test, BH-FDR correction) was already correct and needed no change.
+- **Test added**: `test_validate_candidates_does_not_mislabel_genes_when_request_order_differs_from_file_order` — deliberately constructs a synthetic file with the two genes in the OPPOSITE order from the request, and asserts each gene's own data is attributed to it. Fails against the pre-fix code, passes against the fix.
+- **Downstream artifacts regenerated after the fix**: `candidate_analysis.json` (REG-002), `reg004_reg005_candidate_evidence.json` and `reg004_reg005_candidate_table.csv` (REG-004/REG-005 — the CSV itself also had an independent staleness problem, see DEF-036), `reg008_depmap_full30_table.csv` (REG-008, new), `reg007_composite_ranked_candidates.csv` (REG-007). REG-005's own decision-rule *logic* was correct throughout and needed no fix — it was given wrong inputs, not computed wrongly; still 0/30 pass under the corrected inputs.
+- **Not affected**: REG-003's DepMap subtype-representativeness check (`scripts/run_reg003_depmap_subtype_check.py`) uses `.rename(columns={...})` keyed by actual column name, not position — checked directly and confirmed correct. The χ²=12.87 representativeness finding is unaffected.
+- **Effort**: ~4 hours (investigation, fix, regression test, full re-propagation through REG-002/004/005/007/008, documentation rewrite). **Found**: 2026-11-24, while extending REG-002's DepMap scope from 15 to 30 candidates at the user's request to "run multiple analyses to verify results." **Blocks completion**: this defect's correction is the single highest-priority documentation update remaining before the Nov 28 deadline.
+
+### DEF-036 — `reg004_reg005_candidate_table.csv` was stale (dated 2026-10-12) and silently diverged from its own source JSON — **RESOLVED 2026-11-24**
+- **Category**: Software/pipeline completeness (missing automation, not a computational-correctness bug)
+- **Severity**: High | **Confidence**: Confirmed
+- **Evidence**: `scripts/run_reg004_reg005_scoring.py` writes only `reg004_reg005_candidate_evidence.json`; it never wrote the CSV table. The CSV (`reg004_reg005_candidate_table.csv`) that every later analysis — including REG-007's composite ranking and multiple prior "verification" passes — read from was a one-time, hand-derived snapshot from 2026-10-12, never regenerated when the JSON was later updated (e.g., by the DEF-035 fix).
+- **Scientific consequence**: REG-007's composite ranking (published 2026-11-22) was computed from this stale CSV, meaning it reflected neither the corrected DepMap data nor any other post-Oct-12 refinement to the JSON, without that gap being visible anywhere.
+- **Fix**: `scripts/rebuild_reg004_reg005_table.py` — a proper JSON-to-CSV conversion, written to reproduce the CSV's existing schema exactly, run fresh every time the JSON changes rather than relying on a stale hand-derived copy.
+- **Effort**: ~1 hour. **Found**: 2026-11-24, in the course of investigating DEF-035. **Blocks completion**: No, now resolved.
+
 ## Severity summary
 
-34 defects total (31 from the audit cycle + 3 newly discovered during the fix sessions: DEF-032, DEF-033 on 2026-10-10; DEF-034 on 2026-10-11). 5 are now resolved (DEF-001, DEF-006, DEF-014, DEF-032, DEF-034).
+36 defects total (31 from the audit cycle + 5 newly discovered during the fix sessions: DEF-032, DEF-033 on 2026-10-10; DEF-034 on 2026-10-11; DEF-035, DEF-036 on 2026-11-24). 8 are now resolved (DEF-001, DEF-006, DEF-014, DEF-032, DEF-034, DEF-035, DEF-036).
 
 | Severity | Count | IDs |
 |---|---|---|
-| Critical | 5 | DEF-006 (**resolved**), DEF-014 (**resolved**), DEF-018/019 (paired, Goal-C-scoped), DEF-028, DEF-032 (**resolved**) |
-| High | 2 | DEF-001 (**resolved**), DEF-033 |
+| Critical | 6 | DEF-006 (**resolved**), DEF-014 (**resolved**), DEF-018/019 (paired, Goal-C-scoped), DEF-028, DEF-032 (**resolved**), DEF-035 (**resolved**) |
+| High | 3 | DEF-001 (**resolved**), DEF-033, DEF-036 (**resolved**) |
 | Medium-High | 2 | DEF-004, DEF-034 (**resolved**) |
 | Medium | 10 | DEF-002, DEF-007, DEF-010, DEF-011, DEF-012, DEF-020, DEF-022, DEF-025, DEF-031, (DEF-005 borderline Medium) |
 | Low-Medium | 4 | DEF-003, DEF-005, DEF-024, DEF-026 |

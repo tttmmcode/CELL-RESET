@@ -1272,54 +1272,6 @@
             "ASCL1": {
                 "n_other_lines_with_data": 1182,
                 "n_sclc_lines_with_data": 26,
-                "pan_cancer_mean_dependency": 0.0463175686635572,
-                "pvalue_fdr_adjusted": 0.6729051260529455,
-                "pvalue_raw": 0.31402239215804123,
-                "sclc_mean_dependency": 0.029985833447826214,
-                "sclc_mean_is_essential_by_absolute_threshold": false,
-                "sclc_median_dependency": 0.0663829881818158,
-                "sclc_selectively_essential_direction": true,
-                "significant_after_fdr_correction": false
-            },
-            "ATF3": {
-                "n_other_lines_with_data": 1182,
-                "n_sclc_lines_with_data": 26,
-                "pan_cancer_mean_dependency": -0.2872787417338514,
-                "pvalue_fdr_adjusted": 0.9944309773153998,
-                "pvalue_raw": 0.9944309773153998,
-                "sclc_mean_dependency": -0.132826421589981,
-                "sclc_mean_is_essential_by_absolute_threshold": false,
-                "sclc_median_dependency": -0.11870593716608324,
-                "sclc_selectively_essential_direction": false,
-                "significant_after_fdr_correction": false
-            },
-            "DLX5": {
-                "n_other_lines_with_data": 1182,
-                "n_sclc_lines_with_data": 26,
-                "pan_cancer_mean_dependency": 0.12239630955109496,
-                "pvalue_fdr_adjusted": 0.9571691674653301,
-                "pvalue_raw": 0.7574625657044176,
-                "sclc_mean_dependency": 0.14373125686715976,
-                "sclc_mean_is_essential_by_absolute_threshold": false,
-                "sclc_median_dependency": 0.14319874176804526,
-                "sclc_selectively_essential_direction": false,
-                "significant_after_fdr_correction": false
-            },
-            "EGR1": {
-                "n_other_lines_with_data": 1182,
-                "n_sclc_lines_with_data": 26,
-                "pan_cancer_mean_dependency": -0.29066235962804055,
-                "pvalue_fdr_adjusted": 0.9944309773153998,
-                "pvalue_raw": 0.9899395686076276,
-                "sclc_mean_dependency": -0.1916897558662772,
-                "sclc_mean_is_essential_by_absolute_threshold": false,
-                "sclc_median_dependency": -0.14811017562173662,
-                "sclc_selectively_essential_direction": false,
-                "significant_after_fdr_correction": false
-            },
-            "FOS": {
-                "n_other_lines_with_data": 1182,
-                "n_sclc_lines_with_data": 26,
                 "pan_cancer_mean_dependency": -0.09336069423601949,
                 "pvalue_fdr_adjusted": 0.005346599653769957,
                 "pvalue_raw": 0.0010693199307539915,
@@ -1329,43 +1281,7 @@
                 "sclc_selectively_essential_direction": true,
                 "significant_after_fdr_correction": true
             },
-            "HES6": {
-                "n_other_lines_with_data": 1182,
-                "n_sclc_lines_with_data": 26,
-                "pan_cancer_mean_dependency": -0.018378910954470275,
-                "pvalue_fdr_adjusted": 1.2869967481976645e-05,
-                "pvalue_raw": 8.579978321317763e-07,
-                "sclc_mean_dependency": -0.25573016787939934,
-                "sclc_mean_is_essential_by_absolute_threshold": false,
-                "sclc_median_dependency": -0.1728101505550199,
-                "sclc_selectively_essential_direction": true,
-                "significant_after_fdr_correction": true
-            },
-            "HMGN3": {
-                "n_other_lines_with_data": 1182,
-                "n_sclc_lines_with_data": 26,
-                "pan_cancer_mean_dependency": -0.1578763268167983,
-                "pvalue_fdr_adjusted": 0.9571691674653301,
-                "pvalue_raw": 0.737127082721907,
-                "sclc_mean_dependency": -0.12095429338827933,
-                "sclc_mean_is_essential_by_absolute_threshold": false,
-                "sclc_median_dependency": -0.1495342647696094,
-                "sclc_selectively_essential_direction": false,
-                "significant_after_fdr_correction": false
-            },
-            "JUN": {
-                "n_other_lines_with_data": 1182,
-                "n_sclc_lines_with_data": 26,
-                "pan_cancer_mean_dependency": -0.10979911951604363,
-                "pvalue_fdr_adjusted": 0.2910093994266195,
-                "pvalue_raw": 0.11640375977064782,
-                "sclc_mean_dependency": -0.1375754445068912,
-                "sclc_mean_is_essential_by_absolute_threshold": false,
-                "sclc_median_dependency": -0.1317529660971984,
-                "sclc_selectively_essential_direction": true,
-                "significant_after_fdr_correction": false
-            },
-            "JUNB": {
+            "ATF3": {
                 "n_other_lines_with_data": 1182,
                 "n_sclc_lines_with_data": 26,
                 "pan_cancer_mean_dependency": 0.05339006085085906,
@@ -1377,55 +1293,19 @@
                 "sclc_selectively_essential_direction": false,
                 "significant_after_fdr_correction": false
             },
-            "JUND": {
+            "DLX5": {
                 "n_other_lines_with_data": 1182,
                 "n_sclc_lines_with_data": 26,
-                "pan_cancer_mean_dependency": -1.2638765791415152,
-                "pvalue_fdr_adjusted": 0.13223529155078462,
-                "pvalue_raw": 0.03678239623988508,
-                "sclc_mean_dependency": -1.4256855851224148,
-                "sclc_mean_is_essential_by_absolute_threshold": true,
-                "sclc_median_dependency": -1.2534362202243123,
+                "pan_cancer_mean_dependency": -0.10979911951604363,
+                "pvalue_fdr_adjusted": 0.2910093994266195,
+                "pvalue_raw": 0.11640375977064782,
+                "sclc_mean_dependency": -0.1375754445068912,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
+                "sclc_median_dependency": -0.1317529660971984,
                 "sclc_selectively_essential_direction": true,
                 "significant_after_fdr_correction": false
             },
-            "KLF6": {
-                "n_other_lines_with_data": 1182,
-                "n_sclc_lines_with_data": 26,
-                "pan_cancer_mean_dependency": -0.02632465309093753,
-                "pvalue_fdr_adjusted": 0.0002923606594631721,
-                "pvalue_raw": 3.898142126175628e-05,
-                "sclc_mean_dependency": -0.15434181836573435,
-                "sclc_mean_is_essential_by_absolute_threshold": false,
-                "sclc_median_dependency": -0.11260233753478015,
-                "sclc_selectively_essential_direction": true,
-                "significant_after_fdr_correction": true
-            },
-            "SOX11": {
-                "n_other_lines_with_data": 1182,
-                "n_sclc_lines_with_data": 26,
-                "pan_cancer_mean_dependency": -0.09274784951507381,
-                "pvalue_fdr_adjusted": 0.8357894740501952,
-                "pvalue_raw": 0.5014736844301171,
-                "sclc_mean_dependency": -0.09009802065932054,
-                "sclc_mean_is_essential_by_absolute_threshold": false,
-                "sclc_median_dependency": -0.1001963243882841,
-                "sclc_selectively_essential_direction": false,
-                "significant_after_fdr_correction": false
-            },
-            "SOX4": {
-                "n_other_lines_with_data": 1182,
-                "n_sclc_lines_with_data": 26,
-                "pan_cancer_mean_dependency": -0.06244929903404878,
-                "pvalue_fdr_adjusted": 0.8020043353063625,
-                "pvalue_raw": 0.42773564549672666,
-                "sclc_mean_dependency": -0.06350467590448433,
-                "sclc_mean_is_essential_by_absolute_threshold": false,
-                "sclc_median_dependency": -0.05812173636302795,
-                "sclc_selectively_essential_direction": true,
-                "significant_after_fdr_correction": false
-            },
-            "YBX1": {
+            "EGR1": {
                 "n_other_lines_with_data": 1182,
                 "n_sclc_lines_with_data": 26,
                 "pan_cancer_mean_dependency": -0.0652338733324908,
@@ -1437,7 +1317,79 @@
                 "sclc_selectively_essential_direction": true,
                 "significant_after_fdr_correction": false
             },
-            "ZNF90": {
+            "FOS": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.06244929903404878,
+                "pvalue_fdr_adjusted": 0.8020043353063625,
+                "pvalue_raw": 0.42773564549672666,
+                "sclc_mean_dependency": -0.06350467590448433,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
+                "sclc_median_dependency": -0.05812173636302795,
+                "sclc_selectively_essential_direction": true,
+                "significant_after_fdr_correction": false
+            },
+            "HES6": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.09274784951507381,
+                "pvalue_fdr_adjusted": 0.8357894740501952,
+                "pvalue_raw": 0.5014736844301171,
+                "sclc_mean_dependency": -0.09009802065932054,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
+                "sclc_median_dependency": -0.1001963243882841,
+                "sclc_selectively_essential_direction": false,
+                "significant_after_fdr_correction": false
+            },
+            "HMGN3": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": 0.0463175686635572,
+                "pvalue_fdr_adjusted": 0.6729051260529455,
+                "pvalue_raw": 0.31402239215804123,
+                "sclc_mean_dependency": 0.029985833447826214,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
+                "sclc_median_dependency": 0.0663829881818158,
+                "sclc_selectively_essential_direction": true,
+                "significant_after_fdr_correction": false
+            },
+            "JUN": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.2872787417338514,
+                "pvalue_fdr_adjusted": 0.9944309773153998,
+                "pvalue_raw": 0.9944309773153998,
+                "sclc_mean_dependency": -0.132826421589981,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
+                "sclc_median_dependency": -0.11870593716608324,
+                "sclc_selectively_essential_direction": false,
+                "significant_after_fdr_correction": false
+            },
+            "JUNB": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.29066235962804055,
+                "pvalue_fdr_adjusted": 0.9944309773153998,
+                "pvalue_raw": 0.9899395686076276,
+                "sclc_mean_dependency": -0.1916897558662772,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
+                "sclc_median_dependency": -0.14811017562173662,
+                "sclc_selectively_essential_direction": false,
+                "significant_after_fdr_correction": false
+            },
+            "JUND": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.1578763268167983,
+                "pvalue_fdr_adjusted": 0.9571691674653301,
+                "pvalue_raw": 0.737127082721907,
+                "sclc_mean_dependency": -0.12095429338827933,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
+                "sclc_median_dependency": -0.1495342647696094,
+                "sclc_selectively_essential_direction": false,
+                "significant_after_fdr_correction": false
+            },
+            "KLF6": {
                 "n_other_lines_with_data": 1182,
                 "n_sclc_lines_with_data": 26,
                 "pan_cancer_mean_dependency": 0.028818741054809357,
@@ -1446,6 +1398,54 @@
                 "sclc_mean_dependency": 0.0414225844604987,
                 "sclc_mean_is_essential_by_absolute_threshold": false,
                 "sclc_median_dependency": 0.09553471742909031,
+                "sclc_selectively_essential_direction": false,
+                "significant_after_fdr_correction": false
+            },
+            "SOX11": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.02632465309093753,
+                "pvalue_fdr_adjusted": 0.0002923606594631721,
+                "pvalue_raw": 3.898142126175628e-05,
+                "sclc_mean_dependency": -0.15434181836573435,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
+                "sclc_median_dependency": -0.11260233753478015,
+                "sclc_selectively_essential_direction": true,
+                "significant_after_fdr_correction": true
+            },
+            "SOX4": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -0.018378910954470275,
+                "pvalue_fdr_adjusted": 1.2869967481976645e-05,
+                "pvalue_raw": 8.579978321317763e-07,
+                "sclc_mean_dependency": -0.25573016787939934,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
+                "sclc_median_dependency": -0.1728101505550199,
+                "sclc_selectively_essential_direction": true,
+                "significant_after_fdr_correction": true
+            },
+            "YBX1": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": -1.2638765791415152,
+                "pvalue_fdr_adjusted": 0.13223529155078462,
+                "pvalue_raw": 0.03678239623988508,
+                "sclc_mean_dependency": -1.4256855851224148,
+                "sclc_mean_is_essential_by_absolute_threshold": true,
+                "sclc_median_dependency": -1.2534362202243123,
+                "sclc_selectively_essential_direction": true,
+                "significant_after_fdr_correction": false
+            },
+            "ZNF90": {
+                "n_other_lines_with_data": 1182,
+                "n_sclc_lines_with_data": 26,
+                "pan_cancer_mean_dependency": 0.12239630955109496,
+                "pvalue_fdr_adjusted": 0.9571691674653301,
+                "pvalue_raw": 0.7574625657044176,
+                "sclc_mean_dependency": 0.14373125686715976,
+                "sclc_mean_is_essential_by_absolute_threshold": false,
+                "sclc_median_dependency": 0.14319874176804526,
                 "sclc_selectively_essential_direction": false,
                 "significant_after_fdr_correction": false
             }
