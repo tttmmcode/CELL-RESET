@@ -1,5 +1,7 @@
 # Phase 4 Completion Report — GRN Confounder Analysis, Network Robustness, and Scientific Validity
 
+> **DepMap attributions below superseded 2026-11-24 (DEF-035)**: HES6's padj=1.3e-5 belonged to SOX4; ASCL1's padj=0.67 "honest negative finding" is reversed (ASCL1 padj=6.4e-3, significant, post-fix). Rank-stability figures (seed, cell-cycle, confound-exclusion) are unaffected. See `defect_register.md` DEF-035.
+
 Date: 2026-10-11. CELL-RESET v8.0.
 
 ## Stage 1 closeout verification (added 2026-10-11, independent re-check before committing)

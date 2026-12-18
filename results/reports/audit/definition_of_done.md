@@ -1,5 +1,7 @@
 # Definition of Done — CELL-RESET v8.0
 
+> **Note (2026-12-18):** any HES6-specific DepMap language below predates DEF-035 (2026-11-24); see `defect_register.md`. SOX4 is the corrected top-ranked candidate.
+
 Audit date: 2026-10-10. These are the objective, checkable conditions that must hold before CELL-RESET v8.0 is considered complete. Each check below states a concrete pass/fail condition and the evidence needed to verify it — not a vague aspiration. "Done" is evaluated against whatever scope Goal C ends up having after the 2026-11-09 decision gate (`PERT-001`); a formally-cut Goal C does not prevent the project from being "done" — an unresolved, undocumented Goal C does.
 
 ## Scientific completeness

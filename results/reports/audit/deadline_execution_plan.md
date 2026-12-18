@@ -1,5 +1,7 @@
 # Deadline Execution Plan — CELL-RESET v8.0 (Revised)
 
+> **Note (2026-12-18):** this plan's HES6-centric contingency language (e.g. "proceed with HES6 as the sole retained candidate," "the non-circular DepMap test already passed (HES6, KLF6, FOS)") reflects pre-DEF-035 data. HES6 is not DepMap-significant under corrected data; SOX4 is the current top-ranked candidate. See `defect_register.md` DEF-035. This plan's milestone dates are also superseded by the later, compressed `deadline_execution_plan` work done toward a self-set 2026-11-28 target — this document's own original hard deadline (below) was 2026-12-31.
+
 Audit date: **2026-10-10**. Hard deadline: **2026-12-31, 23:59 America/Chicago**. 82 calendar days remain. This revises the prior audit cycle's execution plan to use the specific anchor dates supplied for this cycle, and to incorporate the deeper feature/defect decomposition in `master_completion_checklist.md`, `feature_registry.csv`, and `defect_register.md`. Where the evidence justified a change from the supplied anchors, that is noted explicitly — otherwise the anchors are used as given.
 
 **Assumption carried over from the prior cycle, still unconfirmed**: this plan assumes a part-time student schedule (~10-15 hrs/week). If actual availability differs, every date between now and Dec 10 should be rescaled proportionally; the milestones themselves (not just the dates) are the thing to preserve.

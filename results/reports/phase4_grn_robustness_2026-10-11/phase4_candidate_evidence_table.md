@@ -1,5 +1,7 @@
 # Phase 4C — Candidate Evidence Table
 
+> **DepMap figures below superseded 2026-11-24 (DEF-035)** — see `defect_register.md` DEF-035 and `reg008_depmap_full30_table.csv` for corrected values.
+
 Date: 2026-10-11. Machine-readable version: `phase4_candidate_evidence_table.csv`. No perturbation model is proposed here — this is a reassessment of existing evidence only, as instructed.
 
 **Addendum (2026-10-11, post-Phase-4 closeout, REG-003 resolved)**: the DepMap 26-line population underlying every `depmap_padj_fdr` value in this table was checked for subtype representativeness against the PDX cohort and found **not representative** (χ²=12.87, p=0.0049 — enriched for SCLC-N/SCLC-Y, under-represents the cohort's dominant SCLC-A). This does not invalidate HES6/FOS/KLF6's measured DepMap significance, but every DepMap-based claim in this table should be read as "significant in a SCLC-N/Y-enriched subset of lines," not as "significant in a population representative of this project's own cohort." Full detail: `results/reports/reg003_depmap_subtype_representativeness_2026-10-11/reg003_depmap_subtype_representativeness_report.md`. The CSV's `depmap_line_set_representative_of_pdx_cohort` column reflects this.

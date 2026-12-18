@@ -1,5 +1,7 @@
 # REG-003 — DepMap SCLC-Line Subtype Representativeness Check
 
+> **The χ²=12.87 representativeness finding below is unaffected by, and distinct from, DEF-035** (checked directly: this script uses `.rename()` keyed by actual column name, not position, so it never had the column-mislabeling bug). **However, the specific genes named in this report's "does not invalidate X's essentiality" sentence are wrong** — it names HES6/FOS/KLF6, which were the mislabeled candidates; the genes actually shown significant are SOX4/SOX11/ASCL1/ZNF706/TFDP1/INSM1. See `defect_register.md` DEF-035.
+
 Date: 2026-10-11. Raw output: `reg003_depmap_subtype_representativeness.json`. Addresses `scientific_risk_register.md`'s R15: "DepMap SCLC cell lines may not represent the same molecular subtypes present in this PDX cohort — functional validation could be testing a different population than the one scored in Phase 3."
 
 ## A documented conflict in REG-003's literal acceptance criteria, and its resolution

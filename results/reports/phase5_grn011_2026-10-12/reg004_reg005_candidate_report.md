@@ -1,5 +1,7 @@
 # REG-004 + REG-005 — Full Candidate Evidence and Decision-Rule Outcome
 
+> **DepMap figures below superseded 2026-11-24 (DEF-035)** — a column-mislabeling bug attributed SOX4's real data to "HES6" and ASCL1's to "FOS." The 0/30 decision-rule outcome itself is unchanged (the rule's logic was always correct); which candidate fails on exactly one clause is not (SOX4 and ASCL1, not HES6 alone). The machine-readable companions below (`reg004_reg005_candidate_table.csv`, `reg004_reg005_candidate_evidence.json`) have been regenerated with corrected data — this narrative text has not, and still describes the original, incorrect attribution. See `defect_register.md` DEF-035 and `results/reports/phase5_grn011_2026-10-12/reg007_composite_ranking_report.md` for the corrected narrative.
+
 Date: 2026-10-12. Machine-readable companion: `reg004_reg005_candidate_table.csv`, `reg004_reg005_candidate_evidence.json`. Rule definition (written before being applied): `reg005_decision_rule_definition.md`.
 
 ## Methods note (for a reader who does not want to open the JSON files)

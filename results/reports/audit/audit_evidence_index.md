@@ -1,5 +1,7 @@
 # Audit Evidence Index — CELL-RESET v8.0 (Revised, Cycle 2 + Fix Sessions)
 
+> **Note (2026-12-18):** early HES6-DepMap evidence entries below predate DEF-035 (2026-11-24, see `defect_register.md`) — HES6's reported DepMap significance was SOX4's real data. See the "Deadline sprint" section further down for the corrected account.
+
 ## Phase 2 addendum (2026-10-10/11): resistance-score averaging fix (DEF-001)
 
 ```

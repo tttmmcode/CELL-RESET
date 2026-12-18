@@ -29,6 +29,8 @@ Two of the rule's five required conditions are false. The rule requires **all fi
 
 ## Recommended path (not authorized or performed by this task)
 
-`deadline_execution_plan.md`'s own pre-written contingency for exactly this situation: **"retain HES6 alone; foreground the rigor/falsification methodology (artifact detection, confound quantification, honest ASCL1 negative finding) as the project's main contribution."** HES6 remains the single candidate that fails on only one clause (the new composition-sensitivity one) rather than two or more — worth naming specifically as the project's best-supported discovery-stage candidate, with its one specific, disclosed limitation, rather than treated identically to the other 29.
+`deadline_execution_plan.md`'s own pre-written contingency for exactly this situation: **"retain HES6 alone; foreground the rigor/falsification methodology (artifact detection, confound quantification, honest ASCL1 negative finding) as the project's main contribution."**
+
+**CORRECTED 2026-11-24 (DEF-035):** a column-mislabeling bug in `depmap_validation.py` means this contingency's premise (HES6 uniquely failing only one clause) was based on data that actually belonged to a different gene (SOX4), and the cited "ASCL1 negative finding" has itself been reversed — ASCL1 is now DepMap-significant. With corrected data, **two** candidates fail on exactly one clause: **SOX4** (composition stability, Δ=28) and **ASCL1** (composition stability, Δ=23) — not HES6 alone. SOX4 is the project's best-supported discovery-stage candidate under REG-007's composite ranking; ASCL1 is a close second by the same single-clause-failure criterion. See `defect_register.md` DEF-035 and `reg007_composite_ranking_report.md`.
 
 This assessment does not implement Phase 6, authorize Goal C, perform any perturbation analysis, or acquire any new data. It is a decision memo only, per this task's explicit instruction.

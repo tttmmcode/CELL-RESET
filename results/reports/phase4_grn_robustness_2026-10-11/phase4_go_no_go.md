@@ -1,5 +1,7 @@
 # Phase 4 Go/No-Go Decision
 
+> **DepMap figures below superseded 2026-11-24 (DEF-035)** — see `defect_register.md` DEF-035. The decision itself is unaffected.
+
 Date: 2026-10-11.
 
 ## Decision 1: Is Phase 5 candidate-prioritization work (building on the pruned GRN, implementing REG-004/REG-005) scientifically justified now?

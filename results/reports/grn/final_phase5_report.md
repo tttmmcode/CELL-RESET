@@ -1,5 +1,7 @@
 # Phase 5 Final Report — GRN + Master Regulator Discovery
 
+> **SUPERSEDED IN PART — 2026-11-24 (DEF-035).** This report's DepMap figures for HES6/KLF6 (padj=1.3e-5 / 3e-4) came from a column-mislabeling bug in `depmap_validation.py` and belonged to different genes. Corrected values and the current leading candidate (SOX4) are in `results/reports/phase5_final_audit_2026-10-12/DOC-005_final_report.md` and `defect_register.md` DEF-035. Preserved below unchanged as the historical record of what this report originally found.
+
 **CELL-RESET v8.0.** Every number below is from a real run against real data this session
 (git commit hash recorded at the end). No result in this report was fabricated or
 extrapolated without saying so explicitly.
