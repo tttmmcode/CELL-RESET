@@ -1,0 +1,367 @@
+{
+  "method": "GRN-014: literature-edge cross-check. Tests whether this project's own independently-fit GRN edges (TF -> EZH2) are consistent with published regulatory relationships for EZH2 in SCLC. Does not alter REG-005, REG-007, or any DepMap result.",
+  "target_gene": "EZH2",
+  "n_total_candidate_regulators_in_network": 1378,
+  "confirmatory_test_pre_registered_from_literature": {
+    "regulator": "SOX4",
+    "target": "EZH2",
+    "hypothesis_source": "Tiwari N, et al. Sox4 Is a Master Regulator of Epithelial-Mesenchymal Transition by Controlling Ezh2 Expression and Epigenetic Reprogramming. Cancer Cell. 2013;23(6):768-783.",
+    "hypothesis_stated_before_running_this_script": true,
+    "found_in_network": true,
+    "rank": 12,
+    "n_total_regulators_considered": 1378,
+    "percentile_top": 0.87,
+    "in_pruned_top20": true,
+    "genericity_control": {
+      "n_targets_with_data": 160,
+      "median_percentile_top_across_all_targets": 0.8,
+      "best_percentile_top_across_all_targets": 0.07,
+      "worst_percentile_top_across_all_targets": 17.36
+    },
+    "interpretation": "A GRN edge means SOX4's expression is co-predictive of EZH2's expression across this project's cells. This is CONSISTENT WITH the literature's direct transactivation mechanism, not independent proof of it -- the network cannot distinguish direct transactivation from co-regulation by a shared upstream factor."
+  },
+  "exploratory_full_candidate_list_not_cherry_picked": [
+    {
+      "candidate": "SOX4",
+      "ezh2_regulator_rank": 12,
+      "ezh2_regulator_percentile_top": 0.87,
+      "in_pruned_top20_of_ezh2": true,
+      "median_percentile_top_across_all_161_targets": 0.8,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "FOS",
+      "ezh2_regulator_rank": 13,
+      "ezh2_regulator_percentile_top": 0.94,
+      "in_pruned_top20_of_ezh2": true,
+      "median_percentile_top_across_all_161_targets": 0.58,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "JUN",
+      "ezh2_regulator_rank": 7,
+      "ezh2_regulator_percentile_top": 0.51,
+      "in_pruned_top20_of_ezh2": true,
+      "median_percentile_top_across_all_161_targets": 0.58,
+      "ezh2_rank_better_than_typical": true
+    },
+    {
+      "candidate": "JUNB",
+      "ezh2_regulator_rank": 9,
+      "ezh2_regulator_percentile_top": 0.65,
+      "in_pruned_top20_of_ezh2": true,
+      "median_percentile_top_across_all_161_targets": 0.58,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "YBX1",
+      "ezh2_regulator_rank": 3,
+      "ezh2_regulator_percentile_top": 0.22,
+      "in_pruned_top20_of_ezh2": true,
+      "median_percentile_top_across_all_161_targets": 0.73,
+      "ezh2_rank_better_than_typical": true
+    },
+    {
+      "candidate": "TFDP1",
+      "ezh2_regulator_rank": 11,
+      "ezh2_regulator_percentile_top": 0.8,
+      "in_pruned_top20_of_ezh2": true,
+      "median_percentile_top_across_all_161_targets": 2.83,
+      "ezh2_rank_better_than_typical": true
+    },
+    {
+      "candidate": "ATF3",
+      "ezh2_regulator_rank": 34,
+      "ezh2_regulator_percentile_top": 2.47,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 1.67,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "KLF6",
+      "ezh2_regulator_rank": 20,
+      "ezh2_regulator_percentile_top": 1.45,
+      "in_pruned_top20_of_ezh2": true,
+      "median_percentile_top_across_all_161_targets": 1.89,
+      "ezh2_rank_better_than_typical": true
+    },
+    {
+      "candidate": "HES6",
+      "ezh2_regulator_rank": 30,
+      "ezh2_regulator_percentile_top": 2.18,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 1.52,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "EGR1",
+      "ezh2_regulator_rank": 28,
+      "ezh2_regulator_percentile_top": 2.03,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 1.52,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "ASCL1",
+      "ezh2_regulator_rank": 4,
+      "ezh2_regulator_percentile_top": 0.29,
+      "in_pruned_top20_of_ezh2": true,
+      "median_percentile_top_across_all_161_targets": 0.98,
+      "ezh2_rank_better_than_typical": true
+    },
+    {
+      "candidate": "INSM1",
+      "ezh2_regulator_rank": 159,
+      "ezh2_regulator_percentile_top": 11.54,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 5.55,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "JUND",
+      "ezh2_regulator_rank": 179,
+      "ezh2_regulator_percentile_top": 12.99,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 2.32,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "FOSB",
+      "ezh2_regulator_rank": 43,
+      "ezh2_regulator_percentile_top": 3.12,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 3.45,
+      "ezh2_rank_better_than_typical": true
+    },
+    {
+      "candidate": "KLF4",
+      "ezh2_regulator_rank": 45,
+      "ezh2_regulator_percentile_top": 3.27,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 3.59,
+      "ezh2_rank_better_than_typical": true
+    },
+    {
+      "candidate": "ZNF90",
+      "ezh2_regulator_rank": 137,
+      "ezh2_regulator_percentile_top": 9.94,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 4.79,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "ELF3",
+      "ezh2_regulator_rank": 37,
+      "ezh2_regulator_percentile_top": 2.69,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 2.03,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "HMGA1",
+      "ezh2_regulator_rank": 16,
+      "ezh2_regulator_percentile_top": 1.16,
+      "in_pruned_top20_of_ezh2": true,
+      "median_percentile_top_across_all_161_targets": 4.21,
+      "ezh2_rank_better_than_typical": true
+    },
+    {
+      "candidate": "MAFB",
+      "ezh2_regulator_rank": 126,
+      "ezh2_regulator_percentile_top": 9.14,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 4.21,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "SOX11",
+      "ezh2_regulator_rank": 15,
+      "ezh2_regulator_percentile_top": 1.09,
+      "in_pruned_top20_of_ezh2": true,
+      "median_percentile_top_across_all_161_targets": 0.8,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "ZNF706",
+      "ezh2_regulator_rank": 33,
+      "ezh2_regulator_percentile_top": 2.39,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 2.03,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "HMGN3",
+      "ezh2_regulator_rank": 22,
+      "ezh2_regulator_percentile_top": 1.6,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 1.23,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "SPI1",
+      "ezh2_regulator_rank": 937,
+      "ezh2_regulator_percentile_top": 68.0,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 39.8,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "HOXB2",
+      "ezh2_regulator_rank": 36,
+      "ezh2_regulator_percentile_top": 2.61,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 3.34,
+      "ezh2_rank_better_than_typical": true
+    },
+    {
+      "candidate": "IKZF1",
+      "ezh2_regulator_rank": 1060,
+      "ezh2_regulator_percentile_top": 76.92,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 71.12,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "DLX5",
+      "ezh2_regulator_rank": 51,
+      "ezh2_regulator_percentile_top": 3.7,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 1.89,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "ATF4",
+      "ezh2_regulator_rank": 60,
+      "ezh2_regulator_percentile_top": 4.35,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 2.54,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "ZEB2",
+      "ezh2_regulator_rank": 257,
+      "ezh2_regulator_percentile_top": 18.65,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 24.83,
+      "ezh2_rank_better_than_typical": true
+    },
+    {
+      "candidate": "MEF2C",
+      "ezh2_regulator_rank": 904,
+      "ezh2_regulator_percentile_top": 65.6,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 39.91,
+      "ezh2_rank_better_than_typical": false
+    },
+    {
+      "candidate": "NR4A1",
+      "ezh2_regulator_rank": 333,
+      "ezh2_regulator_percentile_top": 24.17,
+      "in_pruned_top20_of_ezh2": false,
+      "median_percentile_top_across_all_161_targets": 5.95,
+      "ezh2_rank_better_than_typical": false
+    }
+  ],
+  "top_20_ezh2_regulators_network_pruned_equivalent": [
+    {
+      "rank": 1,
+      "TF": "ZNF317",
+      "importance": 0.007165404905104643
+    },
+    {
+      "rank": 2,
+      "TF": "KLF12",
+      "importance": 0.0067119499102143276
+    },
+    {
+      "rank": 3,
+      "TF": "YBX1",
+      "importance": 0.006251845632216631
+    },
+    {
+      "rank": 4,
+      "TF": "ASCL1",
+      "importance": 0.006248193863226859
+    },
+    {
+      "rank": 5,
+      "TF": "EBF2",
+      "importance": 0.006133869400119483
+    },
+    {
+      "rank": 6,
+      "TF": "MYBL2",
+      "importance": 0.005574894494127878
+    },
+    {
+      "rank": 7,
+      "TF": "JUN",
+      "importance": 0.0055236520164343265
+    },
+    {
+      "rank": 8,
+      "TF": "DNMT1",
+      "importance": 0.00536977519840229
+    },
+    {
+      "rank": 9,
+      "TF": "JUNB",
+      "importance": 0.005266093406606556
+    },
+    {
+      "rank": 10,
+      "TF": "ZNF283",
+      "importance": 0.005212605455117359
+    },
+    {
+      "rank": 11,
+      "TF": "TFDP1",
+      "importance": 0.00511528480095206
+    },
+    {
+      "rank": 12,
+      "TF": "SOX4",
+      "importance": 0.005105289920252875
+    },
+    {
+      "rank": 13,
+      "TF": "FOS",
+      "importance": 0.005029292601593135
+    },
+    {
+      "rank": 14,
+      "TF": "THAP5",
+      "importance": 0.0049179271998213555
+    },
+    {
+      "rank": 15,
+      "TF": "SOX11",
+      "importance": 0.004869922170783486
+    },
+    {
+      "rank": 16,
+      "TF": "HMGA1",
+      "importance": 0.004825576519077757
+    },
+    {
+      "rank": 17,
+      "TF": "E2F8",
+      "importance": 0.004809384518416456
+    },
+    {
+      "rank": 18,
+      "TF": "E2F3",
+      "importance": 0.00474124423377485
+    },
+    {
+      "rank": 19,
+      "TF": "VAX2",
+      "importance": 0.004716856046324576
+    },
+    {
+      "rank": 20,
+      "TF": "KLF6",
+      "importance": 0.0046256518948215595
+    }
+  ]
+}
