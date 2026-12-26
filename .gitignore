@@ -26,6 +26,11 @@ data/raw/
 data/external/
 data/interim/
 
+# DepMap/CCLE reference files exceed GitHub's 100MB limit and are
+# re-downloadable from DepMap directly; stripped from history 2026-12-25.
+data/processed/reference/CCLE_expression.csv
+data/processed/reference/CRISPRGeneEffect.csv
+
 # Large bioinformatics files
 *.h5ad
 *.h5
